@@ -822,5 +822,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 <script>window.addEventListener('load',function(){var u=new URLSearchParams(location.search).get('unsub')||'';if(/^[0-9a-f-]{36}$/i.test(u)&&window.MZ)MZ.rpc('unsubscribe',{p_token:u}).then(function(){var t=document.getElementById('toast');if(t){t.textContent='Done. You will not get offers from this shop any more.';t.classList.add('show');setTimeout(function(){t.classList.remove('show')},3500)}},function(){})})</script>
 <script src="/js/mz-lock.js" defer></script>
 <script src="/js/mz-contact.js" defer></script>
+<script src="/js/mz-bell.js"></script><script>MZBell.auto({role:"buyer",anchor:"#mzAcct",slug:"mozlyt-gh"})</script>
 </body>
 </html>

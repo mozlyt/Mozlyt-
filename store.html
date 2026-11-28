@@ -597,4 +597,5 @@ function applyShopTheme(t){var old=document.getElementById('shop-theme');if(old)
     },function(er){note($('#oNoteBox'),'err',/not available/i.test(er.message)?'One of the items is no longer available. Please remove it and try again.':er.message)}).then(function(){busy(b,false)})};
 })();
 </script>
+<script src="/js/mz-bell.js"></script><script>MZBell.auto({role:"buyer",anchor:"#accBtn",slug:(new URLSearchParams(location.search).get("s")||"").toLowerCase()})</script>
 </body></html>
