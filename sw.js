@@ -1,7 +1,7 @@
 /* MOZLYT service worker: lets the site open fast and work on weak connections.
    Photos, scripts and styles open instantly from the saved copy and refresh quietly in the background.
    Pages ask the internet first (so you always see the latest), but fall back to the saved copy if it is slow or offline. */
-var CACHE='mozlyt-v338';
+var CACHE='mozlyt-v339';
 var FILES=['index.html','massage-in-accra.html','book-online.html','delivery-returns.html','career.html','what-we-do.html','about.html','blog.html','js/mz-api.js','img/logo.png','img/favicon.png','img/icon-192.png','img/icon-512.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
@@ -35,7 +35,7 @@ self.addEventListener('fetch',function(e){
   /* pages: internet first, but do not wait more than 2 seconds if a saved copy exists */
   e.respondWith(caches.match(r).then(function(m){
     var net=fetch(r).then(function(res){return save(r,res)});
-    if(!m)return net.catch(function(){return caches.match('index.html')});
+    if(!m)return net.catch(function(){return new Response('<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>Cannot connect | MOZLYT</title><body style="font:17px/1.6 system-ui,sans-serif;max-width:30em;margin:12vh auto;padding:0 20px;color:#0e2a47"><h1>Cannot reach MOZLYT</h1><p>This page did not load. Check your internet connection and try again. If it keeps happening, the site may be down.</p><p><a href=""">Try again</a></p>',{status:503,headers:{'content-type':'text/html; charset=utf-8'}})});
     return Promise.race([net,new Promise(function(ok){setTimeout(function(){ok(m)},2000)})]).catch(function(){return m});
   }));
 });
