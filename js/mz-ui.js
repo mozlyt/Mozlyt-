@@ -31,11 +31,11 @@
   function friendly(err) {
     var m = String((err && (err.message || err.error_description || err.error)) || err || '').trim();
     if (!m) return 'Something went wrong. Please try again.';
-    if (/Failed to fetch|NetworkError|Load failed|network request failed/i.test(m)) return 'Lytmoz could not be reached. Check your internet connection and try again.';
+    if (/Failed to fetch|NetworkError|Load failed|network request failed/i.test(m)) return 'MOZLYT could not be reached. Check your internet connection and try again.';
     if (/JWT expired|invalid JWT|refresh token|not authenticated|Auth session missing/i.test(m)) return 'Your session has ended. Sign in again, then try once more.';
     if (/permission denied|42501|not allowed|row-level security/i.test(m) && !/[.!?]$/.test(m.replace(/^.*?: /, ''))) return 'You do not have permission to do this. Ask the owner if you need it.';
     if (/duplicate key|already exists/i.test(m)) return 'This already exists. Check the list and try again.';
-    if (/schema cache|Could not find the function/i.test(m)) return 'This part of HQ is being updated. Refresh the page in a minute and try again.';
+    if (/schema cache|Could not find the function/i.test(m)) return 'This part of MOZLYT is being updated. Refresh the page in a minute and try again.';
     if (/timeout|timed out/i.test(m)) return 'That took too long. Please try again.';
     m = m.replace(/^(error|exception|P0001|[A-Z0-9]{5}):\s*/i, '');
     return m.length > 400 ? m.slice(0, 400) + '…' : m;
@@ -265,4 +265,32 @@
   LZ.ui.for = bind;
   LZ.ui.notify = notify;
   LZ.ui.pick = pick;
+
+  // ---------- drop-in answers for the browser's confirm(), prompt() and alert() ----------
+  // Always used with await inside a function:  if (!(await mzConfirm('Delete this lesson?'))) return;
+  var APPS = { admin: 'MOZLYT HQ', franchise: 'Franchise', seller: 'Seller dashboard', provider: 'Service provider', rider: 'Rider', store: 'Store' };
+  function appName() { var m = (location.pathname.split('/').pop() || '').replace(/\.html$/, ''); return APPS[m] || 'MOZLYT'; }
+  function splitMsg(m) {
+    var t = String(m == null ? '' : m).replace(/\r/g, '').trim(), parts = t.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (parts.length === 1 && t.length > 70) { var k = t.search(/[?.] [A-Z]/); if (k > 10) parts = [t.slice(0, k + 1), t.slice(k + 2)]; }
+    return { title: parts[0] || '', body: parts.slice(1).join(' ') };
+  }
+  var ACTIONS = { delete: 1, remove: 1, reset: 1, discard: 1, cancel: 1, decline: 1, lock: 1, pause: 1, revoke: 1, suspend: 1, reject: 1, clear: 1, unpublish: 1, close: 1,
+    publish: 0, record: 0, confirm: 0, use: 0, send: 0, approve: 0, mark: 0, renew: 0, ship: 0, unlock: 0, resume: 0, activate: 0, save: 0, add: 0, apply: 0, import: 0, retry: 0, restore: 0 };
+  window.mzConfirm = function (msg) {
+    var s = splitMsg(msg), v = (s.title.split(/\s+/)[0] || '').toLowerCase().replace(/[^a-z]/g, ''), known = Object.prototype.hasOwnProperty.call(ACTIONS, v), danger = known && ACTIONS[v] === 1;
+    var action = known ? v.charAt(0).toUpperCase() + v.slice(1) : 'Yes, continue';
+    return LZ.ui.for(appName()).confirm({ title: s.title, body: s.body, action: action, danger: danger, cancel: 'Go back' });
+  };
+  window.mzPrompt = function (msg, def) {
+    var s = splitMsg(msg), has = def != null && def !== '', num = /amount|payment|fee|price|discount|deposit|percent|how much|%/i.test(msg) || (has && !isNaN(def)),
+      opt = /optional|skip|leave blank|blank|empty/i.test(msg) || has, f = { name: 'v', label: 'Your answer', value: has ? def : '', required: !opt };
+    if (/^copy /i.test(msg)) { f.type = 'textarea'; f.rows = 5; f.label = 'Select and copy'; f.required = false; }
+    else if (/monthly or yearly/i.test(msg)) { f.type = 'select'; f.options = ['monthly', 'yearly']; f.value = def || 'monthly'; f.label = 'Plan'; f.required = true; }
+    else if (/standard, plus or premium/i.test(msg)) { f.type = 'select'; f.options = ['standard', 'plus', 'premium']; f.value = def || 'standard'; f.label = 'Level'; f.required = true; }
+    else if (num) f.inputmode = 'decimal';
+    return LZ.ui.for(appName()).ask({ title: s.title, body: s.body, fields: [f], action: f.type === 'textarea' ? 'Done' : 'Continue', cancel: 'Go back' })
+      .then(function (r) { return r ? r.v : null; });
+  };
+  window.mzAlert = function (msg) { var s = splitMsg(msg); return LZ.ui.for(appName()).tell({ title: s.title, body: s.body }); };
 })();

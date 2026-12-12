@@ -563,7 +563,7 @@ function show(id,on){var e=$('#'+id);if(e)e.hidden=!on}
 function flash(t,ms){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},ms||2600)}
 function note(box,type,text){box.innerHTML=text?'<div class="msg '+type+'">'+esc(text)+'</div>':''}
 function busy(btn,on,label){if(!btn)return;btn.disabled=on;if(on){if(label){btn.dataset.l=btn.textContent;btn.textContent=label}}else if(btn.dataset.l){btn.textContent=btn.dataset.l;delete btn.dataset.l}}
-function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){flash('Copied')},function(){var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');flash('Copied')}catch(e){prompt('Copy this:',t)}i.remove()})}
+function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){flash('Copied')},async function(){var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');flash('Copied')}catch(e){(await mzPrompt('Copy this:',t))}i.remove()})}
 
 (function(){
   var SERVICES=['Shiatsu massage','Chair massage','Office wellness session','Personal fitness coaching','Body sculpting programme','Group fitness session','Nutrition consultation','Personalised meal plan','Supplement packs','Facial treatment','Skin consultation','Hair and scalp care','Personal styling','Custom outfit','Meal prep','Event catering','Wellness gift package','Gift a massage','Home health care'];

@@ -585,17 +585,17 @@ function busy(btn,on,label){if(!btn)return;btn.disabled=on;if(on){if(label){btn.
     $('#histList').innerHTML=his.map(card).join('')||'<div class="empty">No finished deliveries'+(q?' match your search':' yet')+'.</div>';
     $('#earnStats').innerHTML=[['Today',MZ.money(sum(today))],['Last 7 days',MZ.money(sum(del.filter(function(j){return inRange(j.delivered_at,7)})))],['Last 30 days',MZ.money(sum(del.filter(function(j){return inRange(j.delivered_at,30)})))],['Pending payment',MZ.money(sum(pend))],['Paid',MZ.money(sum(paid))],['Completed',del.length]].map(function(x){return'<div class="card2"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join('');
     $('#earnList').innerHTML=del.map(function(j){return'<div class="it"><div class="h"><b>Delivery #'+j.id+'</b><span class="tag'+(j.paid_at?'':' warn')+'">'+(j.paid_at?'PAID':'PENDING')+'</span></div><div class="m">'+MZ.money(j.fee)+' &middot; delivered '+hm(j.delivered_at)+(j.paid_at?' &middot; paid '+hm(j.paid_at):'')+'</div></div>'}).join('')||'<div class="empty">No completed deliveries yet.</div>';
-    $$('[data-a]').forEach(function(b){b.onclick=function(){var id=Number(b.dataset.id),a=b.dataset.a;busy(b,true);
+    $$('[data-a]').forEach(function(b){b.onclick=async function(){var id=Number(b.dataset.id),a=b.dataset.a;busy(b,true);
       function done(m){return function(){flash(m);load()}}
       function fail(e){flash(e.message);busy(b,false)}
       function step(s,m){getPos(function(p){MZ.rpc('rider_delivery_step',{p_delivery:id,p_step:s,p_lat:p?p.lat:null,p_lng:p?p.lng:null}).then(done(m),fail)})}
       if(a==='acc')MZ.rpc('rider_respond',{p_delivery:id,p_accept:true}).then(done('Accepted'),fail);
-      else if(a==='dec'){if(!confirm('Decline this delivery?')){busy(b,false);return}MZ.rpc('rider_respond',{p_delivery:id,p_accept:false}).then(done('Declined'),fail)}
+      else if(a==='dec'){if(!(await mzConfirm('Decline this delivery?'))){busy(b,false);return}MZ.rpc('rider_respond',{p_delivery:id,p_accept:false}).then(done('Declined'),fail)}
       else if(a==='going')step('going','Going to pickup');
       else if(a==='pick')step('picked_up','Marked picked up');
       else if(a==='out')step('out','Out for delivery');
-      else if(a==='drop'){if(!confirm('Confirm you have delivered this order to the customer?')){busy(b,false);return}step('delivered','Delivered. Well done!')}
-      else if(a==='issue'){var k=prompt('What is the problem?\n1 Customer not available\n2 Wrong address\n3 Damaged package\n4 Other\n\nType 1, 2, 3 or 4');if(!k){busy(b,false);return}var kind={1:'Customer not available',2:'Wrong address',3:'Damaged package'}[String(k).trim()]||'Other',nt=prompt('Add a short note (optional)')||'';MZ.rpc('rider_report_issue',{p_delivery:id,p_kind:kind,p_note:nt}).then(done('Problem sent to your franchise'),fail)}}})}
+      else if(a==='drop'){if(!(await mzConfirm('Confirm you have delivered this order to the customer?'))){busy(b,false);return}step('delivered','Delivered. Well done!')}
+      else if(a==='issue'){var iq=await LZ.ui.for('Rider').ask({title:'What is the problem?',fields:[{name:'kind',label:'Problem',type:'select',options:['Customer not available','Wrong address','Damaged package','Other'],value:'Customer not available',required:true},{name:'note',label:'Short note for your franchise',type:'textarea',rows:2}],action:'Send problem',cancel:'Go back'});if(!iq){busy(b,false);return}var kind=iq.kind,nt=iq.note||'';MZ.rpc('rider_report_issue',{p_delivery:id,p_kind:kind,p_note:nt}).then(done('Problem sent to your franchise'),fail)}}})}
   (MZ.user&&MZ.user()?boot():Promise.resolve(views('authView'))).catch(function(){views('authView')});
 })();
 </script>

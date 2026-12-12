@@ -28,13 +28,16 @@ UI.ok('Saved.'); UI.warn('…'); UI.fail(err, { title: 'The order could not be s
 - `run` does the action inside the dialog. It shows "Working…", closes on success, and on failure keeps the dialog open with the reason in plain words.
 - Dropdowns need no code: put the `<select>` inside a `<label>`, or give it `aria-label`, so the list has a title.
 
+## Quick form for existing code
+Inside an `async` function you can swap a browser pop-up one for one: `if (!(await mzConfirm('Delete this lesson?'))) return;`, `var n = await mzPrompt('Reason (optional)');`, `await mzAlert('Saved.')`. The title is the first line, the action button is named from the first word (Delete, Remove, Reset and similar are red). Use `LZ.ui.for('App').confirm / ask` when you need a specific action name, points or fields.
+
 ## Guard
 `tests/mz-ui.test.mjs` runs on every pull request (`.github/workflows/quality.yml`). It fails in any of these cases:
 - a page with a dropdown or dialog doesn't load `js/mz-ui.js`;
 - a dropdown opts out;
 - the number of browser pop-ups goes up.
 
-The pop-ups still left are listed in `LEFT` inside the test. Lower those numbers as pop-ups are replaced, and never raise them.
+No browser pop-ups are left, and the test keeps it that way (`LEFT` is empty).
 
 ## Source
 `js/mz-ui.js` is the same code as Lytmoz HQ's `assets/lz-ui.js` (repo `mozlyt/Lytmoz-`), with MOZLYT colours. If one changes, change the other the same way.

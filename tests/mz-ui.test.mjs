@@ -11,8 +11,8 @@ const files = execSync('git ls-files "*.html" "*.js" _src', { cwd: ROOT }).toStr
 const read = f => readFileSync(ROOT + f, 'utf8');
 const strip = s => s.replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '');
 const POPUP = /(^|[^.\w$])(alert|confirm|prompt)\s*\(/g;
-// What is left for batch 2. Lower these as pop-ups are replaced; never raise them.
-const LEFT = { 'admin.html': 60, 'franchise.html': 18, 'seller.html': 6, 'rider.html': 4, 'store.html': 1, 'provider.html': 1 };
+// All browser pop-ups are replaced. None may come back.
+const LEFT = {};
 
 test('every page with a dropdown or dialog loads js/mz-ui.js before mz-api.js', () => {
   const bad = [];
