@@ -3,7 +3,7 @@
    to a page that already has its own look. It never changes the page itself or how people buy.
    Use: MZAccount.init({slug:'mozlyt-gh', name:'MOZLYT', whatsapp:'233538729743', button:'#mzAcct'}) */
 (function () {
-  var cfg = null, ACC = null, AT = 'orders', AM = 'in', built = false, BK = null, BF = 'all', HS = 'menu', CREF = '', chatT = null;
+  var cfg = null, ACC = null, AT = 'home', AM = 'in', built = false, BK = null, BF = 'all', HS = 'menu', CREF = '', chatT = null;
   var ST = { 'new': 'Received', confirmed: 'Confirmed', paid: 'Paid', delivered: 'Delivered', cancelled: 'Cancelled' };
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
@@ -37,6 +37,32 @@
       '.mza-empty{text-align:center;color:#4b5a6a;padding:26px 10px}.mza-eye{position:relative;display:block}.mza-eye button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:#14663f;font-weight:700;font-size:13px;padding:8px;cursor:pointer}' +
       '.mza-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0E2A47;color:#fff;padding:11px 18px;border-radius:99px;font-size:14.5px;z-index:400}';
     document.head.appendChild(s);
+    var d = document.createElement('style'); d.id = 'mza-dark';
+    d.textContent = '.mza{color:#fff}.mza-bg{background:rgba(0,0,0,.75)}.mza-p{box-sizing:border-box;background:#000;color:#fff;box-shadow:-10px 0 40px rgba(0,0,0,.7);padding:16px 14px 28px}' +
+      '.mza-top h3{font:700 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}.mza .mza-x{background:#141414;border-color:#2c2c2c;color:#fff}' +
+      '.mza .mza-sub,.mza .mza-card .m{color:#b9c1c9}.mza label{color:#fff}.mza input{background:#141414;border-color:#333;color:#fff}.mza input:disabled{background:#0d0d0d;color:#8a949e}' +
+      '.mza input:focus{border-color:#2fbf86;box-shadow:0 0 0 3px rgba(47,191,134,.25)}.mza input[type=checkbox]{accent-color:#1F9D6B}' +
+      '.mza .mza-card{background:#0d0d0d;border-color:#242424;color:#fff}.mza .mza-chat{background:#0d0d0d;border-color:#242424}.mza .mza-b.a{background:#1b1b1b;border-color:#2c2c2c;color:#fff}' +
+      '.mza .mza-btn.ghost{background:#141414;color:#fff;border-color:#333}.mza .mza-btn.wa{background:#0f2a1c;color:#7fe0b0;border-color:#1f6b46}.mza .mza-link{color:#5fd8a0}' +
+      '.mza .mza-sb{background:#141414;border-color:#333;color:#fff}.mza .mza-soc .or{color:#9aa4ae}.mza .mza-soc .or:before,.mza .mza-soc .or:after{border-color:#2a2a2a}' +
+      '.mza .mza-tabs button{background:#141414;border-color:#2c2c2c;color:#fff}.mza .mza-tabs button.on{background:#1F9D6B;border-color:#1F9D6B;color:#fff}' +
+      '.mza .mza-tag{background:#0f2a1c;color:#7fe0b0}.mza .mza-tag.bad{background:#3a1414;color:#ff9a9a}.mza .mza-tag.warn{background:#3a2e0c;color:#ffd666}' +
+      '.mza .mza-trk i,.mza .mza-trk b{background:#2c2c2c}.mza .mza-trk i.on,.mza .mza-trk b.on{background:#1F9D6B}.mza .mza-trkl{color:#9aa4ae}.mza .mza-trkl .on{color:#7fe0b0}' +
+      '.mza .mza-msg.ok{background:#0f2a1c;color:#7fe0b0}.mza .mza-msg.err{background:#3a1414;color:#ff9a9a}.mza .mza-empty{color:#b9c1c9}.mza .mza-eye button{color:#5fd8a0}' +
+      '.mza .mza-hr{background:#0d0d0d;border-color:#242424;color:#fff}.mza .mza-hr .tx span{color:#b9c1c9}.mza .mza-hr .ic{background:#0f2a1c;color:#5fd8a0}.mza .mza-hr .ch{color:#8a97a8}' +
+      '.mza *{box-sizing:border-box}.mza-toast{background:#fff;color:#000}.mza-back{display:block;align-self:flex-start;text-align:left;margin:0 0 10px;padding:4px 0}' +
+      '.mzh-card{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;color:#fff;background:#0b0b0b;border:1px solid #242424;border-radius:26px;padding:18px 16px;margin:0 0 14px}' +
+      '.mzh-hd{display:flex;align-items:center;gap:14px}.mzh-ic{flex:none;width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center}' +
+      '.mzh-tt{flex:1;min-width:0}.mzh-tt b{display:block;font-size:20px;font-weight:700;line-height:1.2}.mzh-tt b em{font-style:normal;font-weight:400;margin-right:12px;color:#d7dde3}.mzh-tt>span{display:block;margin-top:4px;font-size:14.5px;line-height:1.35;color:#cdd4da}' +
+      '.mzh-bd{flex:none;padding:6px 13px;border-radius:99px;background:#1b1b1b;color:#fff;font-size:14px;white-space:nowrap}.mzh-bd.on{background:#06200f;color:#9af0c4}' +
+      '.mzh-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 4px}.mzh-t{background:#262626;border-radius:20px;padding:16px 16px 14px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between}.mzh-t b{font-size:34px;font-weight:300;line-height:1}.mzh-t span{font-size:15px}' +
+      '.mzh-up{background:#262626;border-radius:20px;padding:16px;margin:16px 0 4px;display:grid;gap:6px}.mzh-up .k{font-size:13px;letter-spacing:.02em;color:#e3e7ea}.mzh-up b{font-size:19px;line-height:1.25}.mzh-up .m{font-size:14px;color:#cdd4da}' +
+      '.mzh-up.c{text-align:center;justify-items:center;padding:22px 16px;color:#b9bfc5}.mzh-up.c b{color:#fff}' +
+      '.mzh-card h4{margin:18px 0 6px;font-size:18px;font-weight:700}.mzh-ls{display:grid}.mzh-li{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:none;border:0;color:#fff;font:inherit;font-size:17px;padding:11px 6px;cursor:pointer;min-height:44px}.mzh-li i{flex:none;width:9px;height:9px;border-radius:50%;background:#fff;margin:0 6px 0 6px}' +
+      '.mzh-sr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #242424;color:#fff;font:inherit;padding:16px 2px;cursor:pointer;min-height:64px}.mzh-sr:last-child{border-bottom:0}.mzh-sr .tx{flex:1}.mzh-sr b{display:block;font-size:18px}.mzh-sr .tx span{display:block;margin-top:3px;font-size:14.5px;color:#cdd4da}.mzh-sr .ch{font-size:28px;color:#9aa4ae}' +
+      '.mzh-set{cursor:pointer}.mzh-ch{font-size:30px;color:#9aa4ae;flex:none}.mzh-ft{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid #242424;font-size:17px}.mzh-ft .ar{color:#34c58a;display:flex}' +
+      '.mzh-out{display:flex;align-items:center;gap:14px;font-size:20px;cursor:pointer;padding:18px}.mzh-tg{display:flex!important;gap:12px;align-items:flex-start;font-weight:500!important;line-height:1.4;margin:0!important}.mzh-tg input{width:auto!important;margin-top:3px}.mzh-lk{display:block;color:#fff;text-decoration:none}';
+    document.head.appendChild(d);
   }
   function build() {
     if (built) return; built = true; css();
@@ -114,19 +140,83 @@
     for (var i = 1; i <= 3; i++) { bar += (i > 1 ? '<i class="' + (i <= n ? 'on' : '') + '"></i>' : '') + '<b class="' + (i <= n ? 'on' : '') + '"></b>'; lab += '<span class="' + (i === n ? 'on' : '') + '">' + L[i - 1] + '</span>'; }
     return '<div class="mza-trk">' + bar + '</div><div class="mza-trkl">' + lab + '</div>';
   }
+  function svg(p, s) { return '<svg viewBox="0 0 24 24" width="' + (s || 26) + '" height="' + (s || 26) + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
+  var P = {
+    box: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+    cal: '<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/>',
+    cart: '<path d="M3 4h2l2 11h10l2-8H7"/><circle cx="9" cy="19" r="1.3"/><circle cx="16" cy="19" r="1.3"/>',
+    basket: '<path d="M4 10h16l-1.6 9H5.6z"/><path d="M8 10l3-6M16 10l-3-6M9 13v3M12 13v3M15 13v3"/>',
+    head: '<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/>',
+    me: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/>',
+    pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+    sl: '<path d="M4 7h8M18 7h2M4 12h2M12 12h8M4 17h10M20 17h0"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>',
+    sh: '<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    out: '<path d="M10 4H5v16h5"/><path d="M15 8l4 4-4 4M19 12H9"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+    tk: '<path d="M4 8a2 2 0 0 0 0 8v2h16v-2a2 2 0 0 1 0-8V6H4z"/><path d="M12 9v1M12 14v1"/>',
+    bk: '<path d="M3 5.5C5 4.5 8 4.5 12 6.5c4-2 7-2 9-1v13c-2-1-5-1-9 1-4-2-7-2-9-1z"/><path d="M12 6.5v13"/>',
+    al: '<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M12 8v5M12 16h.01"/>',
+    ar: '<path d="M7 17L17 7M9 7h8v8"/>'
+  };
+  function go(at, hs, cref, bf) { AT = at; HS = hs || 'menu'; CREF = cref || ''; if (bf) BF = bf; mainView(); }
+  function upTile() {
+    if (BK === null) return '<div class="mzh-up"><span class="k">UPCOMING APPOINTMENT</span><span class="m">Checking your bookings...</span></div>';
+    var up = BK.filter(function (x) { return ['pending', 'confirmed', 'travel', 'arrived'].indexOf(x.state) > -1; }).sort(function (x, y) { return String(x.date || '9999').localeCompare(String(y.date || '9999')); })[0];
+    if (!up) return '<div class="mzh-up"><span class="k">UPCOMING APPOINTMENT</span><b>No upcoming appointments</b><span class="m">Your confirmed bookings will appear here.</span></div>';
+    return '<div class="mzh-up"><span class="k">UPCOMING APPOINTMENT</span><b>' + esc(up.service) + '</b><span class="m">' + (up.date ? esc(up.date) : 'Date flexible') + ', ' + esc(up.slot || 'any time') + (up.place || up.area ? ' &middot; ' + esc([up.place, up.area].filter(Boolean).join(', ')) : '') + '</span></div>';
+  }
+  function homeView(b) {
+    var a = ACC, os = a.orders || [], act = os.filter(function (o) { return ['new', 'confirmed', 'paid'].indexOf(o.status) > -1; }).length, done = os.filter(function (o) { return o.status === 'delivered'; }).length;
+    var CL = []; try { CL = JSON.parse(localStorage.getItem('mz-gh-list') || '[]'); } catch (e) { }
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var li = function (k, t) { return '<button type="button" class="mzh-li" data-k="' + k + '"><i></i>' + t + '</button>'; };
+    var hd = function (bg, fg, ic, t, s, bd) { return '<div class="mzh-hd"><span class="mzh-ic" style="background:' + bg + ';color:' + fg + '">' + svg(ic, 28) + '</span><span class="mzh-tt"><b>' + t + '</b><span>' + s + '</span></span>' + (bd || '') + '</div>'; };
+    var row = function (k, ic, t, d) { return '<button type="button" class="mzh-sr" data-k="' + k + '">' + svg(P[ic], 26) + '<span class="tx"><b>' + t + '</b><span>' + d + '</span></span><span class="ch">&rsaquo;</span></button>'; };
+    var set = function (k, n, bg, fg, ic, t, d, foot) { return '<button type="button" class="mzh-card mzh-set" data-k="' + k + '"><span class="mzh-hd"><span class="mzh-ic" style="background:' + bg + ';color:' + fg + '">' + svg(P[ic], 28) + '</span><span class="mzh-tt"><b><em>' + n + '</em>' + t + '</b><span>' + d + '</span></span><span class="mzh-ch">&rsaquo;</span></span><span class="mzh-ft"><span>' + foot + '</span><span class="ar">' + svg(P.ar, 18) + '</span></span></button>'; };
+    b.innerHTML = '<p class="mza-sub" style="margin:0 0 14px">Hi, <b>' + esc(first(a.name) || 'there') + '</b>. Your orders, bookings and account in one place.</p>' +
+      '<div class="mzh-card">' + hd('#E8EFF8', '#17365d', P.box, 'Orders', 'Your purchasing activity', act ? '<span class="mzh-bd on">' + act + ' active</span>' : '') +
+      '<div class="mzh-g"><div class="mzh-t"><b>' + pad(act) + '</b><span>Active orders</span></div><div class="mzh-t"><b>' + pad(done) + '</b><span>Completed</span></div></div>' +
+      '<h4>Order services</h4><div class="mzh-ls">' + li('ot', 'Track an order') + li('oh', 'View order history') + li('or', 'Manage returns and cancellations') + li('orc', 'Download receipts') + '</div></div>' +
+      '<div class="mzh-card">' + hd('#E8F5EF', '#14663f', P.cal, 'Bookings', 'Appointments and reservations') + '<div id="mzhUp">' + upTile() + '</div>' +
+      '<h4>Booking services</h4><div class="mzh-ls">' + li('ba', 'My appointments') + li('bs', 'Schedule a booking') + li('br', 'Reschedule or cancel') + li('bh', 'Booking history') + '</div></div>' +
+      '<div class="mzh-card">' + hd('#F0ECF8', '#5b3f9e', P.cart, 'Shopping Cart', 'Your selected products and services', '<span class="mzh-bd">' + CL.length + ' item' + (CL.length === 1 ? '' : 's') + '</span>') +
+      (CL.length ? '<div class="mzh-up"><span class="k">IN YOUR CART</span><b>' + esc(CL[0]) + (CL.length > 1 ? ' and ' + (CL.length - 1) + ' more' : '') + '</b></div>' : '<div class="mzh-up c">' + svg(P.basket, 40) + '<b>Your cart is currently empty</b><span class="m">Products you select will appear here.</span></div>') +
+      '<h4>Shopping services</h4><div class="mzh-ls">' + li('cs', 'Saved cart items') + li('cl', 'Saved for later') + li('cd', 'Delivery and checkout') + li('co', 'Order summary') + '</div></div>' +
+      '<div class="mzh-card">' + hd('#F8EFE8', '#8a4b1c', P.head, 'Help &amp; Support', 'Customer assistance centre') +
+      '<h4>Support services</h4>' + row('hc', 'chat', 'Contact support', 'Speak with the customer service team.') + row('hr', 'tk', 'My support requests', 'Track existing complaints and enquiries.') + row('hh', 'bk', 'Help centre', 'Find answers to common questions.') + row('hp', 'al', 'Report a problem', 'Report an issue with an order or service.') + '</div>' +
+      set('pi', '01', '#E8EDF4', '#17365d', 'me', 'Personal Information', 'Manage your name, phone number, WhatsApp and email address.', 'Manage personal information') +
+      set('dm', '02', '#E8F2EF', '#14463a', 'pin', 'Delivery Management', 'Manage delivery addresses and saved locations.', 'Manage delivery addresses') +
+      set('cp', '03', '#EEEBF6', '#3d2f6b', 'sl', 'Communication &amp; Preferences', 'Control promotional offers and updates from this shop.', 'Manage preferences') +
+      set('sec', '04', '#F6EFEA', '#17365d', 'sh', 'Account Security &amp; Privacy', 'Reset your password and read our privacy and account policies.', 'Manage security and privacy') +
+      '<button type="button" class="mzh-card mzh-out" data-k="out"><span style="color:#d9776d">' + svg(P.out, 26) + '</span>Sign out</button>';
+    var G = {
+      ot: function () { go('orders'); }, oh: function () { go('orders'); }, or: function () { go('help', 'chat', 'Return or cancellation'); }, orc: function () { go('help', 'chat', 'Receipt request'); },
+      ba: function () { go('book', 'menu', '', 'all'); }, bs: function () { location.href = '/gh/services.html'; }, br: function () { go('help', 'chat', 'Reschedule or cancel a booking'); }, bh: function () { go('book', 'menu', '', 'completed'); },
+      cs: function () { go('cart'); }, cl: function () { go('cart'); }, cd: function () { go('cart'); }, co: function () { go('cart'); },
+      hc: function () { go('help'); }, hr: function () { go('help', 'chat'); }, hh: function () { location.href = '/gh/delivery-returns.html'; }, hp: function () { go('help', 'chat', 'Problem report'); },
+      pi: function () { go('pi'); }, dm: function () { go('dm'); }, cp: function () { go('cp'); }, sec: function () { go('sec'); }, out: out
+    };
+    $$('[data-k]', b).forEach(function (x) { x.onclick = function () { var f = G[x.dataset.k]; if (f) f(); }; });
+    if (BK === null) MZ.rpc('my_bookings', {}).then(function (r) { BK = r || []; var t = $('#mzhUp'); if (t) t.innerHTML = upTile(); }, function () { BK = BK || []; var t = $('#mzhUp'); if (t) t.innerHTML = upTile(); });
+  }
+  function saveAcc(name, phone, addr, bt) {
+    busy(bt, true, 'Saving...');
+    MZ.rpc('save_my_account', { p_slug: cfg.slug, p_name: name, p_phone: phone, p_addresses: (addr || []).filter(function (x) { return String(x).trim(); }) }).then(fetchAcc).then(function () { toast('Saved'); mainView(); }).catch(function (er) { note(er.message); }).then(function () { busy(bt, false); });
+  }
   function mainView() {
-    var a = ACC, b = $('#mzaBody'); $('#mzaTitle').textContent = 'Hi, ' + (first(a.name) || 'there');
-    var NI = {"orders": "<path d=\"M5 8h14l-1 12H6z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>", "book": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"2.5\"/><path d=\"M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4\"/>", "cart": "<path d=\"M3 4h2l2 11h10l2-8H7\"/><circle cx=\"9\" cy=\"19\" r=\"1.3\"/><circle cx=\"16\" cy=\"19\" r=\"1.3\"/>", "me": "<circle cx=\"12\" cy=\"8\" r=\"3.6\"/><path d=\"M4.5 20c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8\"/>", "help": "<path d=\"M4 5h16v11H9l-5 4z\"/>"}.valueOf(); b.innerHTML = '<div id="mzaPane"></div><div class="mza-tabs mza-nav">' + [['orders', 'Orders'], ['book', 'Bookings'], ['cart', 'Cart'], ['me', 'Details'], ['help', 'Help']].map(function (t) { return '<button type="button" data-a="' + t[0] + '" aria-label="My ' + t[1].toLowerCase() + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + NI[t[0]] + '</svg>' + t[1] + '</button>'; }).join('') + '</div>';
-    $$('.mza-tabs button', b).forEach(function (x) { x.classList.toggle('on', x.dataset.a === AT); x.onclick = function () { AT = x.dataset.a; HS = 'menu'; CREF = ''; mainView(); }; });
+    if (!ACC) { show(); return; }
+    var a = ACC, b = $('#mzaBody'), TT = { home: 'My profile', orders: 'My orders', book: 'My bookings', cart: 'My cart', help: 'Help & Support', pi: 'Personal Information', dm: 'Delivery Management', cp: 'Communication & Preferences', sec: 'Account Security & Privacy' };
+    $('#mzaTitle').textContent = TT[AT] || 'My profile';
     clearInterval(chatT);
     var hh = $('#mzaHelp'); if (hh) hh.style.display = 'none';
+    if (AT === 'home') { homeView(b); return; }
+    b.innerHTML = '<button class="mza-link mza-back" type="button" id="mzaHome">&larr; My profile</button><div id="mzaPane"></div>';
+    $('#mzaHome').onclick = function () { go('home'); };
     var p = $('#mzaPane');
     if (AT === 'cart') {
       var CL = []; try { CL = JSON.parse(localStorage.getItem('mz-gh-list') || '[]'); } catch (e) { }
-      p.innerHTML = CL.length ? '<p class="mza-sub">Products waiting to be checked out.</p>' + CL.map(function (n, i) { return '<div class="mza-card"><b>' + esc(n) + '</b></div>'; }).join('') + '<a class="mza-btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="/gh/shop.html#cart">Go to checkout</a>' : '<div class="mza-empty"><b>Your cart is empty</b><br>Products you add to your list in the shop wait here until you check out.</div>';
-      return;
-    }
-    if (AT === 'orders') {
+      p.innerHTML = CL.length ? '<p class="mza-sub">Products waiting to be checked out.</p>' + CL.map(function (n) { return '<div class="mza-card"><b>' + esc(n) + '</b></div>'; }).join('') + '<a class="mza-btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="/gh/shop.html#cart">Go to checkout</a>' : '<div class="mza-empty"><b>Your cart is empty</b><br>Products you add to your list will wait here.</div><a class="mza-btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="/gh/shop.html">Browse the shop</a>';
+    } else if (AT === 'orders') {
       p.innerHTML = (a.orders || []).map(function (o) {
         return '<div class="mza-card"><div class="h"><b>Order #' + o.id + '</b><span class="mza-tag' + (o.status === 'cancelled' ? ' bad' : o.status === 'new' ? ' warn' : '') + '">' + esc(ST[o.status] || o.status || 'Received') + '</span></div>' +
           '<div class="m">' + MZ.when(o.created_at) + (o.paid ? ' &middot; Paid online' : '') + '</div>' + tracker(o.status) +
@@ -135,13 +225,22 @@
       }).join('') || '<div class="mza-empty">No orders here yet. Orders you place with us will show up here so you can follow them.</div>';
     } else if (AT === 'book') {
       bookView(p);
-    } else if (AT === 'me') {
+    } else if (AT === 'pi') {
+      p.innerHTML = '<p class="mza-sub">Manage your name, phone number, WhatsApp and email address.</p><form id="mzaF"><label>Name<input id="mzaN" required maxlength="80" value="' + esc(a.name) + '"></label><label>Phone / WhatsApp<input id="mzaP" type="tel" required maxlength="20" value="' + esc(a.phone) + '"></label><label>Email<input value="' + esc(a.email || '') + '" disabled></label><button class="mza-btn" type="submit">Save my details</button></form><div id="mzaNote" style="margin-top:10px"></div>';
+      $('#mzaF').onsubmit = function (e) { e.preventDefault(); saveAcc($('#mzaN').value.trim(), $('#mzaP').value.trim(), a.addresses, $('button[type=submit]', this)); };
+    } else if (AT === 'dm') {
       var ad = (a.addresses || []).slice(0, 5); if (!ad.length) ad = [''];
-      p.innerHTML = '<form id="mzaF"><label>Name<input id="mzaN" required maxlength="80" value="' + esc(a.name) + '"></label><label>Phone / WhatsApp<input id="mzaP" type="tel" required maxlength="20" value="' + esc(a.phone) + '"></label><label>Email<input value="' + esc(a.email || '') + '" disabled></label><div id="mzaAd"></div><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4"><input type="checkbox" id="mzaMk" style="width:auto;margin-top:3px"'+(a.marketing_ok?' checked':'')+'><span>Send me offers and updates from this shop</span></label><button class="mza-link" type="button" id="mzaAdd">+ Add another address</button><button class="mza-btn" type="submit">Save my details</button></form><div id="mzaNote" style="margin-top:10px"></div><button class="mza-link" type="button" id="mzaOut">Sign out</button>';
+      p.innerHTML = '<p class="mza-sub">Keep up to 5 delivery addresses ready for checkout.</p><form id="mzaF"><div id="mzaAd"></div><button class="mza-link" type="button" id="mzaAdd">+ Add another address</button><button class="mza-btn" type="submit">Save addresses</button></form><div id="mzaNote" style="margin-top:10px"></div>';
       var draw = function () { $('#mzaAd').innerHTML = ad.map(function (x, i) { return '<label>Delivery address ' + (i + 1) + '<input class="mzaad" maxlength="200" placeholder="e.g. East Legon, near the mall" value="' + esc(x) + '"></label>'; }).join(''); $('#mzaAdd').hidden = ad.length >= 5; $$('.mzaad').forEach(function (inp, i) { inp.oninput = function () { ad[i] = inp.value; }; }); }; draw();
-      $('#mzaMk').onchange = function () { var v = this.checked; MZ.rpc('set_my_marketing', { p_slug: cfg.slug, p_ok: v }).then(function () { if (ACC) ACC.marketing_ok = v; toast(v ? 'You will get offers from this shop' : 'You will not get offers any more'); }, function (er) { toast(er.message); }); }; $('#mzaAdd').onclick = function () { ad.push(''); draw(); var l = $$('.mzaad'); l[l.length - 1].focus(); }; $('#mzaOut').onclick = out;
-      $('#mzaF').onsubmit = function (e) { e.preventDefault(); var bt = $('button[type=submit]', this); busy(bt, true, 'Saving...');
-        MZ.rpc('save_my_account', { p_slug: cfg.slug, p_name: $('#mzaN').value.trim(), p_phone: $('#mzaP').value.trim(), p_addresses: ad.filter(function (x) { return String(x).trim(); }) }).then(fetchAcc).then(function () { toast('Saved'); mainView(); }).catch(function (er) { note(er.message); }).then(function () { busy(bt, false); }); };
+      $('#mzaAdd').onclick = function () { ad.push(''); draw(); var l = $$('.mzaad'); l[l.length - 1].focus(); };
+      $('#mzaF').onsubmit = function (e) { e.preventDefault(); saveAcc(a.name, a.phone, ad, $('button[type=submit]', this)); };
+    } else if (AT === 'cp') {
+      p.innerHTML = '<p class="mza-sub">Control the offers and updates you get from this shop.</p><label class="mza-card mzh-tg"><input type="checkbox" id="mzaMk"' + (a.marketing_ok ? ' checked' : '') + '><span>Send me offers and updates from this shop</span></label>';
+      $('#mzaMk').onchange = function () { var v = this.checked; MZ.rpc('set_my_marketing', { p_slug: cfg.slug, p_ok: v }).then(function () { if (ACC) ACC.marketing_ok = v; toast(v ? 'You will get offers from this shop' : 'You will not get offers any more'); }, function (er) { toast(er.message); }); };
+    } else if (AT === 'sec') {
+      p.innerHTML = '<p class="mza-sub">You are signed in as <b>' + esc(a.email || '') + '</b>.</p><button class="mza-btn ghost" type="button" id="mzaRp">Send me a password reset link</button><div id="mzaNote" style="margin:10px 0"></div><a class="mza-card mzh-lk" href="/gh/privacy.html">Privacy policy</a><a class="mza-card mzh-lk" href="/gh/terms.html">Terms and account policies</a><button class="mza-btn ghost" type="button" id="mzaOut" style="margin-top:6px">Sign out</button>';
+      $('#mzaOut').onclick = out;
+      $('#mzaRp').onclick = function () { var bt = this; busy(bt, true, 'Sending...'); MZ.recover(a.email || (MZ.user() || {}).email).then(function () { note('A reset link is on its way. Check your inbox and spam.', 'ok'); }, function (er) { note(er.message); }).then(function () { busy(bt, false); }); };
     } else {
       helpView(p);
     }
@@ -202,7 +301,7 @@
     init: function (o) {
       cfg = { slug: o.slug, name: o.name || 'us', whatsapp: o.whatsapp || '' };
       var b = o.button && $(o.button); if (b) b.addEventListener('click', function (e) { e.preventDefault(); open(); });
-      if (/access_token=|error_description=/.test(location.hash)) { var gt = function () { if (window.MZ && MZ.takeHash) { var r = MZ.takeHash(); open(); if (r && r.error) setTimeout(function () { var n = $('#mzaBody'); if (n) { var e = document.createElement('div'); e.className = 'mza-sub'; e.style.color = '#B3261E'; e.textContent = r.error; n.insertBefore(e, n.firstChild); } }, 600); } else setTimeout(gt, 100); }; gt(); }
+      if (/access_token=|error_description=/.test(location.hash)) { var gt = function () { if (window.MZ && MZ.takeHash) { var r = MZ.takeHash(); open(); if (r && r.error) setTimeout(function () { var n = $('#mzaBody'); if (n) { var e = document.createElement('div'); e.className = 'mza-sub'; e.style.color = '#ff9a9a'; e.textContent = r.error; n.insertBefore(e, n.firstChild); } }, 600); } else setTimeout(gt, 100); }; gt(); }
       if (location.hash === '#chat') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } var gc = function () { if (window.MZ) window.MZAccount.openChat(); else setTimeout(gc, 100); }; gc(); }
       if (location.hash === '#account') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } var go = function () { if (window.MZ) open(); else setTimeout(go, 100); }; go(); }
     }
