@@ -1,0 +1,49 @@
+# MOZLYT design standard
+
+One look for every MOZLYT screen. Read this with `docs/ui-standard.md` before changing any page.
+
+## Colours (one job each)
+
+| Job | Colour | Use |
+|---|---|---|
+| Action / brand | MOZLYT green `#1F9D6B` (dark `#157650`, light `#3ddc97`) | buttons, active tab, top menu, side menu, confirmations |
+| Highlight | Gold `#F2B134` | small things only: the GH badge, ratings, money totals |
+| Danger | Red `#E5533D` | delete, cancel, problems |
+| Dark base | `#0a0a0c` page, `#0b1016` cards, `#1f2a36` lines | all logged-in apps |
+| Text on dark | `#ffffff`, muted `#9fb0c3` | no warm/brown off-whites |
+| Light base (public pages only) | `#F6F8F5` page, `#0E2A47` ink | home, blog, shop |
+
+Never use the Lytmoz browns or oranges (`#2a2118`, `#4a3a2b`, `#c98b66`, `#d99a73`, `#cfc8bd`, `#e6e1d8`) inside MOZLYT.
+Never use MOZLYT green as the main colour inside Lytmoz. Each brand keeps its own colour.
+
+## Layout
+
+- Logged-in apps are dark. Public pages may stay light.
+- Content sits in rounded cards (radius 16-22px). Rows are label left, value right.
+- Phones: bottom tab bar, 4-5 tabs, icon + label. Active tab = straight 3px green line on top and green text. No outlines, pills or raised shapes.
+- Larger screens: green side menu, green top menu (white active tab with dark green text).
+- Tap targets are at least 48px high. Body text at least 15px.
+- The WhatsApp floating button is for public pages only. Do not show it over a logged-in dashboard.
+
+## Type
+
+- Serif (Georgia) for the MOZLYT wordmark and big headings.
+- System sans-serif for everything else. No other fonts.
+
+## Words and messages
+
+- Dialogs, lists and notices use `LZ.ui` (see `ui-standard.md`). No browser pop-ups, no native dropdowns.
+- Short plain sentences. Name the action on the button ("Delete", "Send problem"), cancel is "Go back".
+- Page titles name the app: "MOZLYT Rider", "MOZLYT HQ", never another brand.
+- Error and fallback pages offer "Try again" and "Go to the shop".
+
+## Emails and messages to customers
+
+Logo on top, MOZLYT green header or button, plain short text, footer with "MOZLYT" and the support WhatsApp. Same wording rules as above.
+
+## Checklist before a pull request
+
+1. Green is the only action colour; no brown tones.
+2. Mobile screenshot of the changed screen looks right in dark mode.
+3. No `alert`, `confirm`, `prompt` or native `<select>` list.
+4. `node --test tests/*.test.mjs` passes; `CACHE` in `sw.js` bumped.
