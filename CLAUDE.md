@@ -1,0 +1,6 @@
+# MOZLYT: notes for anyone (human or AI) working in this repository
+
+- **UI standard (owner requirement):** no browser pop-ups (`alert`, `confirm`, `prompt`) and no phone or browser dropdown lists. Use `LZ.ui` from `js/mz-ui.js`. Every page with a dropdown or dialog loads `<script src="/js/mz-ui.js"></script>` before `mz-api.js`. Read `docs/ui-standard.md` before touching any page.
+- **Guards:** run `node --test tests/*.test.mjs` before every pull request. They run automatically on GitHub too.
+- **Releases:** this is a live customer site. Work on a branch, test, open a pull request, and merge only with the owner's go-ahead.
+- **Service worker:** bump `CACHE` in `sw.js` when shared scripts or pages change, so phones pick up the new version.
