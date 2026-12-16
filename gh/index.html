@@ -364,7 +364,13 @@ body.has-list .wa-float{bottom:84px}
 }
 @media(max-width:959px){
  .hero{background-position:72% 8%;padding:46px 0 40px;border-radius:0 0 40px 40px}
- .hero::before{background:linear-gradient(180deg,rgba(9,26,46,.84) 0%,rgba(9,26,46,.72) 55%,rgba(9,26,46,.60) 100%)}
+ .hero::before{background:linear-gradient(180deg,rgba(9,26,46,.62) 0%,rgba(9,26,46,.48) 55%,rgba(9,26,46,.34) 100%)}
+ .hero .wrap{width:100%;grid-template-columns:minmax(0,1fr);min-width:0}
+ .hero .wrap>*{min-width:0}
+ .hero p.lead,.hero small{max-width:100%;overflow-wrap:break-word}
+ .hero .book{width:100%;max-width:100%;min-width:0}
+ .hero .book form,.hero .book form label,.hero .book form select,.hero .book form input{width:100%;max-width:100%;min-width:0}
+ .hero .book form .two{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 <style id="mz-shapes">
