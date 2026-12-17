@@ -36,7 +36,3 @@ html body .bnav button.on{background:var(--mz-sel)!important;color:var(--mz-mint
  html body #dashView .tabs button svg{stroke:currentColor!important}
 }
 
-/* shop and services bottom tab bar (public pages) */
-html body .bnav2{background:linear-gradient(90deg,var(--mz-nav1),var(--mz-nav2))!important;border-top:1px solid var(--mz-nav-line)!important}
-html body .bnav2 button,html body .bnav2 a{color:var(--mz-nav-text)!important;background:transparent!important;border-radius:12px!important}
-html body .bnav2 .on{background:var(--mz-sel)!important;color:var(--mz-mint)!important}

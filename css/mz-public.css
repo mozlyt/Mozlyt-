@@ -1,40 +1,24 @@
-/* MOZLYT public pages, dark look: near-black pages, deep forest-green header and menus,
-   grey selected item with mint text. Loaded after the page's own styles. */
-:root{color-scheme:dark;--ink:#EAF0F6;--paper:#020202;--white:#0b1016;--line:#1f2a36;--mute:#9fb0c3;--green-d:#34c78d;--mz-nav1:#013b09;--mz-nav2:#022e0b;--mz-nav-line:#085022;--mz-sel:#4a4a4a;--mz-mint:#acfce1;--mz-nav-text:#eef7f1}
-html,body{background:#020202!important;color:#d9e1ea}
-h1,h2,h3,h4,h5,h6,strong,b{color:#fff}
-a{color:#3ddc97}
-input,select,textarea{background:#0b1016!important;color:#fff!important;border-color:#1f2a36!important}
-::placeholder{color:#7f90a3!important}
+/* MOZLYT public pages: luxury white.
+   Pages keep their white background. Deep forest green is used only on buttons. */
+:root{--mz-btn1:#013b09;--mz-btn2:#022e0b;--mz-btn-line:#085022}
 
-/* header */
-html body .mz-header{background:linear-gradient(90deg,var(--mz-nav1),var(--mz-nav2))!important;border-bottom:1px solid var(--mz-nav-line)!important}
-html body .mz-logo{color:#fff!important}html body .mz-logo span{color:#3ddc97!important}
-html body .mz-nav a{color:var(--mz-nav-text)!important}
-html body .mz-nav a:hover{color:#fff!important}
-html body .mz-nav a.mz-cur{background:var(--mz-sel)!important;color:var(--mz-mint)!important;border-bottom:0!important;padding:7px 13px!important;border-radius:10px;font-weight:600}
-html body .mz-login{border-color:var(--mz-nav-line)!important;color:#fff!important;background:transparent!important}
-html body .mz-burger{background:transparent!important;border-color:var(--mz-nav-line)!important}
-html body .mz-burger span{background:#fff!important}
-@media(max-width:860px){
- html body .mz-nav{background:#021f0a!important;border-bottom:1px solid var(--mz-nav-line)!important;box-shadow:0 16px 30px rgba(0,0,0,.5)!important}
- html body .mz-nav>a{border-bottom:1px solid rgba(172,252,225,.14)!important}
- html body .mz-nav a.mz-cur{border-radius:10px;padding:12px 14px!important;margin:4px 0}
+html body .btn.primary,
+html body .mz-btn.mz-primary,
+html body .add,
+html body .paynow,
+html body .sc-go,
+html body .sc-bar button,
+html body .sbox a,
+html body .chip.on,
+html body .sc-t button.on,
+html body .svcnav a.on{
+  background:linear-gradient(135deg,var(--mz-btn1),var(--mz-btn2))!important;
+  border-color:var(--mz-btn-line)!important;
+  color:#fff!important;
+  letter-spacing:.01em;
+  box-shadow:0 6px 16px rgba(1,59,9,.22)
 }
+html body .btn.primary:hover,html body .mz-btn.mz-primary:hover,html body .add:hover,html body .paynow:hover,html body .sc-go:hover{filter:brightness(1.18)}
 
-/* footer */
-html body .mz-footer{background:linear-gradient(135deg,#010f04,#022e0b)!important;color:#b9c7d6!important;border-top:1px solid var(--mz-nav-line)}
-html body .mz-footer a{color:#dbe7df!important}
-html body .mz-footer .mz-logo{color:#fff!important}
-
-/* components that hard-code white */
-html body a.vm,html body .seeK,html body .nudge,html body .cdd .cs,html body label.search,html body button.add,html body .sub-box,html body span.bc,html body section.final,html body .m,html body .v{background:#0b1016!important;border-color:#1f2a36!important;color:#e6edf5!important}
-html body .cdd select{background:#0b1016!important;color:#fff!important;border-color:#1f2a36!important}
-html body .cdd .cs input,html body label.search input{background:transparent!important;color:#fff!important}
-html body button.add{color:#3ddc97!important;border-color:#1F9D6B!important}
-html body .csheet{background:#0b1016!important;color:#e6edf5!important}
-
-/* home page header (plain <header>) */
-html body>header:not(.mz-header){background:linear-gradient(90deg,var(--mz-nav1),var(--mz-nav2))!important;border-bottom:1px solid var(--mz-nav-line)!important}
-html body>header:not(.mz-header) nav a{color:var(--mz-nav-text)!important}
-html body>header:not(.mz-header) nav .lg{background:transparent!important;border:1.5px solid var(--mz-nav-line)!important;color:#fff!important}
+/* refined white: soft hairlines and gentle shadows on cards */
+html body .card{border-color:#E8ECE9!important;box-shadow:0 1px 2px rgba(14,42,71,.04),0 8px 24px rgba(14,42,71,.05)}

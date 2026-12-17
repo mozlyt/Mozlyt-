@@ -20,11 +20,11 @@ Never use MOZLYT green as the main colour inside Lytmoz. Each brand keeps its ow
 
 ## Public pages
 
-The public pages are dark too. They load `css/mz-nav.css` and `css/mz-public.css` (near-black pages, forest-green header, grey selected tab, mint text). Done so far: home, Ghana home, shop, services, about, blog. Location, country and other pages follow.
+The public pages keep their white background in a refined "luxury white" style (`css/mz-public.css`). Deep forest green `#013b09` to `#022e0b` is used **only on buttons** there. The dark look with green menus is for the logged-in dashboards (`css/mz-nav.css`). The home page keeps its original black design.
 
 ## Layout
 
-- Logged-in apps are dark. Public pages may stay light.
+- Logged-in apps are dark. Public pages stay white.
 - Content sits in rounded cards (radius 16-22px). Rows are label left, value right.
 - Phones: forest-green bottom tab bar, 4-5 tabs, icon + label. Active tab = grey rounded pill with mint text and icon.
 - Larger screens: forest-green side menu and top menu, same grey selected item with mint text.
