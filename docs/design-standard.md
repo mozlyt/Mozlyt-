@@ -18,6 +18,10 @@ One look for every MOZLYT screen. Read this with `docs/ui-standard.md` before ch
 Never use the Lytmoz browns or oranges (`#2a2118`, `#4a3a2b`, `#c98b66`, `#d99a73`, `#cfc8bd`, `#e6e1d8`) inside MOZLYT.
 Never use MOZLYT green as the main colour inside Lytmoz. Each brand keeps its own colour.
 
+## Public pages
+
+The public pages are dark too. They load `css/mz-nav.css` and `css/mz-public.css` (near-black pages, forest-green header, grey selected tab, mint text). Done so far: home, Ghana home, shop, services, about, blog. Location, country and other pages follow.
+
 ## Layout
 
 - Logged-in apps are dark. Public pages may stay light.
