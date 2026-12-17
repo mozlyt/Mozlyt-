@@ -6,7 +6,9 @@ One look for every MOZLYT screen. Read this with `docs/ui-standard.md` before ch
 
 | Job | Colour | Use |
 |---|---|---|
-| Action / brand | MOZLYT green `#1F9D6B` (dark `#157650`, light `#3ddc97`) | buttons, active tab, top menu, side menu, confirmations |
+| Action / brand | MOZLYT green `#1F9D6B` (dark `#157650`, light `#3ddc97`) | buttons and confirmations |
+| Navigation bars | Deep forest green `#013b09` to `#022e0b`, line `#085022` | top menu, side menu, bottom tab bar (all in `css/mz-nav.css`) |
+| Selected tab | Grey `#4a4a4a` with mint `#acfce1` text and icons | the active item in any menu or tab bar |
 | Highlight | Gold `#F2B134` | small things only: the GH badge, ratings, money totals |
 | Danger | Red `#E5533D` | delete, cancel, problems |
 | Dark base | `#0a0a0c` page, `#0b1016` cards, `#1f2a36` lines | all logged-in apps |
@@ -20,8 +22,8 @@ Never use MOZLYT green as the main colour inside Lytmoz. Each brand keeps its ow
 
 - Logged-in apps are dark. Public pages may stay light.
 - Content sits in rounded cards (radius 16-22px). Rows are label left, value right.
-- Phones: bottom tab bar, 4-5 tabs, icon + label. Active tab = straight 3px green line on top and green text. No outlines, pills or raised shapes.
-- Larger screens: green side menu, green top menu (white active tab with dark green text).
+- Phones: forest-green bottom tab bar, 4-5 tabs, icon + label. Active tab = grey rounded pill with mint text and icon.
+- Larger screens: forest-green side menu and top menu, same grey selected item with mint text.
 - Tap targets are at least 48px high. Body text at least 15px.
 - The WhatsApp floating button is for public pages only. Do not show it over a logged-in dashboard.
 
@@ -47,3 +49,7 @@ Logo on top, MOZLYT green header or button, plain short text, footer with "MOZLY
 2. Mobile screenshot of the changed screen looks right in dark mode.
 3. No `alert`, `confirm`, `prompt` or native `<select>` list.
 4. `node --test tests/*.test.mjs` passes; `CACHE` in `sw.js` bumped.
+
+## Why the colours are set explicitly
+
+Samsung Browser darkens pages on its own, which turned the bright green into a deep forest green. The owner prefers the deep green, so it is now the real colour in `css/mz-nav.css`, and the file declares `color-scheme: dark`. Chrome and Samsung Browser now show the same thing. Change navigation colours only in that file.

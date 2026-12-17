@@ -1,0 +1,37 @@
+/* MOZLYT navigation look (one source of truth for every dashboard).
+   Deep forest green bars, grey selected tab, mint text and icons.
+   Colours are set here on purpose so Chrome and Samsung Browser show the same thing. */
+:root{color-scheme:dark;--mz-nav1:#013b09;--mz-nav2:#022e0b;--mz-nav-line:#085022;--mz-sel:#4a4a4a;--mz-mint:#acfce1;--mz-nav-text:#eef7f1;--mz-nav-icon:#9fdcc0}
+
+/* top menu (HQ and franchise) */
+html body #hqTop{background:linear-gradient(90deg,var(--mz-nav1),var(--mz-nav2))!important;border-bottom:1px solid var(--mz-nav-line)!important}
+html body #hqTop .tgs,html body #hqTop .tgb,html body #hqTop .tgp{color:var(--mz-nav-text)!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html body #hqTop .tgs:hover,html body #hqTop .tg:hover .tgb,html body #hqTop .tg.open .tgb{background:rgba(255,255,255,.10)!important;color:#fff!important}
+html body #hqTop .tgs.on,html body #hqTop .tgp.on,html body #hqTop .tg.on .tgb{background:var(--mz-sel)!important;color:var(--mz-mint)!important;border-color:transparent!important;box-shadow:none!important;font-weight:600}
+html body #hqTop svg{stroke:currentColor!important}
+html body #hqTop .tgm{background:#021f0a!important;border:1px solid var(--mz-nav-line)!important;box-shadow:0 18px 40px rgba(0,0,0,.45)!important}
+html body #hqTop .tgm button{color:var(--mz-nav-text)!important;background:transparent!important}
+html body #hqTop .tgm button:hover{background:rgba(255,255,255,.10)!important}
+html body #hqTop .tgm svg{stroke:var(--mz-nav-icon)!important}
+
+/* side menu / drawer */
+html body #dtabs,html body #dashView>#dtabs,html body #frBody>#dtabs{background:linear-gradient(165deg,var(--mz-nav1),var(--mz-nav2))!important;border:1px solid var(--mz-nav-line)!important}
+html body #dtabs .ngrp{border-top-color:rgba(172,252,225,.18)!important}
+html body #dtabs .ngl{color:var(--mz-nav-icon)!important}
+html body #dtabs button:not(.on),html body #dashView>#dtabs button:not(.on){color:var(--mz-nav-text)!important;background:transparent!important;box-shadow:none!important}
+html body #dtabs button:not(.on) svg,html body #dashView>#dtabs button:not(.on) svg{stroke:var(--mz-nav-icon)!important}
+html body #dtabs button:hover:not(.on),html body #dashView>#dtabs button:hover:not(.on){background:rgba(255,255,255,.10)!important}
+html body #dtabs button.on,html body #dashView>#dtabs button.on{background:var(--mz-sel)!important;color:var(--mz-mint)!important;font-weight:600!important}
+html body #dtabs button.on svg,html body #dashView>#dtabs button.on svg{stroke:var(--mz-mint)!important}
+html body #dtabs .navhelp{background:var(--mz-nav2)!important;border:1px solid var(--mz-nav-line)!important}
+
+/* bottom tab bar on phones */
+html body .bnav,html body #dashView .tabs.bnav{background:linear-gradient(90deg,var(--mz-nav1),var(--mz-nav2))!important;border-top:1px solid var(--mz-nav-line)!important}
+html body .bnav button{color:var(--mz-nav-text)!important;background:transparent!important}
+html body .bnav button.on{background:var(--mz-sel)!important;color:var(--mz-mint)!important;border-radius:12px!important}
+@media(max-width:820px){
+ html body #dashView .tabs{background:linear-gradient(90deg,var(--mz-nav1),var(--mz-nav2))!important;border-top:1px solid var(--mz-nav-line)!important}
+ html body #dashView .tabs button{color:var(--mz-nav-text)!important;background:transparent!important;border:0!important;border-radius:12px!important;box-shadow:none!important;transform:none!important;margin:2px!important}
+ html body #dashView .tabs button.on{background:var(--mz-sel)!important;color:var(--mz-mint)!important;box-shadow:none!important;font-weight:600!important}
+ html body #dashView .tabs button svg{stroke:currentColor!important}
+}
