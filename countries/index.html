@@ -90,7 +90,7 @@ html.mz-ready .mz-header{animation:mzIn .8s both}
   function build(){
     var s=document.createElement('div');s.id='mzs';s.setAttribute('aria-hidden','true');
     var w='MOZLYT'.split('').map(function(c,i){return '<i style="animation-delay:'+(1.05+i*.08)+'s,'+(1.9+i*.14)+'s">'+c+'</i>'}).join('');
-    s.innerHTML='<div class="cone"></div><div class="beam"></div><div class="stage"><div class="glow"></div><div class="mark"><img src="/img/logo.png" alt="" width="112" height="112"></div><div class="word">'+w+'</div><div class="rule"></div><div class="tag">Wellness &middot; Fitness &middot; Beauty</div></div>';
+    s.innerHTML='<div class="cone"></div><div class="beam"></div><div class="stage"><div class="glow"></div><div class="mark"><img src="/img/logo-light.png" alt="" width="112" height="112"></div><div class="word">'+w+'</div><div class="rule"></div><div class="tag">Wellness &middot; Fitness &middot; Beauty</div></div>';
     document.body.appendChild(s);
     function done(){if(fin)return;fin=1;s.classList.add('out');ready();setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},800)}
     s.addEventListener('click',done);
