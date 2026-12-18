@@ -32,3 +32,11 @@ html body h1,html body h2,html body h3{font-family:Georgia,"Times New Roman",ser
 html body .card,html body .pc,html body .box{background:#FFFFFF!important;border:1px solid #ECEFEC!important;border-radius:16px;box-shadow:0 1px 2px rgba(14,42,71,.04),0 10px 30px rgba(14,42,71,.06)}
 html body section,html body .cat{background-color:transparent}
 html body .btn.primary,html body .mz-btn.mz-primary,html body .add,html body .paynow,html body .sc-go{border-radius:12px!important}
+
+/* one green on the public site: the deep forest green (replaces the brighter green) */
+:root{--green:#0a4d14;--green-d:#013b09}
+html body .mz-logo span:not(.mz-cc){color:#0a4d14!important}
+html body .step i,html body .steps li i,html body .where span.g,html body span.g{background:#013b09!important;border-color:#013b09!important;color:#fff!important}
+html body .zone,html body .val{border-color:#cfe0d3!important}
+html body .zone b,html body .val b{color:#013b09!important}
+html body a.vm,html body .vm{color:#0a4d14!important}
