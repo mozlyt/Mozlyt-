@@ -6,7 +6,7 @@
   "start_url": "/seller.html?app=1",
   "scope": "/seller",
   "display": "standalone",
-  "background_color": "#000000",
+  "background_color": "#ffffff",
   "theme_color": "#0E2A47",
   "icons": [
     {
