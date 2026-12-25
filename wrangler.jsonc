@@ -14,6 +14,10 @@
     "html_handling": "none",
     "not_found_handling": "none"
   },
+  "routes": [
+    { "pattern": "mozlyt.com", "custom_domain": true },
+    { "pattern": "www.mozlyt.com", "custom_domain": true }
+  ],
   "workers_dev": true,
   "preview_urls": false
 }
