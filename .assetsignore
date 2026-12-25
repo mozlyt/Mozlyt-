@@ -1,0 +1,17 @@
+# Files that stay in the repository but are never published on mozlyt.com
+.git
+.github
+.wrangler
+node_modules
+.assetsignore
+wrangler.jsonc
+CNAME
+.nojekyll
+CLAUDE.md
+HOW-TO-*.txt
+mozlyt-products-template.csv
+_src
+cloudflare
+docs
+tests
+tools
