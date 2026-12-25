@@ -1,0 +1,19 @@
+// MOZLYT on Cloudflare (Workers & Pages, free plan).
+// Cloudflare publishes the website files from this repository every time main changes.
+// "html_handling": "none" keeps every address exactly as it was on GitHub Pages
+// (about.html stays about.html, with no redirects), and cloudflare/site.js fills the gaps:
+// "/" and folders open their index.html, /about opens about.html, unknown addresses show 404.html.
+// Files that are not part of the website (notes, tests, tools) are listed in .assetsignore.
+{
+  "name": "mozlyt-site",
+  "main": "cloudflare/site.js",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}
