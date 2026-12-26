@@ -19,7 +19,10 @@
   function pays(r, mine) { return (r || []).map(function (p) { var s = p.status; if (!mine && s !== 'pending') return null; return { k: 'pay' + p.id + s, t: p.created_at, x: mine ? (s === 'confirmed' ? 'Payment confirmed' : s === 'rejected' ? 'Payment was not accepted' : 'Payment waiting to be checked') : 'Payment waiting to be confirmed' + (p.amount != null ? ' · ' + money(p.amount) : '') }; }).filter(Boolean); }
 
   var SRC = {
-    admin: function () { return Promise.all([q('bookings', 'select=*&order=created_at.desc&limit=25'), q('orders', 'select=*&order=created_at.desc&limit=25'), q('franchise_applications', 'select=*&order=created_at.desc&limit=25'), q('provider_applications', 'select=*&order=created_at.desc&limit=25'), q('subscription_payments', 'select=*&order=created_at.desc&limit=25')]).then(function (r) { return [].concat(bk(r[0], 1).filter(function (x) { return !/cancelled/.test(x.x); }), od(r[1], 1), pend(r[2], 'Franchise request'), pend(r[3], 'Provider application'), pays(r[4], 0)); }); },
+    /* HQ admins: the saved HQ notifications (read state kept on the server, the same on every phone); the old lists if those cannot load */
+    admin: function () { return rpc('mz_notif_list', { p_limit: 40 }).then(function (d) { if (!d || !d.items) return SRC.adminOld();
+      return d.items.map(function (n) { return { k: 'n' + n.id, id: n.id, t: n.at, r: !!n.read, x: n.title + (n.body ? ' · ' + n.body : ''), link: n.link }; }); }); },
+    adminOld: function () { return Promise.all([q('bookings', 'select=*&order=created_at.desc&limit=25'), q('orders', 'select=*&order=created_at.desc&limit=25'), q('franchise_applications', 'select=*&order=created_at.desc&limit=25'), q('provider_applications', 'select=*&order=created_at.desc&limit=25'), q('subscription_payments', 'select=*&order=created_at.desc&limit=25')]).then(function (r) { return [].concat(bk(r[0], 1).filter(function (x) { return !/cancelled/.test(x.x); }), od(r[1], 1), pend(r[2], 'Franchise request'), pend(r[3], 'Provider application'), pays(r[4], 0)); }); },
     franchise: function () { var me = uid(); return Promise.all([q('bookings', 'select=*&franchise_id=eq.' + me + '&order=created_at.desc&limit=25'), q('orders', 'select=*&order=created_at.desc&limit=25'), q('provider_applications', 'select=*&franchise_id=eq.' + me + '&order=created_at.desc&limit=25'), q('riders', 'select=*&franchise_id=eq.' + me + '&order=created_at.desc&limit=25'), q('subscription_payments', 'select=*&franchise_id=eq.' + me + '&order=created_at.desc&limit=25')]).then(function (r) { return [].concat(bk(r[0], 1), od(r[1], 1), pend(r[2], 'Provider application'), pend(r[3], 'Rider application'), pays(r[4], 0)); }); },
     seller: function () { var me = uid(); return Promise.all([q('orders', 'select=*&seller_id=eq.' + me + '&order=created_at.desc&limit=25'), q('subscription_payments', 'select=*&seller_id=eq.' + me + '&order=created_at.desc&limit=10')]).then(function (r) { return [].concat(od(r[0], 1), pays(r[1], 1)); }); },
     provider: function () { return rpc('provider_dispatch_state').then(function (d) { d = d || {}; return (d.offers || []).map(function (o) { return { k: 'off' + o.id, t: o.created_at || null, x: 'New job request · ' + (o.service || '') + (o.area ? ' · ' + o.area : '') }; }).concat((d.jobs || []).map(function (j) { return { k: 'job' + j.id + (j.cancelled ? 'x' : ''), t: j.created_at || null, x: (j.cancelled ? 'Job cancelled' : 'Job assigned to you') + ' #' + j.id + ' · ' + (j.service || '') }; })); }); },
@@ -30,10 +33,10 @@
   /* ---- unread tracking, saved on this phone per person ---- */
   function seen() { if (!SEEN) { SEEN = ls(KEY) || null; } return SEEN; }
   function save() { var a = Object.keys(SEEN); if (a.length > 400) { a.slice(0, a.length - 400).forEach(function (k) { delete SEEN[k]; }); } ls(KEY, SEEN); }
-  function unread() { return ITEMS.filter(function (i) { return !SEEN[i.k]; }); }
+  function unread() { return ITEMS.filter(function (i) { return !SEEN[i.k] && !i.r; }); }
 
   function beep() { try { var C = window.AudioContext || window.webkitAudioContext, c = new C(), o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 880; g.gain.value = .08; o.start(); setTimeout(function () { o.stop(); c.close(); }, 180); } catch (e) { } }
-  function popup(t) { try { if ('Notification' in window && Notification.permission === 'granted') new Notification('MOZLYT', { body: t, icon: '/img/logo.png' }); } catch (e) { } }
+  function popup(t) { try { if (cfg && cfg.role === 'admin' && window.MZPush && window.MZPush.on) return; /* the phone alert already showed it */ if ('Notification' in window && Notification.permission === 'granted') new Notification('MOZLYT', { body: t, icon: '/img/logo.png' }); } catch (e) { } }
 
   function css() {
     if ($('#mzb-css')) return; var s = document.createElement('style'); s.id = 'mzb-css';
@@ -64,9 +67,14 @@
     var p = box._p; if (p.hidden) return;
     var al = ('Notification' in window) ? Notification.permission : 'none';
     p.innerHTML = '<div class="mzb-h"><b>Notifications</b><button type="button" data-r>Mark all as read</button></div><div class="mzb-l">' +
-      (ITEMS.length ? ITEMS.map(function (i) { return '<div class="mzb-i' + (SEEN[i.k] ? '' : ' u') + '">' + esc(i.x) + (i.t ? '<small>' + esc(when(i.t)) + '</small>' : '') + '</div>'; }).join('') : '<div class="mzb-e">Nothing new yet. We will tell you here.</div>') +
-      '</div><div class="mzb-f"><span>' + (al === 'granted' ? 'Pop-up alerts are on' : 'Get a pop-up when something arrives') + '</span>' + (al === 'granted' || al === 'none' ? '' : '<button type="button" data-a>Turn on</button>') + '</div>';
-    p.querySelector('[data-r]').onclick = function () { ITEMS.forEach(function (i) { SEEN[i.k] = 1; }); save(); draw(); };
+      (ITEMS.length ? ITEMS.map(function (i, n) { return '<div class="mzb-i' + (SEEN[i.k] || i.r ? '' : ' u') + '"' + (i.link ? ' data-i="' + n + '" role="button" tabindex="0" style="cursor:pointer"' : '') + '>' + esc(i.x) + (i.t ? '<small>' + esc(when(i.t)) + '</small>' : '') + '</div>'; }).join('') : '<div class="mzb-e">Nothing new yet. We will tell you here.</div>') +
+      '</div><div class="mzb-f">' + (cfg.role === 'admin' && window.MZPush ? '<span>' + (window.MZPush.on ? 'Phone alerts are on' : 'Get alerts on your phone, even when HQ is closed') + '</span><button type="button" data-hq>' + (window.MZPush.on ? 'Settings' : 'Turn on') + '</button>'
+      : '<span>' + (al === 'granted' ? 'Pop-up alerts are on' : 'Get a pop-up when something arrives') + '</span>' + (al === 'granted' || al === 'none' ? '' : '<button type="button" data-a>Turn on</button>')) + '</div>';
+    p.querySelector('[data-r]').onclick = function () { ITEMS.forEach(function (i) { SEEN[i.k] = 1; }); save(); draw(); if (cfg.role === 'admin' && ITEMS.some(function (i) { return i.id; })) { rpc('mz_notif_read', { p_ids: null }); if (window.MZPush) window.MZPush.refresh(); } };
+    function tab(t) { var x = document.querySelector('#dtabs [data-t=' + t + ']'); toggle(false); if (x) x.click(); }
+    var hq = p.querySelector('[data-hq]'); if (hq) hq.onclick = function () { tab('alerts'); };
+    p.querySelectorAll('[data-i]').forEach(function (el) { el.onclick = function () { var i = ITEMS[+el.dataset.i]; if (!i) return; SEEN[i.k] = 1; save();
+      if (i.id && !i.r) { i.r = true; rpc('mz_notif_read', { p_ids: [i.id] }); } if (/^[a-z0-9_-]{1,40}$/.test(i.link || '') && i.link !== 'alerts') tab(i.link); else tab('alerts'); if (window.MZPush) window.MZPush.refresh(); }; });
     var ab = p.querySelector('[data-a]'); if (ab) ab.onclick = function () { Notification.requestPermission().then(function () { beep(); draw(); }); };
   }
   function toggle(v) { open = v === undefined ? !open : v; box._p.hidden = !open; if (open) { draw(); } }
@@ -76,7 +84,7 @@
     SRC[cfg.role]().then(function (r) {
       var cut = Date.now() - 14 * 864e5;
       ITEMS = (r || []).filter(function (i) { return !i.t || new Date(i.t).getTime() > cut; }).sort(function (a, b) { return (b.t ? new Date(b.t) : Date.now()) - (a.t ? new Date(a.t) : Date.now()); }).slice(0, 40);
-      if (!seen()) { SEEN = {}; ITEMS.forEach(function (i) { SEEN[i.k] = 1; }); save(); } // first time on this phone: start clean
+      if (!seen()) { SEEN = {}; ITEMS.forEach(function (i) { if (!i.id) SEEN[i.k] = 1; }); save(); } // first time on this phone: start clean (saved HQ notifications keep their own read state)
       else if (!first) { var nw = unread().filter(function (i) { return !i._p; }); if (nw.length) { beep(); popup(nw[0].x + (nw.length > 1 ? ' (+' + (nw.length - 1) + ' more)' : '')); } }
       ITEMS.forEach(function (i) { i._p = 1; });
       first = false; draw();
