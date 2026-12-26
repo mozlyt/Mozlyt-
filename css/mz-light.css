@@ -309,3 +309,18 @@ html:not(.mz-custom) body .mz-ctas .mz-btn.mz-primary~.mz-btn.mz-primary{backgro
 html:not(.mz-custom) body .mz-nav,html:not(.mz-custom) body .mz-open .mz-nav{background:var(--mz-white)!important;background-image:none!important}
 html:not(.mz-custom) body .mz-nav>a,html:not(.mz-custom) body .mz-nav a:not(.mz-btn){color:var(--mz-ink)!important;border-bottom-color:var(--mz-mist)!important}
 html:not(.mz-custom) body .mz-nav a.mz-cur{color:var(--mz-green)!important}
+
+/* Dropdowns: the closed box looks like a MOZLYT picker (tapping it opens the LZ.ui list from js/mz-ui.js) */
+html:not(.mz-custom) body select:not([multiple]){-webkit-appearance:none!important;-moz-appearance:none!important;appearance:none!important;background-color:var(--mz-white)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230F4C3A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:12px 8px!important;color:var(--mz-ink)!important;-webkit-text-fill-color:var(--mz-ink)!important;border:1px solid var(--mz-mist)!important;border-radius:999px!important;padding:10px 40px 10px 16px!important;min-height:44px;font-weight:600!important;box-shadow:none!important;text-overflow:ellipsis}
+html:not(.mz-custom) body select:not([multiple]):focus,html:not(.mz-custom) body select:not([multiple]):hover{border-color:var(--mz-green)!important;outline:none}
+html:not(.mz-custom) body select:not([multiple]):focus-visible{box-shadow:0 0 0 3px var(--mz-sage)!important}
+html:not(.mz-custom) body select:disabled{opacity:.55}
+/* The list the dropdown opens, in the new palette */
+html:not(.mz-custom) body .lz-dlg-wrap{--white:#FFFFFF;--paper:#F8F7F4;--ink:#1C2421;--line:#E2E0DB;--mute:#5C6864;--green:#0F4C3A;--green-d:#0F4C3A}
+html:not(.mz-custom) body .lz-pick-title{color:var(--mz-ink)!important}
+html:not(.mz-custom) body .lz-pick-o{color:var(--mz-ink)!important;-webkit-text-fill-color:var(--mz-ink)!important}
+html:not(.mz-custom) body .lz-pick-o:hover{background:var(--mz-alabaster,#F8F7F4)!important}
+html:not(.mz-custom) body .lz-pick-o.on{background:var(--mz-sage)!important;border-color:var(--mz-sage-line)!important;color:var(--mz-green)!important;-webkit-text-fill-color:var(--mz-green)!important}
+html:not(.mz-custom) body .lz-pick-o i{border-color:var(--mz-mist)!important;background:var(--mz-white)!important}
+html:not(.mz-custom) body .lz-pick-o.on i{border-color:var(--mz-green)!important;background:var(--mz-green)!important}
+html:not(.mz-custom) body .lz-pick-find{background:var(--mz-white)!important;border:1px solid var(--mz-mist)!important;border-radius:999px!important;color:var(--mz-ink)!important}
