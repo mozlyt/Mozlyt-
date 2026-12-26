@@ -279,7 +279,7 @@
       row('chat', 'mzaLC', '', 'Live chat<span id="mzaUn"></span>', 'Chat with support directly on MOZLYT.') +
       (l ? row('wa', '', l, 'WhatsApp support', 'Continue the conversation on WhatsApp.') : '') +
       row('sms', '', 'sms:+233538729743', 'Text message (SMS)', 'Send a normal text from your phone.') +
-      row('mail', '', 'mailto:Info@mozlyt.com', 'Email', 'Info@mozlyt.com');
+      row('mail', '', 'mailto:support@mozlyt.com', 'Email', 'support@mozlyt.com');
     $('#mzaLC').onclick = function () { HS = 'chat'; mainView(); };
     MZ.rpc('my_support_unread', {}).then(function (n) { if (n > 0 && $('#mzaUn')) $('#mzaUn').textContent = ' - ' + n + ' new'; }, function () { });
   }

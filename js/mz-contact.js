@@ -1,7 +1,7 @@
 /* MOZLYT contact chooser: Live chat, WhatsApp, Text message, Email.
    Replaces the direct WhatsApp links on the chat buttons (.wa-float, #bnChat). */
 (function () {
-  var WA = '233538729743', SMS = '+233538729743', MAIL = 'Info@mozlyt.com';
+  var WA = '233538729743', SMS = '+233538729743', MAIL = 'support@mozlyt.com';
   var HI = 'Hello MOZLYT, I would like to know more.';
   var css = '.mzc{position:fixed;inset:0;background:rgba(28,36,33,.55);z-index:9000;display:none;align-items:flex-end;justify-content:center}.mzc.on{display:flex}' +
     '.mzc-p{background:#fff;width:100%;max-width:460px;border-radius:20px 20px 0 0;padding:18px 16px 22px;font-family:inherit;color:#1C2421;max-height:92vh;overflow:auto}' +
