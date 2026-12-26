@@ -564,6 +564,33 @@ body>#feedWrap{max-width:1120px;margin:0 auto;padding:0 20px}@media(max-width:60
 </nav>
 <div class="csheet" id="csheet" hidden><div class="csbg" id="csbg"></div><div class="csbox"><h3>Categories</h3><div id="csList"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="ctsheet" id="ctSheet" hidden><div class="ctbg" id="ctBg"></div><div class="ctbox" role="dialog" aria-modal="true" aria-labelledby="ctH"><div class="cth"><h3 id="ctH">Your cart</h3><button type="button" id="ctX" aria-label="Close cart">&times;</button></div><div id="ctList"></div><div class="cttot" id="ctTot"></div><button type="button" class="btn primary" id="ctGo">Checkout</button><button type="button" class="ctkeep" id="ctKeep">Keep shopping</button><button type="button" class="ctclr" id="ctClr">Clear cart</button></div></div>
+<style id="ct-css">
+.ctsheet{position:fixed;inset:0;z-index:250}.ctsheet[hidden]{display:none}
+.ctbg{position:absolute;inset:0;background:rgba(28,36,33,.5)}
+.ctbox{position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;color:#1C2421;border-radius:20px 20px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;display:flex;flex-direction:column;gap:10px;box-shadow:0 -10px 30px rgba(28,36,33,.18)}
+.ctbox:before{content:'';align-self:center;width:40px;height:4px;border-radius:4px;background:#E2E0DB;flex:none}
+@media(min-width:700px){.ctbox{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:460px;border-radius:20px}.ctbox:before{display:none}}
+.cth{display:flex;align-items:center;justify-content:space-between}.cth h3{margin:0;font-size:21px}
+#ctX{width:40px;height:40px;border-radius:999px;border:1px solid #E2E0DB;background:#fff;color:#1C2421;font-size:22px;line-height:1;cursor:pointer}
+.ctrow{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid #E2E0DB}
+.ctrow img,.ctph{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#E8F1EE;display:block}
+.ctmid{display:flex;flex-direction:column;gap:3px;min-width:0}.ctmid b{font-size:14.5px;line-height:1.3}.ctpr{font-size:13px;color:#5C6864}
+.ctq{display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}
+.ctq button[data-q]{width:34px;height:34px;border-radius:999px;border:2px solid #0F4C3A;background:#fff;color:#0F4C3A;font:700 18px/1 system-ui,sans-serif;cursor:pointer;padding:0}
+.ctq span{min-width:22px;text-align:center;font-weight:700}
+.ctq .ctrm{border:0;background:none;color:#5C6864;text-decoration:underline;font-size:13px;cursor:pointer;padding:6px 4px;margin-left:4px}
+.ctline{font-weight:700;font-size:14px;white-space:nowrap;padding-top:2px}
+.cttot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;padding:6px 0 2px;font-size:15px}.cttot b{font-size:19px;color:#0F4C3A}.cttot small{flex-basis:100%;color:#5C6864;font-size:12.5px}
+#ctGo{width:100%;min-height:48px;font-size:16px;border-radius:999px;cursor:pointer}
+.ctkeep{min-height:44px;border-radius:999px;border:1px solid #E2E0DB;background:#fff;color:#1C2421;font:700 15px system-ui,sans-serif;cursor:pointer}
+.ctclr{align-self:center;border:0;background:none;color:#5C6864;text-decoration:underline;font-size:13.5px;cursor:pointer;padding:6px}
+#toast.toast{z-index:400}
+#toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px;width:min(92vw,440px);max-width:none!important}
+body.ct-open #toast.toast{bottom:auto!important;top:calc(12px + env(safe-area-inset-top))}
+#toast.act button{flex:none;border:2px solid #0F4C3A;background:#fff;color:#0F4C3A;border-radius:999px;padding:6px 14px;font:700 13.5px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+</style>
+
 
 <style id="mz-pmod">.card .pic,.card h3{cursor:pointer}
 .pmod{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:14px}.pmod[hidden]{display:none}.pbg{position:absolute;inset:0;background:rgba(10,20,15,.6)}
@@ -585,22 +612,25 @@ var INLINE_CSV="category,name,price,status,photo\nMassage tools and recovery,Ful
   var shelves=document.getElementById('shelves'),chips=document.querySelector('.chips .wrap'),empty=document.getElementById('empty'),
       bar=document.getElementById('listbar'),cnt=document.getElementById('lcount'),send=document.getElementById('lsend'),toast=document.getElementById('toast'),
       q=document.getElementById('q'),list=[],ALL={},t,NS='http://www.w3.org/2000/svg';
-  function say(s){toast.textContent=s;toast.classList.add('show');clearTimeout(t);t=setTimeout(function(){toast.classList.remove('show')},1500)}
-  function msg(){return "Hello MOZLYT, I would like prices and availability for:\n"+list.map(function(n,i){return (i+1)+". "+n}).join("\n")+"\n\nMy area: "}
+  function say(s,act,fn,ms){toast.textContent=s;toast.classList.toggle('act',!!act);if(act){var ab=document.createElement('button');ab.type='button';ab.textContent=act;ab.onclick=function(){toast.classList.remove('show');fn()};toast.appendChild(ab)}toast.classList.add('show');clearTimeout(t);t=setTimeout(function(){toast.classList.remove('show')},ms||(act?4000:1500))}
+  function grp(){var o=[],m={};list.forEach(function(n){if(m[n])m[n].q++;else{m[n]={n:n,q:1};o.push(m[n])}});return o}
+  function qn(g){return (g.q>1?g.q+' x ':'')+g.n}
+  function lines(){return grp().map(function(g,i){return (i+1)+'. '+qn(g)}).join('\n')}
+  function msg(){return "Hello MOZLYT, I would like prices and availability for:\n"+lines()+"\n\nMy area: "}
   function payTotal(){var b=document.getElementById('shipPay'),n=document.getElementById('shipPayNote');if(!b)return;var t=0,ok=list.length>0;list.forEach(function(nm){var o=ALL[nm],pr=o&&o.p?o.p.price:'';var a=/^[\d.,\s]+$/.test(pr||'')?parseFloat(String(pr).replace(/[,\s]/g,'')):0;if(a>0)t+=a;else ok=false});
-    if(ok&&t>0){t=Math.round(t*100)/100;b.style.display='block';n.style.display='block';b.textContent='Checkout - '+priceText(String(t));b.href='/pay.html?amount='+encodeURIComponent(t)+'&item='+encodeURIComponent(list.join(', ').slice(0,110))}else{b.style.display='none';n.style.display='none'}}
+    if(ok&&t>0){t=Math.round(t*100)/100;b.style.display='block';n.style.display='block';b.textContent='Checkout - '+priceText(String(t));b.href='/pay.html?amount='+encodeURIComponent(t)+'&item='+encodeURIComponent(grp().map(qn).join(', ').slice(0,110))}else{b.style.display='none';n.style.display='none'}}
   var GT=null,GP=null,GS=0;
-  function ghItems(){return list.map(function(nm){var o=ALL[nm],pr=o&&o.p?o.p.price:'',a=/^[\d.,\s]+$/.test(pr||'')?parseFloat(String(pr).replace(/[,\s]/g,'')):0;return{product_id:nm,name:nm,qty:1,price:a>0?a:0}})}
+  function ghItems(){return grp().map(function(g){var nm=g.n,o=ALL[nm],pr=o&&o.p?o.p.price:'',a=/^[\d.,\s]+$/.test(pr||'')?parseFloat(String(pr).replace(/[,\s]/g,'')):0;return{product_id:nm,name:nm,qty:g.q,price:a>0?a:0}})}
   function ghSend(items){if(!window.MZ||!MZ.loggedIn||!MZ.loggedIn())return;var go=function(a){if(a&&a.joined&&a.phone)MZ.rpc('shop_touch',{p_slug:'mozlyt-gh',p_name:a.name||'',p_phone:a.phone,p_email:a.email||'',p_items:items,p_marketing:null}).catch(function(){})};if(GP)go(GP);else MZ.rpc('get_my_account',{p_slug:'mozlyt-gh'}).then(function(a){GP=a;go(a)},function(){})}
   function ghTouch(){if(list.length)GS=1;if(!GS)return;clearTimeout(GT);GT=setTimeout(function(){ghSend(ghItems())},2000)}
   function ghDone(){clearTimeout(GT);GS=0;ghSend([])}
-  function refresh(){try{localStorage.setItem('mz-gh-list',JSON.stringify(list))}catch(x){}try{ghTouch()}catch(x){}cnt.textContent=list.length;var bc=document.getElementById('bnCartN');if(bc){bc.textContent=list.length;bc.hidden=!list.length}var cb=document.getElementById('mzCartN');if(cb){cb.textContent=list.length;cb.hidden=!list.length}bar.classList.toggle('show',list.length>0);document.body.classList.toggle('has-list',list.length>0);var L=list.map(function(n,i){return (i+1)+'. '+n}).join('\n');var y=document.getElementById('shipYes'),no=document.getElementById('shipNo');if(y){y.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hello MOZLYT, I would like to buy and I request shipment for:\n'+L+'\n\nMy delivery area: ');no.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hello MOZLYT, please send me the price and availability for:\n'+L)}}
+  function refresh(){try{localStorage.setItem('mz-gh-list',JSON.stringify(list))}catch(x){}try{ghTouch()}catch(x){}cnt.textContent=list.length;var bc=document.getElementById('bnCartN');if(bc){bc.textContent=list.length;bc.hidden=!list.length}var cb=document.getElementById('mzCartN');if(cb){cb.textContent=list.length;cb.hidden=!list.length}bar.classList.toggle('show',list.length>0);document.body.classList.toggle('has-list',list.length>0);var L=lines();var y=document.getElementById('shipYes'),no=document.getElementById('shipNo');if(y){y.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hello MOZLYT, I would like to buy and I request shipment for:\n'+L+'\n\nMy delivery area: ');no.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hello MOZLYT, please send me the price and availability for:\n'+L)}}
   var RATES=[];
   function fmtKg(w){w=Number(w);return (Math.round(w*100)/100)+' kg'}
   function loadRates(){if(!window.MZ||!MZ.rpc)return setTimeout(loadRates,600);MZ.rpc('country_delivery_rates',{p_country:MZ.cc}).then(function(r){RATES=r||[]},function(){})}
   loadRates();
   function shipEst(){var box=document.getElementById('shipEst');if(!box)return;if(!list.length){box.style.display='none';return}
-    var tot=0,rows=list.map(function(nm){var o=ALL[nm],p=o&&o.p,w=p&&p.weight>0?Number(p.weight):1;tot+=w;return '<div style="display:flex;justify-content:space-between;gap:10px"><span>'+nm.replace(/[<>&]/g,'')+'</span><span>'+fmtKg(w)+'</span></div>'}).join('');
+    var tot=0,rows=grp().map(function(g){var nm=g.n,o=ALL[nm],p=o&&o.p,w=(p&&p.weight>0?Number(p.weight):1)*g.q;tot+=w;return '<div style="display:flex;justify-content:space-between;gap:10px"><span>'+qn(g).replace(/[<>&]/g,'')+'</span><span>'+fmtKg(w)+'</span></div>'}).join('');
     var VL={bike:'Motorbike rider',bicycle:'Bicycle',walk:'On foot (walking)',car:'Car',pickup:'Pickup truck',truck:'Truck',personal:'Personal delivery'},vs=[];RATES.forEach(function(r){var v=r.vehicle||'bike';if(vs.indexOf(v)<0)vs.push(v)});
     var opts=vs.map(function(v){var rs=RATES.filter(function(r){return(r.vehicle||'bike')===v}),f=null;for(var i=0;i<rs.length;i++){if(Number(rs[i].up_to_kg)>=tot){f=Number(rs[i].fee);break}}return{v:v,fee:f}});
     var okv=opts.filter(function(o){return o.fee!=null}).sort(function(a,b){return a.fee-b.fee});
@@ -654,7 +684,33 @@ var INLINE_CSV="category,name,price,status,photo\nMassage tools and recovery,Ful
   (function(){var sb=document.getElementById('sbox'),gate=document.getElementById('shipGate'),main=document.getElementById('shipMain'),guest=0;
   function openBox(){try{var f0=document.getElementById('shipForm'),d0=document.getElementById('shipDone');if(f0)f0.style.display='none';if(d0)d0.style.display='none'}catch(x){}try{payTotal()}catch(x){}try{shipMode()}catch(x){}try{shipEst()}catch(x){}var need=!guest&&window.MZ&&MZ.loggedIn&&!MZ.loggedIn()&&window.MZAccount;gate.style.display=need?'block':'none';main.style.display=need?'none':'block';sb.classList.add('show')}
   gate.addEventListener('click',function(e){var id=e.target.id;if(id==='gateGuest'){guest=1;openBox()}else if(id==='gateUp'||id==='gateIn'){sb.classList.remove('show');MZAccount.openAuth(id==='gateUp'?'up':'in')}});
-  send.addEventListener('click',function(e){e.preventDefault();openBox()});var mc=document.getElementById('mzCart');if(mc)mc.addEventListener('click',function(){if(!list.length){say('Your list is empty. Tap Add to list on a product.');return}openBox()});sb.addEventListener('click',function(e){if(e.target.id==='shipYes'||e.target.id==='shipPay'||e.target.id==='shipNo'){try{ghDone()}catch(x){}}if(e.target===sb||e.target.id==='shipX'||e.target.id==='shipYes'||e.target.id==='shipPay'||e.target.id==='shipNo')sb.classList.remove('show')})})();
+  send.addEventListener('click',function(e){e.preventDefault();openBox()});var mc=document.getElementById('mzCart');if(mc)mc.addEventListener('click',function(){if(!list.length){say('Your list is empty. Tap Add to list on a product.');return}openCart()});sb.addEventListener('click',function(e){if(e.target.id==='shipYes'||e.target.id==='shipPay'||e.target.id==='shipNo'){try{ghDone()}catch(x){}}if(e.target===sb||e.target.id==='shipX'||e.target.id==='shipYes'||e.target.id==='shipPay'||e.target.id==='shipNo')sb.classList.remove('show')})})();
+  /* cart screen: items, quantity, remove, total, then checkout */
+  var $c=function(i){return document.getElementById(i)};
+  function escC(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function amtOf(nm){var o=ALL[nm],pr=o&&o.p?o.p.price:'';return /^[\d.,\s]+$/.test(pr||'')?parseFloat(String(pr).replace(/[,\s]/g,'')):0}
+  function moneyC(a){return 'GH\u20B5 '+(Math.round(a*100)/100).toLocaleString('en-US',{maximumFractionDigits:2})}
+  function syncAll(){shelves.querySelectorAll('.card').forEach(function(c){var ab=c.querySelector('.add');if(ab&&!ab.disabled)setBtn(ab,list.indexOf(c.querySelector('h3').textContent)>-1)})}
+  function renderCart(){var G=grp(),tot=0,all=true;$c('ctH').textContent='Your cart ('+list.length+')';
+    $c('ctList').innerHTML=G.map(function(g){var o=ALL[g.n],p=o&&o.p,a=amtOf(g.n),e=escC(g.n);if(a>0)tot+=a*g.q;else all=false;
+      return '<div class="ctrow" data-n="'+e+'">'+(p&&p.photo?'<img src="'+escC(p.photo)+'" alt="" width="64" height="64" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<span class="ctph"></span>')+
+        '<div class="ctmid"><b>'+e+'</b><span class="ctpr">'+(a>0?moneyC(a)+(g.q>1?' each':''):'Price on request')+'</span>'+
+        '<div class="ctq"><button type="button" data-q="-1" aria-label="One less '+e+'">&minus;</button><span aria-label="Quantity">'+g.q+'</span><button type="button" data-q="1" aria-label="One more '+e+'">+</button><button type="button" class="ctrm" data-rm="1">Remove</button></div></div>'+
+        '<div class="ctline">'+(a>0?moneyC(a*g.q):'')+'</div></div>'}).join('');
+    $c('ctTot').innerHTML=all?'<span>Total</span><b>'+moneyC(tot)+'</b>':(tot>0?'<span>Total so far</span><b>'+moneyC(tot)+'</b><small>Some items are priced on request. We confirm their price on WhatsApp.</small>':'<span>Prices on request</span><small>We confirm prices on WhatsApp before you pay.</small>')}
+  function navSync(){var c=$c('bnCart'),h=$c('bnHome'),sb=$c('sbox');if(!c||!h)return;var on=!$c('ctSheet').hidden||(sb&&sb.classList.contains('show'));
+    if(on){c.classList.add('on');if(h.classList.contains('on')){h.classList.remove('on');c.dataset.home='1'}}else{c.classList.remove('on');if(c.dataset.home){h.classList.add('on');delete c.dataset.home}}}
+  function openCart(){if(!list.length){say('Your list is empty. Tap Add to list on a product.');return}renderCart();$c('ctSheet').hidden=false;document.body.classList.add('ct-open');navSync()}
+  function closeCart(){$c('ctSheet').hidden=true;document.body.classList.remove('ct-open');navSync()}
+  function clearAll(){if(!list.length)return;var prev=list.slice();list=[];syncAll();refresh();closeCart();say('Your list is cleared','Undo',function(){list=prev;syncAll();refresh()},5000)}
+  (function(){var sb=$c('sbox');if(sb&&window.MutationObserver)new MutationObserver(navSync).observe(sb,{attributes:true,attributeFilter:['class']});
+    $c('ctX').onclick=$c('ctBg').onclick=$c('ctKeep').onclick=closeCart;$c('ctClr').onclick=clearAll;
+    $c('ctGo').onclick=function(){closeCart();send.click()};
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$c('ctSheet').hidden)closeCart()});
+    $c('ctList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var n=b.closest('.ctrow').getAttribute('data-n');
+      if(b.dataset.rm){var prev=list.slice();list=list.filter(function(x){return x!==n});say(n+' removed','Undo',function(){list=prev;syncAll();refresh();if(!$c('ctSheet').hidden)renderCart()},5000)}
+      else if(b.dataset.q==='1')list.push(n);else{var k=list.lastIndexOf(n);if(k>-1)list.splice(k,1)}
+      syncAll();refresh();if(list.length)renderCart();else closeCart()})})();
   function setBtn(b,on){b.classList.toggle('done',on);b.textContent=on?'Added ✓':'Add to list'}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
   function icon(id){var s=document.createElementNS(NS,'svg');s.setAttribute('class','i');var u=document.createElementNS(NS,'use');u.setAttribute('href','#'+id);s.appendChild(u);return s}
@@ -723,10 +779,10 @@ var INLINE_CSV="category,name,price,status,photo\nMassage tools and recovery,Ful
   shelves.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('.add');if(!b||b.disabled)return;
     var name=b.parentNode.querySelector('h3').textContent,i=list.indexOf(name);
-    if(i>-1){list.splice(i,1);setBtn(b,false);say(name+' removed')}else{list.push(name);setBtn(b,true);say(name+' added to your list')}
+    if(i>-1){list=list.filter(function(x){return x!==name});setBtn(b,false);say(name+' removed')}else{list.push(name);setBtn(b,true);say(name+' added to your list','View cart',openCart,3500)}
     shelves.querySelectorAll('.card').forEach(function(c){if(c!==b.parentNode&&c.querySelector('h3').textContent===name){var ab=c.querySelector('.add');if(ab&&!ab.disabled)setBtn(ab,list.indexOf(name)>-1)}});
     refresh()});
-  document.getElementById('lclear').addEventListener('click',function(){list=[];shelves.querySelectorAll('.add:not([disabled])').forEach(function(b){setBtn(b,false)});refresh()});
+  document.getElementById('lclear').addEventListener('click',clearAll);
   q.addEventListener('input',function(){
     var v=q.value.trim().toLowerCase(),shown=0;
     shelves.querySelectorAll('.row').forEach(function(r){
