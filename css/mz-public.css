@@ -95,3 +95,8 @@ html body .mz-ctas .mz-btn.mz-primary~.mz-btn.mz-primary{background:var(--mz-whi
 html body .hn,html body .step i,html body .steps li i,html body .where span.g,html body span.g,html body .steps2 li:before{
   background:var(--mz-white)!important;color:var(--mz-green)!important;border:2px solid var(--mz-green)!important;box-sizing:border-box;box-shadow:none!important;background-image:none!important
 }
+
+/* standard dialogs (js/mz-ui.js) on public pages: outlined main button */
+html body .lz-b:not(.ghost):not(.lz-danger){background:#fff!important;color:#0F4C3A!important;border:2px solid #0F4C3A!important;filter:none!important}
+html body .lz-b:not(.ghost):not(.lz-danger):hover{background:#E8F1EE!important}
+html body .lz-b.ghost{background:#fff!important;color:#1C2421!important;border:1px solid #E2E0DB!important}
