@@ -265,7 +265,7 @@
     $('#mzaCB').onclick = function () { HS = 'menu'; CREF = ''; mainView(); };
     var load = function () { MZ.rpc('my_support_messages', {}).then(function (r) {
       var box = $('#mzaCM'); if (!box) return; var atEnd = box.scrollTop + box.clientHeight >= box.scrollHeight - 40;
-      box.innerHTML = (r || []).map(function (m) { return '<div class="mza-b ' + (m.from_admin ? 'a' : 'u') + '"><div>' + esc(m.body) + '</div><small>' + (m.ref ? esc(m.ref) + ' &middot; ' : '') + MZ.when(m.created_at) + '</small></div>'; }).join('') || '<div class="mza-empty">Say hello. A MOZLYT team member will reply here.</div>';
+      box.innerHTML = (r || []).map(function (m) { return '<div class="mza-b ' + (m.from_admin ? 'a' : 'u') + '"><div>' + esc(m.body) + '</div><small>' + (m.from_ai ? 'MOZLYT assistant (AI) &middot; ' : '') + (m.ref ? esc(m.ref) + ' &middot; ' : '') + MZ.when(m.created_at) + '</small></div>'; }).join('') || '<div class="mza-empty">Say hello. A MOZLYT team member will reply here.</div>';
       if (atEnd || !box.dataset.s) { box.scrollTop = box.scrollHeight; box.dataset.s = '1'; } }, function () { }); };
     load(); clearInterval(chatT); chatT = setInterval(function () { if ($('#mzaCM') && !$('#mza').hidden) load(); else clearInterval(chatT); }, 8000);
     $('#mzaCF').onsubmit = function (e) { e.preventDefault(); var i = $('#mzaCI'), bt = $('button[type=submit]', this), v = i.value.trim(); if (!v) return; busy(bt, true, 'Sending...');
