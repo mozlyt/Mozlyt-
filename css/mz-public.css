@@ -1,42 +1,93 @@
-/* MOZLYT public pages: luxury white.
-   Pages keep their white background. Deep forest green is used only on buttons. */
-:root{--mz-btn1:#013b09;--mz-btn2:#022e0b;--mz-btn-line:#085022}
-
-html body .btn.primary,
-html body .mz-btn.mz-primary,
-html body .add,
-html body .paynow,
-html body .sc-go,
-html body .sc-bar button,
-html body .sbox a,
-html body .chip.on,
-html body .sc-t button.on,
-html body .svcnav a.on{
-  background:linear-gradient(135deg,var(--mz-btn1),var(--mz-btn2))!important;
-  border-color:var(--mz-btn-line)!important;
-  color:#fff!important;
-  letter-spacing:.01em;
-  box-shadow:0 6px 16px rgba(1,59,9,.22)
+/* MOZLYT public pages: calm wellness palette (Dec 2026).
+   Colours, one job each:
+     Deep Botanical Green #0F4C3A  logo, active tabs, outline of the main button
+     Warm Alabaster       #F8F7F4  page background
+     Crisp White          #FFFFFF  cards, sheets, search bar, inside of buttons
+     Soft Sage            #E8F1EE  second buttons, tags, selected filters
+     Warm Gold            #C99A49  stars, cart badge, "Featured" pills, small trust icons
+     Soft Charcoal        #1C2421  headings, prices, names, body text
+     Muted Slate          #5C6864  descriptions, notes, inactive icons
+     Warm Mist            #E2E0DB  1px outlines and dividers
+   Buttons are never filled green. Main = white inside with a rounded green outline and green words.
+   Second = soft sage inside, green words. Third = white with a thin mist outline, charcoal words.
+   Dismiss = plain slate text. */
+:root{
+  --mz-green:#0F4C3A;--mz-alabaster:#F8F7F4;--mz-white:#FFFFFF;--mz-sage:#E8F1EE;--mz-sage-line:#CFE2DA;
+  --mz-gold:#C99A49;--mz-ink:#1C2421;--mz-slate:#5C6864;--mz-mist:#E2E0DB;
+  --ink:#1C2421;--green:#0F4C3A;--green-d:#0F4C3A;--gold:#C99A49;--paper:#F8F7F4;--white:#FFFFFF;--line:#E2E0DB;--mute:#5C6864
 }
-html body .btn.primary:hover,html body .mz-btn.mz-primary:hover,html body .add:hover,html body .paynow:hover,html body .sc-go:hover{filter:brightness(1.18)}
+html,body{background:var(--mz-alabaster)!important;color:var(--mz-ink)}
+html body h1,html body h2,html body h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.015em}
 
-/* refined white: soft hairlines and gentle shadows on cards */
-html body .card{border-color:#E8ECE9!important;box-shadow:0 1px 2px rgba(14,42,71,.04),0 8px 24px rgba(14,42,71,.05)}
-
-/* clearer, more luxurious white */
-:root{--paper:#FFFFFF;--line:#ECEFEC;--mute:#64748B}
-html,body{background:#FFFFFF!important}
-html body .mz-header{background:#FFFFFF!important;border-bottom:1px solid #EEF1EE!important;box-shadow:0 1px 0 rgba(14,42,71,.02)}
-html body h1,html body h2{letter-spacing:-.015em}
-html body h1,html body h2,html body h3{font-family:Georgia,"Times New Roman",serif}
-html body .card,html body .pc,html body .box{background:#FFFFFF!important;border:1px solid #ECEFEC!important;border-radius:16px;box-shadow:0 1px 2px rgba(14,42,71,.04),0 10px 30px rgba(14,42,71,.06)}
+/* surfaces lift off the alabaster page */
+html body .mz-header{background:var(--mz-white)!important;border-bottom:1px solid var(--mz-mist)!important;box-shadow:none}
+html body .card,html body .pc,html body .box,html body .book,html body .bp{background:var(--mz-white)!important;border:1px solid var(--mz-mist)!important;box-shadow:0 1px 2px rgba(28,36,33,.04),0 8px 24px rgba(28,36,33,.05)}
+html body .card,html body .pc,html body .box,html body .bp{border-radius:16px}
 html body section,html body .cat{background-color:transparent}
-html body .btn.primary,html body .mz-btn.mz-primary,html body .add,html body .paynow,html body .sc-go{border-radius:12px!important}
+html body .mz-logo span:not(.mz-cc){color:var(--mz-green)!important}
+html body .mz-cc{background:var(--mz-gold)!important;color:#fff!important}
+html body .step i,html body .steps li i,html body .where span.g,html body span.g{background:var(--mz-sage)!important;border:1.5px solid var(--mz-green)!important;color:var(--mz-green)!important}
+html body a.vm,html body .vm{color:var(--mz-green)!important}
 
-/* one green on the public site: the deep forest green (replaces the brighter green) */
-:root{--green:#0a4d14;--green-d:#013b09}
-html body .mz-logo span:not(.mz-cc){color:#0a4d14!important}
-html body .step i,html body .steps li i,html body .where span.g,html body span.g{background:#013b09!important;border-color:#013b09!important;color:#fff!important}
-html body .zone,html body .val{border-color:#cfe0d3!important}
-html body .zone b,html body .val b{color:#013b09!important}
-html body a.vm,html body .vm{color:#0a4d14!important}
+/* ---------- Buttons ---------- */
+/* shared shape: rounded pill, comfortable tap size */
+html body .btn,html body .mz-btn,html body .add,html body .paynow,html body .sc-go,html body .bi-go,
+html body .mza-btn,html body .sbox a,html body .sbox button,html body #shipForm button,html body #payBtn,html body .listbar .btn,html body .vm{
+  border-radius:999px!important;box-shadow:none!important;background-image:none!important;
+  font-weight:700;letter-spacing:.01em;transition:background-color .15s,border-color .15s,color .15s
+}
+
+/* 1. Main action: empty white inside, rounded green outline, green words */
+html body .btn.primary,html body .mz-btn.mz-primary,html body .paynow,html body .sc-go,html body .bi-go,
+html body .mza-btn:not(.ghost):not(.wa):not(.mza-link),html body #shipPay,html body #sfPay,html body #gateUp,html body #payBtn,
+html body .listbar .btn{
+  background:var(--mz-white)!important;color:var(--mz-green)!important;border:2px solid var(--mz-green)!important
+}
+html body .btn.primary:hover,html body .mz-btn.mz-primary:hover,html body .paynow:hover,html body .sc-go:hover,html body .bi-go:hover,
+html body .mza-btn:not(.ghost):not(.wa):not(.mza-link):hover,html body #shipPay:hover,html body #sfPay:hover,html body #gateUp:hover,html body #payBtn:hover,
+html body .listbar .btn:hover,
+html body .btn.primary:active,html body .paynow:active,html body #shipPay:active,html body #payBtn:active{
+  background:var(--mz-sage)!important;color:var(--mz-green)!important;filter:none
+}
+
+/* 2. Second action: soft sage inside, green words */
+html body .add,html body .btn.gold,html body .mz-btn.mz-gold,html body .mza-btn.wa,html body #shipYes,html body #gateIn,html body .vm{
+  background:var(--mz-sage)!important;color:var(--mz-green)!important;border:1px solid var(--mz-sage-line)!important
+}
+html body .add:hover,html body .btn.gold:hover,html body .mz-btn.mz-gold:hover,html body #shipYes:hover,html body .vm:hover{border-color:var(--mz-green)!important}
+
+/* 3. Third action: white with a thin mist outline, charcoal words */
+html body .btn.ghost,html body .mza-btn.ghost,html body #shipNo{
+  background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)!important
+}
+html body .btn.ghost:hover,html body .mza-btn.ghost:hover,html body #shipNo:hover{border-color:var(--mz-slate)!important}
+
+/* 4. Dismiss: plain slate text, no box */
+html body #shipX,html body #sfBack,html body #gateGuest,html body .listbar button:not(.btn){
+  background:none!important;border:0!important;color:var(--mz-slate)!important;box-shadow:none!important;font-weight:600
+}
+
+/* buttons on the dark photo at the top of the home page */
+html body .mz-darkhero .btn.ghost{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.85)!important}
+html body .mz-darkhero .btn.ghost:hover{background:#fff!important;color:var(--mz-ink)!important}
+
+/* filters and category chips: selected = soft sage with a green outline */
+html body .chip{background:var(--mz-white)!important;border:1px solid var(--mz-mist)!important;color:var(--mz-ink)!important}
+html body .chip.on,html body .sc-t button.on,html body .svcnav a.on{
+  background:var(--mz-sage)!important;color:var(--mz-green)!important;border:1.5px solid var(--mz-green)!important;box-shadow:none!important;background-image:none!important
+}
+
+/* the floating "in your list" bar: a white card, not a dark slab */
+html body .listbar{background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist);box-shadow:0 10px 30px rgba(28,36,33,.14)!important}
+
+/* shop "Do you want it shipped?" sheet: main action (Checkout) on top, then second, third, dismiss */
+html body #shipMain:not([style*="none"]){display:flex!important;flex-direction:column}
+html body #shipMain>#shipPay{order:1}
+html body #shipMain>#shipPayNote{order:2;margin:2px 0 6px!important}
+html body #shipMain>#shipYes{order:3}
+html body #shipMain>#shipNo{order:4}
+html body #shipMain>#shipX{order:5}
+/* with no online price there is no Checkout, so "Request shipment" becomes the main action */
+html body #shipMain:has(#shipPay[style*="none"]) #shipYes{background:var(--mz-white)!important;color:var(--mz-green)!important;border:2px solid var(--mz-green)!important}
+/* menu buttons: only the first green-outlined one stays main, later ones step down to third */
+html body .mz-ctas .mz-btn.mz-primary~.mz-btn.mz-primary{background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)!important}
