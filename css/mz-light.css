@@ -1,251 +1,311 @@
-/* MOZLYT worker dashboards (rider, provider, seller): the calm light palette, same as the public site.
-   Load LAST in <head> so it wins over each page's older dark layers.
+/* MOZLYT dashboards (rider, provider, seller, franchise, HQ): the calm light palette, same as the public site.
+   Link it LAST in <body> so it wins over each page's older dark layers.
+   When a franchise or seller has chosen its own colours (js/mz-theme.js), js/mz-light.js puts
+   class "mz-custom" on <html> and this whole sheet steps back so their colours show.
    Green #0F4C3A  alabaster #F8F7F4  white #FFFFFF  sage #E8F1EE  gold #C99A49
    charcoal #1C2421  slate #5C6864  mist #E2E0DB
    Buttons are never filled green: main = white with a rounded green outline, second = sage,
    third = white with a mist outline, dismiss = plain slate text. */
-:root{color-scheme:light;
+:root:not(.mz-custom){color-scheme:light;
   --mz-green:#0F4C3A;--mz-alabaster:#F8F7F4;--mz-white:#FFFFFF;--mz-sage:#E8F1EE;--mz-sage-line:#CFE2DA;
   --mz-gold:#C99A49;--mz-ink:#1C2421;--mz-slate:#5C6864;--mz-mist:#E2E0DB;--mz-red:#B3261E;
   --ink:#1C2421;--green:#0F4C3A;--green-d:#0F4C3A;--gold:#C99A49;--paper:#F8F7F4;--white:#FFFFFF;--line:#E2E0DB;--mute:#5C6864}
 
 /* page and text */
-html,html body{background:var(--mz-alabaster)!important;color:var(--mz-ink)!important}
-html body h1,html body h2,html body h3,html body h4,html body h5,html body b,html body strong,html body dt,html body dd{color:var(--mz-ink)!important}
-html body h1,html body h2{font-family:Georgia,"Times New Roman",serif}
-html body .sub,html body .m,html body small,html body .ts,html body .stat span,html body .tbl th,html body label,html body .f label,
-html body .jc .jm,html body .pv-tips,html body .pv-st span,html body .rst .sub,html body .rstats span,html body .pv-dl dt,html body .trow label{color:var(--mz-slate)!important}
-html body a,html body .linkbtn,html body .jc .jm a{color:var(--mz-green)!important}
-html body hr{border-color:var(--mz-mist)!important}
+html:not(.mz-custom),html:not(.mz-custom) body{background:var(--mz-alabaster)!important;color:var(--mz-ink)!important}
+html:not(.mz-custom) body h1,html:not(.mz-custom) body h2,html:not(.mz-custom) body h3,html:not(.mz-custom) body h4,html:not(.mz-custom) body h5,html:not(.mz-custom) body b,html:not(.mz-custom) body strong,html:not(.mz-custom) body dt,html:not(.mz-custom) body dd{color:var(--mz-ink)!important}
+html:not(.mz-custom) body h1,html:not(.mz-custom) body h2{font-family:Georgia,"Times New Roman",serif}
+html:not(.mz-custom) body .sub,html:not(.mz-custom) body .m,html:not(.mz-custom) body small,html:not(.mz-custom) body .ts,html:not(.mz-custom) body .stat span,html:not(.mz-custom) body .tbl th,html:not(.mz-custom) body label,html:not(.mz-custom) body .f label,
+html:not(.mz-custom) body .jc .jm,html:not(.mz-custom) body .pv-tips,html:not(.mz-custom) body .pv-st span,html:not(.mz-custom) body .rst .sub,html:not(.mz-custom) body .rstats span,html:not(.mz-custom) body .pv-dl dt,html:not(.mz-custom) body .trow label{color:var(--mz-slate)!important}
+html:not(.mz-custom) body a,html:not(.mz-custom) body .linkbtn,html:not(.mz-custom) body .jc .jm a{color:var(--mz-green)!important}
+html:not(.mz-custom) body hr{border-color:var(--mz-mist)!important}
 
 /* header */
-html body .mz-header,html body header,html body .mz-hd,html body .mz-bar{background:var(--mz-white)!important;border-bottom:1px solid var(--mz-mist)!important;box-shadow:none!important}
-html body .mz-logo{color:var(--mz-ink)!important}
-html body .mz-logo span:not(.mz-cc){color:var(--mz-green)!important}
-html body .mz-cc{background:var(--mz-gold)!important;color:#fff!important}
-html body .mz-burger{background:var(--mz-white)!important;border:1px solid var(--mz-mist)!important}
-html body .mz-burger span{background:var(--mz-ink)!important}
-html body .mz-nav a{color:var(--mz-slate)!important}
-html body .mz-nav a.mz-cur{color:var(--mz-green)!important}
-@media(max-width:900px){html body .mz-nav{background:var(--mz-white)!important;border-color:var(--mz-mist)!important;box-shadow:0 16px 30px rgba(28,36,33,.10)!important}html body .mz-nav>a{border-bottom-color:var(--mz-mist)!important}}
+html:not(.mz-custom) body .mz-header,html:not(.mz-custom) body header,html:not(.mz-custom) body .mz-hd,html:not(.mz-custom) body .mz-bar{background:var(--mz-white)!important;border-bottom:1px solid var(--mz-mist)!important;box-shadow:none!important}
+html:not(.mz-custom) body .mz-logo{color:var(--mz-ink)!important}
+html:not(.mz-custom) body .mz-logo span:not(.mz-cc){color:var(--mz-green)!important}
+html:not(.mz-custom) body .mz-cc{background:var(--mz-gold)!important;color:#fff!important}
+html:not(.mz-custom) body .mz-burger{background:var(--mz-white)!important;border:1px solid var(--mz-mist)!important}
+html:not(.mz-custom) body .mz-burger span{background:var(--mz-ink)!important}
+html:not(.mz-custom) body .mz-nav a{color:var(--mz-slate)!important}
+html:not(.mz-custom) body .mz-nav a.mz-cur{color:var(--mz-green)!important}
+@media(max-width:900px){html:not(.mz-custom) body .mz-nav{background:var(--mz-white)!important;border-color:var(--mz-mist)!important;box-shadow:0 16px 30px rgba(28,36,33,.10)!important}html:not(.mz-custom) body .mz-nav>a{border-bottom-color:var(--mz-mist)!important}}
 
 /* cards and surfaces */
-html body .card2,html body .stat,html body .it,html body .per,html body .pc,html body .plan,html body .pathc,html body .skt,html body .oc,html body .lsn,
-html body .mrow,html body .pill2,html body .newsit,html body .jc,html body .pv-st,html body .rstats .card2,html body .mgroup,html body .mhead,html body .tbl,html body .tbl.stack tr{
+html:not(.mz-custom) body .card2,html:not(.mz-custom) body .stat,html:not(.mz-custom) body .it,html:not(.mz-custom) body .per,html:not(.mz-custom) body .pc,html:not(.mz-custom) body .plan,html:not(.mz-custom) body .pathc,html:not(.mz-custom) body .skt,html:not(.mz-custom) body .oc,html:not(.mz-custom) body .lsn,
+html:not(.mz-custom) body .mrow,html:not(.mz-custom) body .pill2,html:not(.mz-custom) body .newsit,html:not(.mz-custom) body .jc,html:not(.mz-custom) body .pv-st,html:not(.mz-custom) body .rstats .card2,html:not(.mz-custom) body .mgroup,html:not(.mz-custom) body .mhead,html:not(.mz-custom) body .tbl,html:not(.mz-custom) body .tbl.stack tr{
   background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)!important;
   box-shadow:0 1px 2px rgba(28,36,33,.04),0 6px 18px rgba(28,36,33,.05)!important;background-image:none!important}
-html body .card2,html body .jc,html body .it{border-radius:18px!important}
-html body .tbl th{background:var(--mz-alabaster)!important}
-html body .tbl th,html body .tbl td{border-bottom:1px solid var(--mz-mist)!important;color:var(--mz-ink)}
-html body .pc .ph{background:var(--mz-sage)!important;color:var(--mz-slate)!important}
-html body .pc h4,html body .pc b,html body .plan b,html body .pathc b,html body .skt b,html body .oc b,html body .lsn b,html body .mrow b,html body .newsit b{color:var(--mz-ink)!important}
-html body .pc .w,html body .pc .m,html body .plan .m,html body .plan span,html body .pathc .m,html body .pathc span,html body .skt .m,html body .skt span,html body .newsit .m,html body .oc .m{color:var(--mz-slate)!important}
-html body .plan.on,html body .pathc.on,html body .pc.on{border:2px solid var(--mz-green)!important;box-shadow:none!important}
-html body .pv-empty,html body .empty{background:var(--mz-white)!important;border:1px dashed var(--mz-mist)!important;color:var(--mz-slate)!important;border-radius:18px}
-html body .pv-empty b{color:var(--mz-ink)!important}
-html body .linkcard{background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)}
-html body .linkcard code{background:var(--mz-sage)!important;color:var(--mz-ink)!important}
-html body .lockbox{background:#FBF6EC!important;border-color:#EBDDBF!important;color:#6B5220!important}
-html body .lockbox b,html body .lockbox strong{color:#6B5220!important}
+html:not(.mz-custom) body .card2,html:not(.mz-custom) body .jc,html:not(.mz-custom) body .it{border-radius:18px!important}
+html:not(.mz-custom) body .tbl th{background:var(--mz-alabaster)!important}
+html:not(.mz-custom) body .tbl th,html:not(.mz-custom) body .tbl td{border-bottom:1px solid var(--mz-mist)!important;color:var(--mz-ink)}
+html:not(.mz-custom) body .pc .ph{background:var(--mz-sage)!important;color:var(--mz-slate)!important}
+html:not(.mz-custom) body .pc h4,html:not(.mz-custom) body .pc b,html:not(.mz-custom) body .plan b,html:not(.mz-custom) body .pathc b,html:not(.mz-custom) body .skt b,html:not(.mz-custom) body .oc b,html:not(.mz-custom) body .lsn b,html:not(.mz-custom) body .mrow b,html:not(.mz-custom) body .newsit b{color:var(--mz-ink)!important}
+html:not(.mz-custom) body .pc .w,html:not(.mz-custom) body .pc .m,html:not(.mz-custom) body .plan .m,html:not(.mz-custom) body .plan span,html:not(.mz-custom) body .pathc .m,html:not(.mz-custom) body .pathc span,html:not(.mz-custom) body .skt .m,html:not(.mz-custom) body .skt span,html:not(.mz-custom) body .newsit .m,html:not(.mz-custom) body .oc .m{color:var(--mz-slate)!important}
+html:not(.mz-custom) body .plan.on,html:not(.mz-custom) body .pathc.on,html:not(.mz-custom) body .pc.on{border:2px solid var(--mz-green)!important;box-shadow:none!important}
+html:not(.mz-custom) body .pv-empty,html:not(.mz-custom) body .empty{background:var(--mz-white)!important;border:1px dashed var(--mz-mist)!important;color:var(--mz-slate)!important;border-radius:18px}
+html:not(.mz-custom) body .pv-empty b{color:var(--mz-ink)!important}
+html:not(.mz-custom) body .linkcard{background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)}
+html:not(.mz-custom) body .linkcard code{background:var(--mz-sage)!important;color:var(--mz-ink)!important}
+html:not(.mz-custom) body .lockbox{background:#FBF6EC!important;border-color:#EBDDBF!important;color:#6B5220!important}
+html:not(.mz-custom) body .lockbox b,html:not(.mz-custom) body .lockbox strong{color:#6B5220!important}
 
 /* forms */
-html body .f input,html body .f select,html body .f textarea,html body .it select,html body .it input,html body .it textarea,html body .tbl input,
-html body .tools input,html body .tools select,html body select,html body textarea,html body input:not([type=checkbox]):not([type=radio]),
-html body .pvin,html body .trow input,html body .jc details select,html body .jc details textarea{
+html:not(.mz-custom) body .f input,html:not(.mz-custom) body .f select,html:not(.mz-custom) body .f textarea,html:not(.mz-custom) body .it select,html:not(.mz-custom) body .it input,html:not(.mz-custom) body .it textarea,html:not(.mz-custom) body .tbl input,
+html:not(.mz-custom) body .tools input,html:not(.mz-custom) body .tools select,html:not(.mz-custom) body select,html:not(.mz-custom) body textarea,html:not(.mz-custom) body input:not([type=checkbox]):not([type=radio]),
+html:not(.mz-custom) body .pvin,html:not(.mz-custom) body .trow input,html:not(.mz-custom) body .jc details select,html:not(.mz-custom) body .jc details textarea{
   background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)!important}
-html body input::placeholder,html body textarea::placeholder{color:#8A938F!important}
-html body input:focus,html body select:focus,html body textarea:focus{outline:2px solid var(--mz-sage-line);border-color:var(--mz-green)!important}
-html body .miss>input,html body .miss>select,html body .miss>textarea{background:#FFF6F5!important}
-html body form{background:transparent!important}
-html body .f .chk label,html body .dchips label{background:var(--mz-white)!important;border:1px solid var(--mz-mist)!important;color:var(--mz-ink)!important}
-html body .f .chk label.on,html body .dchips label:has(input:checked){background:var(--mz-sage)!important;border-color:var(--mz-green)!important}
+html:not(.mz-custom) body input::placeholder,html:not(.mz-custom) body textarea::placeholder{color:#8A938F!important}
+html:not(.mz-custom) body input:focus,html:not(.mz-custom) body select:focus,html:not(.mz-custom) body textarea:focus{outline:2px solid var(--mz-sage-line);border-color:var(--mz-green)!important}
+html:not(.mz-custom) body .miss>input,html:not(.mz-custom) body .miss>select,html:not(.mz-custom) body .miss>textarea{background:#FFF6F5!important}
+html:not(.mz-custom) body form{background:transparent!important}
+html:not(.mz-custom) body .f .chk label,html:not(.mz-custom) body .dchips label{background:var(--mz-white)!important;border:1px solid var(--mz-mist)!important;color:var(--mz-ink)!important}
+html:not(.mz-custom) body .f .chk label.on,html:not(.mz-custom) body .dchips label:has(input:checked){background:var(--mz-sage)!important;border-color:var(--mz-green)!important}
 
 /* tags and messages */
-html body .tag{background:var(--mz-sage)!important;color:var(--mz-green)!important;border-radius:99px!important}
-html body .tag.warn{background:#FBF3E4!important;color:#7A5A1E!important}
-html body .tag.bad{background:#FBECEA!important;color:var(--mz-red)!important}
-html body .msg.err,html body .lvAlert{background:#FBECEA!important;color:var(--mz-red)!important}
-html body .msg.ok{background:var(--mz-sage)!important;color:var(--mz-green)!important}
-html body .msg.info,html body .lvOrder{background:#FBF3E4!important;color:#7A5A1E!important}
-html body .lvrow.fresh,html body .it.unread{background:#F3F8F5!important}
+html:not(.mz-custom) body .tag{background:var(--mz-sage)!important;color:var(--mz-green)!important;border-radius:99px!important}
+html:not(.mz-custom) body .tag.warn{background:#FBF3E4!important;color:#7A5A1E!important}
+html:not(.mz-custom) body .tag.bad{background:#FBECEA!important;color:var(--mz-red)!important}
+html:not(.mz-custom) body .msg.err,html:not(.mz-custom) body .lvAlert{background:#FBECEA!important;color:var(--mz-red)!important}
+html:not(.mz-custom) body .msg.ok{background:var(--mz-sage)!important;color:var(--mz-green)!important}
+html:not(.mz-custom) body .msg.info,html:not(.mz-custom) body .lvOrder{background:#FBF3E4!important;color:#7A5A1E!important}
+html:not(.mz-custom) body .lvrow.fresh,html:not(.mz-custom) body .it.unread{background:#F3F8F5!important}
 
 /* ---------- buttons ---------- */
-html body .btn,html body .b2,html body .linkcard .b,html body .jc .jb .b2{
+html:not(.mz-custom) body .btn,html:not(.mz-custom) body .b2,html:not(.mz-custom) body .linkcard .b,html:not(.mz-custom) body .jc .jb .b2{
   border-radius:999px!important;box-shadow:none!important;background-image:none!important;font-weight:700!important;
   min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background-color .15s,border-color .15s}
 /* 1. main: white inside, rounded green outline, green words */
-html body .btn.primary,html body .b2:not(.ghost):not(.red),html body .linkcard .b{
+html:not(.mz-custom) body .btn.primary,html:not(.mz-custom) body .b2:not(.ghost):not(.red),html:not(.mz-custom) body .linkcard .b{
   background:var(--mz-white)!important;color:var(--mz-green)!important;border:2px solid var(--mz-green)!important}
-html body .btn.primary:hover,html body .b2:not(.ghost):not(.red):hover,html body .btn.primary:active,html body .b2:not(.ghost):not(.red):active{background:var(--mz-sage)!important}
+html:not(.mz-custom) body .btn.primary:hover,html:not(.mz-custom) body .b2:not(.ghost):not(.red):hover,html:not(.mz-custom) body .btn.primary:active,html:not(.mz-custom) body .b2:not(.ghost):not(.red):active{background:var(--mz-sage)!important}
 /* 2. second */
-html body .btn.gold{background:var(--mz-sage)!important;color:var(--mz-green)!important;border:1px solid var(--mz-sage-line)!important}
+html:not(.mz-custom) body .btn.gold{background:var(--mz-sage)!important;color:var(--mz-green)!important;border:1px solid var(--mz-sage-line)!important}
 /* 3. third */
-html body .b2.ghost,html body .btn.ghost{background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)!important}
-html body .b2.ghost:hover,html body .btn.ghost:hover{border-color:var(--mz-slate)!important}
+html:not(.mz-custom) body .b2.ghost,html:not(.mz-custom) body .btn.ghost{background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)!important}
+html:not(.mz-custom) body .b2.ghost:hover,html:not(.mz-custom) body .btn.ghost:hover{border-color:var(--mz-slate)!important}
 /* danger stays an outline too */
-html body .b2.red{background:var(--mz-white)!important;color:var(--mz-red)!important;border:1px solid #EBC6C2!important}
-html body .btn[disabled],html body button.btn:disabled,html body .b2:disabled{background:var(--mz-alabaster)!important;color:#9AA39F!important;border:1px solid var(--mz-mist)!important}
+html:not(.mz-custom) body .b2.red{background:var(--mz-white)!important;color:var(--mz-red)!important;border:1px solid #EBC6C2!important}
+html:not(.mz-custom) body .btn[disabled],html:not(.mz-custom) body button.btn:disabled,html:not(.mz-custom) body .b2:disabled{background:var(--mz-alabaster)!important;color:#9AA39F!important;border:1px solid var(--mz-mist)!important}
 
 /* chips and in-page tabs: selected = sage with a green outline */
-html body .tabs:not(#dtabs) button,html body .jtabs button{background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)!important;background-image:none!important}
-html body .tabs:not(#dtabs) button.on,html body .jtabs button.on{background:var(--mz-sage)!important;color:var(--mz-green)!important;border:1.5px solid var(--mz-green)!important}
+html:not(.mz-custom) body .tabs:not(#dtabs) button,html:not(.mz-custom) body .jtabs button{background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)!important;background-image:none!important}
+html:not(.mz-custom) body .tabs:not(#dtabs) button.on,html:not(.mz-custom) body .jtabs button.on{background:var(--mz-sage)!important;color:var(--mz-green)!important;border:1.5px solid var(--mz-green)!important}
 
 /* menu (side menu on big screens, bottom tab bar on phones): white bar, green active tab */
-html body #dtabs,html body #dashView>#dtabs,html body .bnav,html body #dashView .tabs.bnav{
+html:not(.mz-custom) body #dtabs,html:not(.mz-custom) body #dashView>#dtabs,html:not(.mz-custom) body .bnav,html:not(.mz-custom) body #dashView .tabs.bnav{
   background:var(--mz-white)!important;border:1px solid var(--mz-mist)!important;box-shadow:0 -4px 18px rgba(28,36,33,.06)!important;background-image:none!important}
-html body #dtabs button:not(.on),html body .bnav button:not(.on){color:var(--mz-slate)!important;background:transparent!important;border:0!important;box-shadow:none!important}
-html body #dtabs button:not(.on) svg,html body .bnav button:not(.on) svg{stroke:var(--mz-slate)!important}
-html body #dtabs button.on,html body .bnav button.on{background:var(--mz-sage)!important;color:var(--mz-green)!important;border:0!important;box-shadow:none!important;font-weight:700!important;background-image:none!important}
-html body #dtabs button.on svg,html body .bnav button.on svg{stroke:var(--mz-green)!important}
-html body #dtabs button:hover:not(.on){background:var(--mz-alabaster)!important}
+html:not(.mz-custom) body #dtabs button:not(.on),html:not(.mz-custom) body .bnav button:not(.on){color:var(--mz-slate)!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html:not(.mz-custom) body #dtabs button:not(.on) svg,html:not(.mz-custom) body .bnav button:not(.on) svg{stroke:var(--mz-slate)!important}
+html:not(.mz-custom) body #dtabs button.on,html:not(.mz-custom) body .bnav button.on{background:var(--mz-sage)!important;color:var(--mz-green)!important;border:0!important;box-shadow:none!important;font-weight:700!important;background-image:none!important}
+html:not(.mz-custom) body #dtabs button.on svg,html:not(.mz-custom) body .bnav button.on svg{stroke:var(--mz-green)!important}
+html:not(.mz-custom) body #dtabs button:hover:not(.on){background:var(--mz-alabaster)!important}
 @media(max-width:820px){
- html body #dashView .tabs,html body #dashView #dtabs{background:var(--mz-white)!important;border:0!important;border-top:1px solid var(--mz-mist)!important;border-radius:0!important}
- html body #dashView .tabs button{color:var(--mz-slate)!important;background:transparent!important}
- html body #dashView .tabs button.on{background:var(--mz-sage)!important;color:var(--mz-green)!important;border-top:0!important}
+ html:not(.mz-custom) body #dashView .tabs,html:not(.mz-custom) body #dashView #dtabs{background:var(--mz-white)!important;border:0!important;border-top:1px solid var(--mz-mist)!important;border-radius:0!important}
+ html:not(.mz-custom) body #dashView .tabs button{color:var(--mz-slate)!important;background:transparent!important}
+ html:not(.mz-custom) body #dashView .tabs button.on{background:var(--mz-sage)!important;color:var(--mz-green)!important;border-top:0!important}
 }
 
 /* small status visuals */
-html body .stg li{border-top-color:var(--mz-mist)!important;color:var(--mz-slate)!important}
-html body .stg li.ok{border-top-color:var(--mz-green)!important;color:var(--mz-ink)!important}
-html body .stg li.cur{border-top-color:var(--mz-green)!important;color:var(--mz-green)!important}
-html body .tl li{color:var(--mz-slate)!important}
-html body .tl li i{background:var(--mz-white)!important;border-color:var(--mz-mist)!important}
-html body .tl li:before{background:var(--mz-mist)!important}
-html body .tl li.ok i{background:var(--mz-green)!important;border-color:var(--mz-green)!important}
-html body .tl li.ok:before,html body .tl li.cur:before{background:var(--mz-green)!important}
-html body .tl li.ok{color:var(--mz-ink)!important}
-html body .tl li.cur{color:var(--mz-green)!important}
-html body .tl li.cur i{background:var(--mz-sage)!important;border-color:var(--mz-green)!important}
-html body .pv-bar{background:var(--mz-sage)!important}html body .pv-bar i{background:var(--mz-green)!important}
-html body .pv-eyebrow,html body .jc .jk{color:var(--mz-green)!important}
-html body .jc.new,html body .jc.cur{border-color:var(--mz-green)!important}
-html body .mlist .mrow{border-bottom:1px solid var(--mz-mist)!important;color:var(--mz-ink)!important;background:none!important;box-shadow:none!important}
-html body .mlist .mrow:last-child{color:var(--mz-red)!important}
-html body .jc summary{color:var(--mz-red)!important}
-html body footer{background:var(--mz-white)!important;color:var(--mz-slate)!important;border-top:1px solid var(--mz-mist)}
+html:not(.mz-custom) body .stg li{border-top-color:var(--mz-mist)!important;color:var(--mz-slate)!important}
+html:not(.mz-custom) body .stg li.ok{border-top-color:var(--mz-green)!important;color:var(--mz-ink)!important}
+html:not(.mz-custom) body .stg li.cur{border-top-color:var(--mz-green)!important;color:var(--mz-green)!important}
+html:not(.mz-custom) body .tl li{color:var(--mz-slate)!important}
+html:not(.mz-custom) body .tl li i{background:var(--mz-white)!important;border-color:var(--mz-mist)!important}
+html:not(.mz-custom) body .tl li:before{background:var(--mz-mist)!important}
+html:not(.mz-custom) body .tl li.ok i{background:var(--mz-green)!important;border-color:var(--mz-green)!important}
+html:not(.mz-custom) body .tl li.ok:before,html:not(.mz-custom) body .tl li.cur:before{background:var(--mz-green)!important}
+html:not(.mz-custom) body .tl li.ok{color:var(--mz-ink)!important}
+html:not(.mz-custom) body .tl li.cur{color:var(--mz-green)!important}
+html:not(.mz-custom) body .tl li.cur i{background:var(--mz-sage)!important;border-color:var(--mz-green)!important}
+html:not(.mz-custom) body .pv-bar{background:var(--mz-sage)!important}html:not(.mz-custom) body .pv-bar i{background:var(--mz-green)!important}
+html:not(.mz-custom) body .pv-eyebrow,html:not(.mz-custom) body .jc .jk{color:var(--mz-green)!important}
+html:not(.mz-custom) body .jc.new,html:not(.mz-custom) body .jc.cur{border-color:var(--mz-green)!important}
+html:not(.mz-custom) body .mlist .mrow{border-bottom:1px solid var(--mz-mist)!important;color:var(--mz-ink)!important;background:none!important;box-shadow:none!important}
+html:not(.mz-custom) body .mlist .mrow:last-child{color:var(--mz-red)!important}
+html:not(.mz-custom) body .jc summary{color:var(--mz-red)!important}
+html:not(.mz-custom) body footer{background:var(--mz-white)!important;color:var(--mz-slate)!important;border-top:1px solid var(--mz-mist)}
 
 /* ---------- rider portal layout ---------- */
-html body.mz-rider #dashView{max-width:720px}
-html body.mz-rider .pv-head{display:grid!important;grid-template-columns:1fr auto;align-items:start;gap:4px 12px;margin-bottom:16px}
-html body.mz-rider .pv-eyebrow{display:inline-block;background:var(--mz-sage);color:var(--mz-green)!important;border-radius:99px;padding:6px 12px;font-size:11px!important;letter-spacing:.1em;margin-bottom:10px}
-html body.mz-rider .pv-head h1{font-size:clamp(26px,7vw,32px)!important;margin:0 0 4px}
-html body.mz-rider .pv-head #who{font-size:14px!important;line-height:1.4}
-html body.mz-rider #btnOut{min-height:38px!important;padding:6px 14px!important;font-size:14px!important;font-weight:600!important;background:none!important;border:0!important;color:var(--mz-slate)!important;text-decoration:underline;text-underline-offset:3px}
-html body.mz-rider .rgrid{grid-template-columns:1fr 1fr!important;gap:12px!important;margin-bottom:12px!important}
-html body.mz-rider .rgrid .rst{padding:16px!important;gap:4px!important}
-html body.mz-rider .rst .rl{font-size:11px!important;letter-spacing:.1em;color:var(--mz-slate)!important}
-html body.mz-rider .rst .rv{display:flex;align-items:center;gap:8px;font:700 21px Georgia,serif!important;color:var(--mz-ink)!important;margin:6px 0 2px!important}
-html body.mz-rider .rst .rv::before{content:"";width:10px;height:10px;border-radius:50%;background:#B8C0BC;flex:none}
-html body.mz-rider .rst .rv.on,html body.mz-rider #gpV.on{color:var(--mz-green)!important}
-html body.mz-rider .rst .rv.on::before{background:var(--mz-green);box-shadow:0 0 0 4px var(--mz-sage)}
-html body.mz-rider .rst .rv.off{color:var(--mz-slate)!important}
-html body.mz-rider .rst .sub{min-height:0!important;margin:0 0 12px!important;font-size:13px!important}
-html body.mz-rider .rst .btn{margin-top:auto;width:100%;min-height:46px}
-html body.mz-rider .rstats{grid-template-columns:repeat(4,1fr)!important;gap:8px!important;margin-bottom:18px!important}
-html body.mz-rider .rstats .card2{padding:14px 6px!important;text-align:center;border-radius:16px!important}
-html body.mz-rider .rstats b{font:700 20px Georgia,serif!important;color:var(--mz-ink)!important}
-html body.mz-rider .rstats span{font-size:11.5px!important;line-height:1.25;display:block;margin-top:4px;color:var(--mz-slate)!important}
-html body.mz-rider #sEarn{color:var(--mz-green)!important}
-html body.mz-rider #sPend{color:var(--mz-gold)!important}
-html body.mz-rider #jobList .it,html body.mz-rider #histList .it{border-left:4px solid var(--mz-green)!important;padding:16px!important}
-html body.mz-rider .it .m b:not([style]){color:var(--mz-slate)!important}
-html body.mz-rider .it .m span[style*="20px"]{color:var(--mz-ink)!important}
-html body.mz-rider .empty{padding:28px 18px;text-align:center;font-size:15px;line-height:1.5}
-html body.mz-rider #jobList .it .b2,html body.mz-rider .it .b2[data-a]{width:100%}
+html:not(.mz-custom) body.mz-rider #dashView{max-width:720px}
+html:not(.mz-custom) body.mz-rider .pv-head{display:grid!important;grid-template-columns:1fr auto;align-items:start;gap:4px 12px;margin-bottom:16px}
+html:not(.mz-custom) body.mz-rider .pv-eyebrow{display:inline-block;background:var(--mz-sage);color:var(--mz-green)!important;border-radius:99px;padding:6px 12px;font-size:11px!important;letter-spacing:.1em;margin-bottom:10px}
+html:not(.mz-custom) body.mz-rider .pv-head h1{font-size:clamp(26px,7vw,32px)!important;margin:0 0 4px}
+html:not(.mz-custom) body.mz-rider .pv-head #who{font-size:14px!important;line-height:1.4}
+html:not(.mz-custom) body.mz-rider #btnOut{min-height:38px!important;padding:6px 14px!important;font-size:14px!important;font-weight:600!important;background:none!important;border:0!important;color:var(--mz-slate)!important;text-decoration:underline;text-underline-offset:3px}
+html:not(.mz-custom) body.mz-rider .rgrid{grid-template-columns:1fr 1fr!important;gap:12px!important;margin-bottom:12px!important}
+html:not(.mz-custom) body.mz-rider .rgrid .rst{padding:16px!important;gap:4px!important}
+html:not(.mz-custom) body.mz-rider .rst .rl{font-size:11px!important;letter-spacing:.1em;color:var(--mz-slate)!important}
+html:not(.mz-custom) body.mz-rider .rst .rv{display:flex;align-items:center;gap:8px;font:700 21px Georgia,serif!important;color:var(--mz-ink)!important;margin:6px 0 2px!important}
+html:not(.mz-custom) body.mz-rider .rst .rv::before{content:"";width:10px;height:10px;border-radius:50%;background:#B8C0BC;flex:none}
+html:not(.mz-custom) body.mz-rider .rst .rv.on,html:not(.mz-custom) body.mz-rider #gpV.on{color:var(--mz-green)!important}
+html:not(.mz-custom) body.mz-rider .rst .rv.on::before{background:var(--mz-green);box-shadow:0 0 0 4px var(--mz-sage)}
+html:not(.mz-custom) body.mz-rider .rst .rv.off{color:var(--mz-slate)!important}
+html:not(.mz-custom) body.mz-rider .rst .sub{min-height:0!important;margin:0 0 12px!important;font-size:13px!important}
+html:not(.mz-custom) body.mz-rider .rst .btn{margin-top:auto;width:100%;min-height:46px}
+html:not(.mz-custom) body.mz-rider .rstats{grid-template-columns:repeat(4,1fr)!important;gap:8px!important;margin-bottom:18px!important}
+html:not(.mz-custom) body.mz-rider .rstats .card2{padding:14px 6px!important;text-align:center;border-radius:16px!important}
+html:not(.mz-custom) body.mz-rider .rstats b{font:700 20px Georgia,serif!important;color:var(--mz-ink)!important}
+html:not(.mz-custom) body.mz-rider .rstats span{font-size:11.5px!important;line-height:1.25;display:block;margin-top:4px;color:var(--mz-slate)!important}
+html:not(.mz-custom) body.mz-rider #sEarn{color:var(--mz-green)!important}
+html:not(.mz-custom) body.mz-rider #sPend{color:var(--mz-gold)!important}
+html:not(.mz-custom) body.mz-rider #jobList .it,html:not(.mz-custom) body.mz-rider #histList .it{border-left:4px solid var(--mz-green)!important;padding:16px!important}
+html:not(.mz-custom) body.mz-rider .it .m b:not([style]){color:var(--mz-slate)!important}
+html:not(.mz-custom) body.mz-rider .it .m span[style*="20px"]{color:var(--mz-ink)!important}
+html:not(.mz-custom) body.mz-rider .empty{padding:28px 18px;text-align:center;font-size:15px;line-height:1.5}
+html:not(.mz-custom) body.mz-rider #jobList .it .b2,html:not(.mz-custom) body.mz-rider .it .b2[data-a]{width:100%}
 @media(max-width:560px){
- html body.mz-rider .rstats{grid-template-columns:repeat(2,1fr)!important}
- html body.mz-rider .rstats b{font-size:22px!important}
+ html:not(.mz-custom) body.mz-rider .rstats{grid-template-columns:repeat(2,1fr)!important}
+ html:not(.mz-custom) body.mz-rider .rstats b{font-size:22px!important}
 }
 @media(max-width:820px){
- html body.mz-rider #dashView #dtabs{gap:4px!important;padding:6px 8px max(8px,env(safe-area-inset-bottom))!important}
- html body.mz-rider #dashView #dtabs button{border-radius:14px!important;padding:8px 2px!important}
+ html:not(.mz-custom) body.mz-rider #dashView #dtabs{gap:4px!important;padding:6px 8px max(8px,env(safe-area-inset-bottom))!important}
+ html:not(.mz-custom) body.mz-rider #dashView #dtabs button{border-radius:14px!important;padding:8px 2px!important}
 }
 
 /* bottom bar / side menu: win over the older green bar rules */
-html body #dashView #dtabs,html body #dashView #dtabs.tabs,html body #frBody #dtabs{background:var(--mz-white)!important;background-image:none!important;border-color:var(--mz-mist)!important}
-html body #dashView #dtabs button,html body #dashView #dtabs.tabs button{color:var(--mz-slate)!important;background:transparent!important;border:0!important;box-shadow:none!important}
-html body #dashView #dtabs button svg{stroke:currentColor!important}
-html body #dashView #dtabs button.on,html body #dashView #dtabs.tabs button.on{background:var(--mz-sage)!important;color:var(--mz-green)!important;font-weight:700!important}
-html body #dashView #dtabs .bdg{background:var(--mz-red)!important;color:#fff!important}
+html:not(.mz-custom) body #dashView #dtabs,html:not(.mz-custom) body #dashView #dtabs.tabs,html:not(.mz-custom) body #frBody #dtabs{background:var(--mz-white)!important;background-image:none!important;border-color:var(--mz-mist)!important}
+html:not(.mz-custom) body #dashView #dtabs button,html:not(.mz-custom) body #dashView #dtabs.tabs button{color:var(--mz-slate)!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html:not(.mz-custom) body #dashView #dtabs button svg{stroke:currentColor!important}
+html:not(.mz-custom) body #dashView #dtabs button.on,html:not(.mz-custom) body #dashView #dtabs.tabs button.on{background:var(--mz-sage)!important;color:var(--mz-green)!important;font-weight:700!important}
+html:not(.mz-custom) body #dashView #dtabs .bdg{background:var(--mz-red)!important;color:#fff!important}
 
 /* shared worker-portal header row */
-html body.mz-rider .pv-head,html body.mz-provider .pv-head{display:grid!important;grid-template-columns:1fr auto;align-items:start;gap:4px 12px;margin-bottom:16px}
-html body.mz-provider .pv-eyebrow{display:inline-block;background:var(--mz-sage);color:var(--mz-green)!important;border-radius:99px;padding:6px 12px;font-size:11px!important;letter-spacing:.1em;margin-bottom:10px}
-html body.mz-provider .pv-head h1{font-size:clamp(26px,7vw,32px)!important;margin:0 0 4px}
-html body.mz-rider #btnOut,html body.mz-provider #btnOut{justify-self:start;grid-column:1;min-height:36px!important;padding:4px 0!important;font-size:14px!important;font-weight:600!important;background:none!important;border:0!important;color:var(--mz-slate)!important;text-decoration:underline;text-underline-offset:3px}
+html:not(.mz-custom) body.mz-rider .pv-head,html:not(.mz-custom) body.mz-provider .pv-head{display:grid!important;grid-template-columns:1fr auto;align-items:start;gap:4px 12px;margin-bottom:16px}
+html:not(.mz-custom) body.mz-provider .pv-eyebrow{display:inline-block;background:var(--mz-sage);color:var(--mz-green)!important;border-radius:99px;padding:6px 12px;font-size:11px!important;letter-spacing:.1em;margin-bottom:10px}
+html:not(.mz-custom) body.mz-provider .pv-head h1{font-size:clamp(26px,7vw,32px)!important;margin:0 0 4px}
+html:not(.mz-custom) body.mz-rider #btnOut,html:not(.mz-custom) body.mz-provider #btnOut{justify-self:start;grid-column:1;min-height:36px!important;padding:4px 0!important;font-size:14px!important;font-weight:600!important;background:none!important;border:0!important;color:var(--mz-slate)!important;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- provider portal ---------- */
-html body.mz-provider #dashView{max-width:760px}
-html body.mz-provider .pv-act{background:var(--mz-white)!important;border:1px solid var(--mz-mist)!important;box-shadow:0 1px 2px rgba(28,36,33,.04),0 6px 18px rgba(28,36,33,.05);border-radius:18px!important}
-html body.mz-provider .pv-act b{color:var(--mz-ink)!important;font-family:Georgia,"Times New Roman",serif;font-size:19px}
-html body.mz-provider .pv-act span{color:var(--mz-slate)!important}
-html body.mz-provider .pv-act.on{border:2px solid var(--mz-green)!important}
-html body.mz-provider .pv-act.on b{color:var(--mz-green)!important}
-html body.mz-provider .pv-act.wk{border:2px solid var(--mz-gold)!important}
-html body.mz-provider .pv-act.wk b{color:#8A6A2C!important}
-html body.mz-provider .pv-act button{background:var(--mz-mist)!important;border:1px solid #D3D0CA!important;min-height:0!important}
-html body.mz-provider .pv-act.on button{background:var(--mz-green)!important;border-color:var(--mz-green)!important}
-html body.mz-provider .pv-act button i{box-shadow:0 1px 3px rgba(0,0,0,.2)}
-html body.mz-provider .pv-st b{font:700 24px Georgia,serif!important;color:var(--mz-ink)!important}
-html body.mz-provider #tdEarn,html body.mz-provider #erTot{color:var(--mz-green)!important}
-html body.mz-provider #erPend{color:var(--mz-gold)!important}
-html body.mz-provider .pv-st{border-radius:16px!important;padding:14px 12px!important}
-html body.mz-provider .pill2{background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)!important;box-shadow:none!important}
-html body.mz-provider .pill2:first-child{background:var(--mz-white)!important;color:var(--mz-ink)!important;border-color:var(--mz-mist)!important}
-html body.mz-provider .pill2.on,html body.mz-provider .pill2[aria-pressed=true]{background:var(--mz-sage)!important;color:var(--mz-green)!important;border:1.5px solid var(--mz-green)!important}
-html body.mz-provider .pv-loc b{color:var(--mz-ink)!important}
-html body.mz-provider .pv-list li i{border-color:var(--mz-mist)!important}
-html body.mz-provider .pv-list li.ok i{background:var(--mz-green)!important;border-color:var(--mz-green)!important}
-html body.mz-provider .pv-steps li:before{background:var(--mz-white)!important;color:var(--mz-green)!important;border:2px solid var(--mz-green);box-sizing:border-box}
-@media(max-width:560px){html body.mz-provider .pv-st3 .pv-st b{font-size:20px!important}}
-html body #dashView>#dtabs button:not(.on),html body #dashView #dtabs button:not(.on){color:var(--mz-slate)!important;background:transparent!important}
-html body #dashView>#dtabs button:not(.on) svg,html body #dashView #dtabs button:not(.on) svg{stroke:var(--mz-slate)!important}
-html body #dashView>#dtabs button.on,html body #dashView #dtabs button.on{background:var(--mz-sage)!important;color:var(--mz-green)!important}
-html body #dashView>#dtabs button.on svg,html body #dashView #dtabs button.on svg{stroke:var(--mz-green)!important}
+html:not(.mz-custom) body.mz-provider #dashView{max-width:760px}
+html:not(.mz-custom) body.mz-provider .pv-act{background:var(--mz-white)!important;border:1px solid var(--mz-mist)!important;box-shadow:0 1px 2px rgba(28,36,33,.04),0 6px 18px rgba(28,36,33,.05);border-radius:18px!important}
+html:not(.mz-custom) body.mz-provider .pv-act b{color:var(--mz-ink)!important;font-family:Georgia,"Times New Roman",serif;font-size:19px}
+html:not(.mz-custom) body.mz-provider .pv-act span{color:var(--mz-slate)!important}
+html:not(.mz-custom) body.mz-provider .pv-act.on{border:2px solid var(--mz-green)!important}
+html:not(.mz-custom) body.mz-provider .pv-act.on b{color:var(--mz-green)!important}
+html:not(.mz-custom) body.mz-provider .pv-act.wk{border:2px solid var(--mz-gold)!important}
+html:not(.mz-custom) body.mz-provider .pv-act.wk b{color:#8A6A2C!important}
+html:not(.mz-custom) body.mz-provider .pv-act button{background:var(--mz-mist)!important;border:1px solid #D3D0CA!important;min-height:0!important}
+html:not(.mz-custom) body.mz-provider .pv-act.on button{background:var(--mz-green)!important;border-color:var(--mz-green)!important}
+html:not(.mz-custom) body.mz-provider .pv-act button i{box-shadow:0 1px 3px rgba(0,0,0,.2)}
+html:not(.mz-custom) body.mz-provider .pv-st b{font:700 24px Georgia,serif!important;color:var(--mz-ink)!important}
+html:not(.mz-custom) body.mz-provider #tdEarn,html:not(.mz-custom) body.mz-provider #erTot{color:var(--mz-green)!important}
+html:not(.mz-custom) body.mz-provider #erPend{color:var(--mz-gold)!important}
+html:not(.mz-custom) body.mz-provider .pv-st{border-radius:16px!important;padding:14px 12px!important}
+html:not(.mz-custom) body.mz-provider .pill2{background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)!important;box-shadow:none!important}
+html:not(.mz-custom) body.mz-provider .pill2:first-child{background:var(--mz-white)!important;color:var(--mz-ink)!important;border-color:var(--mz-mist)!important}
+html:not(.mz-custom) body.mz-provider .pill2.on,html:not(.mz-custom) body.mz-provider .pill2[aria-pressed=true]{background:var(--mz-sage)!important;color:var(--mz-green)!important;border:1.5px solid var(--mz-green)!important}
+html:not(.mz-custom) body.mz-provider .pv-loc b{color:var(--mz-ink)!important}
+html:not(.mz-custom) body.mz-provider .pv-list li i{border-color:var(--mz-mist)!important}
+html:not(.mz-custom) body.mz-provider .pv-list li.ok i{background:var(--mz-green)!important;border-color:var(--mz-green)!important}
+html:not(.mz-custom) body.mz-provider .pv-steps li:before{background:var(--mz-white)!important;color:var(--mz-green)!important;border:2px solid var(--mz-green);box-sizing:border-box}
+@media(max-width:560px){html:not(.mz-custom) body.mz-provider .pv-st3 .pv-st b{font-size:20px!important}}
+html:not(.mz-custom) body #dashView>#dtabs button:not(.on),html:not(.mz-custom) body #dashView #dtabs button:not(.on){color:var(--mz-slate)!important;background:transparent!important}
+html:not(.mz-custom) body #dashView>#dtabs button:not(.on) svg,html:not(.mz-custom) body #dashView #dtabs button:not(.on) svg{stroke:var(--mz-slate)!important}
+html:not(.mz-custom) body #dashView>#dtabs button.on,html:not(.mz-custom) body #dashView #dtabs button.on{background:var(--mz-sage)!important;color:var(--mz-green)!important}
+html:not(.mz-custom) body #dashView>#dtabs button.on svg,html:not(.mz-custom) body #dashView #dtabs button.on svg{stroke:var(--mz-green)!important}
 
 /* "More" menu list */
-html body .mlist2{background:var(--mz-white)!important;border:1px solid var(--mz-mist)!important;border-radius:22px!important}
-html body .mh2{color:var(--mz-slate)!important}
-html body .mrow2{color:var(--mz-ink)!important;border-bottom:1px solid #EFEDE8!important}
-html body .mrow2 svg{stroke:var(--mz-green)!important}
-html body .mhr2{border-top:1px solid var(--mz-mist)!important}
-html body.mz-provider #dashView,html body.mz-rider #dashView{padding-top:0!important}
+html:not(.mz-custom) body .mlist2{background:var(--mz-white)!important;border:1px solid var(--mz-mist)!important;border-radius:22px!important}
+html:not(.mz-custom) body .mh2{color:var(--mz-slate)!important}
+html:not(.mz-custom) body .mrow2{color:var(--mz-ink)!important;border-bottom:1px solid #EFEDE8!important}
+html:not(.mz-custom) body .mrow2 svg{stroke:var(--mz-green)!important}
+html:not(.mz-custom) body .mhr2{border-top:1px solid var(--mz-mist)!important}
+html:not(.mz-custom) body.mz-provider #dashView,html:not(.mz-custom) body.mz-rider #dashView{padding-top:0!important}
 
 /* ---------- worker portals: shared polish ---------- */
 /* the WhatsApp bubble covered the stats; support is in My details / More instead */
-html body.mz-rider:has(#dashView:not([hidden])) .wa-float,html body.mz-provider:has(#dashView:not([hidden])) .wa-float{display:none!important}
+html:not(.mz-custom) body.mz-rider:has(#dashView:not([hidden])) .wa-float,html:not(.mz-custom) body.mz-provider:has(#dashView:not([hidden])) .wa-float{display:none!important}
 /* Log out lives in My details (rider) and More (provider), not at the top */
-html body.mz-provider .pv-head #btnOut{display:none!important}
-html body.mz-rider #pane-me #btnOut{display:flex!important;justify-content:center;width:100%;margin-top:12px;min-height:46px!important;padding:10px 16px!important;font-size:15px!important;text-decoration:none!important;background:var(--mz-white)!important;border:1px solid var(--mz-mist)!important;color:var(--mz-ink)!important;border-radius:999px!important}
-html body .empty b{display:block;color:var(--mz-ink)!important;font-size:17px;margin-bottom:4px}
+html:not(.mz-custom) body.mz-provider .pv-head #btnOut{display:none!important}
+html:not(.mz-custom) body.mz-rider #pane-me #btnOut{display:flex!important;justify-content:center;width:100%;margin-top:12px;min-height:46px!important;padding:10px 16px!important;font-size:15px!important;text-decoration:none!important;background:var(--mz-white)!important;border:1px solid var(--mz-mist)!important;color:var(--mz-ink)!important;border-radius:999px!important}
+html:not(.mz-custom) body .empty b{display:block;color:var(--mz-ink)!important;font-size:17px;margin-bottom:4px}
 
 /* rider: one status card with a switch, GPS as a small line inside it */
-html body.mz-rider .rgrid{grid-template-columns:1fr!important}
-html body.mz-rider .rstat{padding:16px 18px!important}
-html body.mz-rider .rtop{display:flex;justify-content:space-between;align-items:center;gap:14px}
-html body.mz-rider .rstat .sub{margin:0!important}
-html body.mz-rider .rstat:has(#avV.on){border:2px solid var(--mz-green)!important}
-html body.mz-rider #btnOn{flex:0 0 auto;width:64px!important;height:36px!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:99px!important;
+html:not(.mz-custom) body.mz-rider .rgrid{grid-template-columns:1fr!important}
+html:not(.mz-custom) body.mz-rider .rstat{padding:16px 18px!important}
+html:not(.mz-custom) body.mz-rider .rtop{display:flex;justify-content:space-between;align-items:center;gap:14px}
+html:not(.mz-custom) body.mz-rider .rstat .sub{margin:0!important}
+html:not(.mz-custom) body.mz-rider .rstat:has(#avV.on){border:2px solid var(--mz-green)!important}
+html:not(.mz-custom) body.mz-rider #btnOn{flex:0 0 auto;width:64px!important;height:36px!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:99px!important;
   font-size:0!important;color:transparent!important;position:relative;background:var(--mz-mist)!important;border:1px solid #D3D0CA!important;transition:background .2s}
-html body.mz-rider #btnOn::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
-html body.mz-rider .rstat:has(#avV.on) #btnOn{background:var(--mz-green)!important;border-color:var(--mz-green)!important}
-html body.mz-rider .rstat:has(#avV.on) #btnOn::after{transform:translateX(28px)}
-html body.mz-rider .gpsl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid #EFEDE8;font-size:13px;color:var(--mz-slate)}
-html body.mz-rider .gpsl .gpk{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--mz-slate)}
-html body.mz-rider .gpsl .rv{display:inline-flex!important;font:700 11px system-ui,sans-serif!important;letter-spacing:.06em;margin:0!important;padding:3px 8px;border-radius:99px;background:var(--mz-alabaster);color:var(--mz-slate)!important}
-html body.mz-rider .gpsl .rv::before{display:none!important}
-html body.mz-rider .gpsl .rv.on{background:var(--mz-sage);color:var(--mz-green)!important}
-html body.mz-rider #pendTile{cursor:pointer}
-html body.mz-rider #pendTile span::after{content:" \203A"}
+html:not(.mz-custom) body.mz-rider #btnOn::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+html:not(.mz-custom) body.mz-rider .rstat:has(#avV.on) #btnOn{background:var(--mz-green)!important;border-color:var(--mz-green)!important}
+html:not(.mz-custom) body.mz-rider .rstat:has(#avV.on) #btnOn::after{transform:translateX(28px)}
+html:not(.mz-custom) body.mz-rider .gpsl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid #EFEDE8;font-size:13px;color:var(--mz-slate)}
+html:not(.mz-custom) body.mz-rider .gpsl .gpk{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--mz-slate)}
+html:not(.mz-custom) body.mz-rider .gpsl .rv{display:inline-flex!important;font:700 11px system-ui,sans-serif!important;letter-spacing:.06em;margin:0!important;padding:3px 8px;border-radius:99px;background:var(--mz-alabaster);color:var(--mz-slate)!important}
+html:not(.mz-custom) body.mz-rider .gpsl .rv::before{display:none!important}
+html:not(.mz-custom) body.mz-rider .gpsl .rv.on{background:var(--mz-sage);color:var(--mz-green)!important}
+html:not(.mz-custom) body.mz-rider #pendTile{cursor:pointer}
+html:not(.mz-custom) body.mz-rider #pendTile span::after{content:" \203A"}
 
 /* stat tiles: same size and number style in both portals */
-html body.mz-rider .rstats .card2,html body.mz-provider .pv-st{display:flex!important;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:86px;padding:12px 8px!important;border-radius:16px!important;gap:4px}
-html body.mz-rider .rstats b,html body.mz-provider .pv-st b{font:700 22px Georgia,"Times New Roman",serif!important;line-height:1.1!important}
-html body.mz-rider .rstats span,html body.mz-provider .pv-st span{font-size:12px!important;line-height:1.3!important;color:var(--mz-slate)!important;margin:0!important}
+html:not(.mz-custom) body.mz-rider .rstats .card2,html:not(.mz-custom) body.mz-provider .pv-st{display:flex!important;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:86px;padding:12px 8px!important;border-radius:16px!important;gap:4px}
+html:not(.mz-custom) body.mz-rider .rstats b,html:not(.mz-custom) body.mz-provider .pv-st b{font:700 22px Georgia,"Times New Roman",serif!important;line-height:1.1!important}
+html:not(.mz-custom) body.mz-rider .rstats span,html:not(.mz-custom) body.mz-provider .pv-st span{font-size:12px!important;line-height:1.3!important;color:var(--mz-slate)!important;margin:0!important}
 
 /* provider bottom bar: five even tabs, More stacked like the others */
 @media(max-width:820px){
- html body.mz-provider #dashView #dtabs{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:4px!important;padding:6px 6px max(8px,env(safe-area-inset-bottom))!important}
- html body.mz-provider #dashView #dtabs button,html body.mz-provider #dashView #dtabs button.mob{display:inline-flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:3px;border-radius:14px!important;padding:8px 2px!important;font-size:11.5px!important;min-width:0}
- html body.mz-provider #dashView #dtabs button.dsk{display:none!important}
+ html:not(.mz-custom) body.mz-provider #dashView #dtabs{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:4px!important;padding:6px 6px max(8px,env(safe-area-inset-bottom))!important}
+ html:not(.mz-custom) body.mz-provider #dashView #dtabs button,html:not(.mz-custom) body.mz-provider #dashView #dtabs button.mob{display:inline-flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:3px;border-radius:14px!important;padding:8px 2px!important;font-size:11.5px!important;min-width:0}
+ html:not(.mz-custom) body.mz-provider #dashView #dtabs button.dsk{display:none!important}
 }
+
+/* ---------- HQ, franchise and seller dashboards ---------- */
+html:not(.mz-custom) body main,html:not(.mz-custom) body main.dash,html:not(.mz-custom) body #dashView,html:not(.mz-custom) body #hqBar,
+html:not(.mz-custom) body #frBody,html:not(.mz-custom) body #franView,html:not(.mz-custom) body section.dash{background:var(--mz-alabaster)!important;background-image:none!important;color:var(--mz-ink)!important}
+html:not(.mz-custom) body h1,html:not(.mz-custom) body h2,html:not(.mz-custom) body h3{background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+/* top menu (HQ and franchise): white bar, sage selected item */
+html:not(.mz-custom) body #hqTop{background:var(--mz-white)!important;background-image:none!important;border-bottom:1px solid var(--mz-mist)!important}
+html:not(.mz-custom) body #hqTop .tgs,html:not(.mz-custom) body #hqTop .tgb,html:not(.mz-custom) body #hqTop .tgp{color:var(--mz-slate)!important}
+html:not(.mz-custom) body #hqTop .tgs.on,html:not(.mz-custom) body #hqTop .tgp.on,html:not(.mz-custom) body #hqTop .tg.on .tgb{background:var(--mz-sage)!important;color:var(--mz-green)!important}
+html:not(.mz-custom) body #hqTop .tgs:hover,html:not(.mz-custom) body #hqTop .tg:hover .tgb,html:not(.mz-custom) body #hqTop .tg.open .tgb{background:var(--mz-alabaster)!important;color:var(--mz-ink)!important}
+html:not(.mz-custom) body #hqTop .tgm{background:var(--mz-white)!important;border:1px solid var(--mz-mist)!important;box-shadow:0 18px 40px rgba(28,36,33,.14)!important}
+html:not(.mz-custom) body #hqTop .tgm button{color:var(--mz-ink)!important}
+html:not(.mz-custom) body #hqTop .tgm button:hover{background:var(--mz-alabaster)!important}
+html:not(.mz-custom) body #hqTop .tgm svg{stroke:var(--mz-green)!important}
+/* stat tiles and cards inside the dashboards beat their old tinted gradients */
+html:not(.mz-custom) body #dashView .stat,html:not(.mz-custom) body #dashView .card2,html:not(.mz-custom) body #dashView .it,
+html:not(.mz-custom) body #dashView .lvrow,html:not(.mz-custom) body #dashView .instbar{background:var(--mz-white)!important;background-image:none!important;border:1px solid var(--mz-mist)!important;color:var(--mz-ink)!important}
+html:not(.mz-custom) body #dashView .stat b{color:var(--mz-ink)!important;-webkit-text-fill-color:currentColor!important}
+html:not(.mz-custom) body #hqAv b,html:not(.mz-custom) body #hqAv{background:var(--mz-sage)!important;color:var(--mz-green)!important;border-color:var(--mz-sage-line)!important}
+html:not(.mz-custom) body #hqBar svg{stroke:var(--mz-ink)!important}
+html:not(.mz-custom) body #ptBody tr.grp td{background:var(--mz-sage)!important;color:var(--mz-green)!important}
+html:not(.mz-custom) body #ptBody td,html:not(.mz-custom) body #ptBody td.in,html:not(.mz-custom) body #ptBody .m{color:var(--mz-ink)!important}
+html:not(.mz-custom) body .pbtn{background:var(--mz-white)!important;color:var(--mz-green)!important;border:1px solid var(--mz-sage-line)!important;border-radius:999px!important}
+html:not(.mz-custom) body .navhelp,html:not(.mz-custom) body #dtabs .navhelp{background:var(--mz-sage)!important;border:1px solid var(--mz-sage-line)!important;color:var(--mz-ink)!important}
+html:not(.mz-custom) body #dtabs .navhelp *{color:var(--mz-ink)!important}
+html:not(.mz-custom) body #dtabs .ngl{color:var(--mz-slate)!important}
+html:not(.mz-custom) body #dtabs .ngrp{border-top-color:var(--mz-mist)!important}
+html:not(.mz-custom) body .top2{background:transparent!important}
+html:not(.mz-custom) body .tip{background:var(--mz-sage)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-sage-line)!important}
+html:not(.mz-custom) body .tip *{color:var(--mz-ink)!important}
+html:not(.mz-custom) body .per label,html:not(.mz-custom) body .per button{background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)!important}
+html:not(.mz-custom) body .per label.on,html:not(.mz-custom) body .per button.on{background:var(--mz-sage)!important;color:var(--mz-green)!important;border:1.5px solid var(--mz-green)!important}
+html:not(.mz-custom) body .plan li,html:not(.mz-custom) body .plan,html:not(.mz-custom) body a.plan{color:var(--mz-ink)!important}
+html:not(.mz-custom) body .chhead,html:not(.mz-custom) body .chmsgs{background:var(--mz-white)!important;color:var(--mz-ink)!important;border-color:var(--mz-mist)!important}
+html:not(.mz-custom) body .ring{color:var(--mz-ink)!important}
+
+/* pop-ups: "Get the MOZLYT app", "Keep your store open" and the standard dialogs */
+html:not(.mz-custom) body #appPop .ap-card,html:not(.mz-custom) body #payPop [role=dialog]{color:var(--mz-ink)!important;border-radius:24px!important}
+html:not(.mz-custom) body #appPop h3,html:not(.mz-custom) body #payPop h3,html:not(.mz-custom) body #appPop .ap-card b,html:not(.mz-custom) body #appPop .ap-card strong,html:not(.mz-custom) body #appPop b,html:not(.mz-custom) body #appPop strong{color:var(--mz-ink)!important;-webkit-text-fill-color:var(--mz-ink)!important}
+html:not(.mz-custom) body #appPop p,html:not(.mz-custom) body #payPop p{color:var(--mz-slate)!important}
+html:not(.mz-custom) body #payPop p b{color:var(--mz-ink)!important}
+html:not(.mz-custom) body #appPop .ap-how{background:var(--mz-sage)!important;color:var(--mz-ink)!important}
+html:not(.mz-custom) body #appPop .ap-yes,html:not(.mz-custom) body #ppYes,html:not(.mz-custom) body .lz-b:not(.ghost):not(.lz-danger){background:var(--mz-white)!important;color:var(--mz-green)!important;border:2px solid var(--mz-green)!important;border-radius:999px!important;box-shadow:none!important;filter:none!important}
+html:not(.mz-custom) body #appPop .ap-yes:hover,html:not(.mz-custom) body #ppYes:hover,html:not(.mz-custom) body .lz-b:not(.ghost):not(.lz-danger):hover{background:var(--mz-sage)!important}
+html:not(.mz-custom) body #appPop .ap-no,html:not(.mz-custom) body #ppNo{background:none!important;color:var(--mz-slate)!important;border:0!important}
+html:not(.mz-custom) body .lz-b.ghost{background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)!important}
+html:not(.mz-custom) body .lz-b.lz-danger{background:var(--mz-white)!important;color:var(--mz-red)!important;border:2px solid var(--mz-red)!important}
+html:not(.mz-custom) body .lz-dlg{border-color:var(--mz-mist)!important;box-shadow:0 24px 60px rgba(28,36,33,.25)!important}
+html:not(.mz-custom) body span.livedot{background:var(--mz-sage)!important;color:var(--mz-green)!important;-webkit-text-fill-color:var(--mz-green)!important}
+
+/* site menu (burger) on the dashboards: white panel, outlined buttons */
+html:not(.mz-custom) body .mz-btn{border-radius:999px!important;box-shadow:none!important;background-image:none!important;font-weight:700}
+html:not(.mz-custom) body .mz-btn.mz-primary{background:var(--mz-white)!important;color:var(--mz-green)!important;border:2px solid var(--mz-green)!important}
+html:not(.mz-custom) body .mz-btn.mz-gold{background:var(--mz-sage)!important;color:var(--mz-green)!important;border:1px solid var(--mz-sage-line)!important}
+html:not(.mz-custom) body .mz-ctas .mz-btn.mz-primary~.mz-btn.mz-primary{background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)!important}
+html:not(.mz-custom) body .mz-nav,html:not(.mz-custom) body .mz-open .mz-nav{background:var(--mz-white)!important;background-image:none!important}
+html:not(.mz-custom) body .mz-nav>a,html:not(.mz-custom) body .mz-nav a:not(.mz-btn){color:var(--mz-ink)!important;border-bottom-color:var(--mz-mist)!important}
+html:not(.mz-custom) body .mz-nav a.mz-cur{color:var(--mz-green)!important}
