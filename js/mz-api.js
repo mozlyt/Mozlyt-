@@ -90,6 +90,11 @@
       return call('/auth/v1/verify', { method: 'POST', body: { type: 'recovery', token_hash: tokenHash } }).then(function (j) {
         if (!j || !j.access_token) throw new Error('This link has expired or was already used.'); saveTokens(j); return true; });
     },
+    /* a MOZLYT HQ staff invitation link (?type=invite&token_hash=...) signs the person in so they can choose a password */
+    verifyInvite: function (tokenHash) {
+      return call('/auth/v1/verify', { method: 'POST', body: { type: 'invite', token_hash: tokenHash } }).then(function (j) {
+        if (!j || !j.access_token) throw new Error('This invitation has expired or was already used.'); saveTokens(j); return true; });
+    },
     updatePassword: function (password) {
       return freshToken().then(function (t) { if (!t) throw new Error('Your link has expired. Request a new one.'); return call('/auth/v1/user', { method: 'PUT', body: { password: password } }, t); });
     },
