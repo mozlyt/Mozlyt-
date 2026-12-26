@@ -5,6 +5,7 @@
     '.mzg-s iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}.mzg-t{display:flex;gap:8px;overflow-x:auto;padding:8px 10px;background:#fff;-webkit-overflow-scrolling:touch}' +
     '.mzg-t button{flex:none;width:58px;height:58px;border:2px solid #d5ded7;border-radius:10px;padding:0;background:#eef3ef;overflow:hidden;cursor:pointer;position:relative}.mzg-t button.on{border-color:#1F9D6B}' +
     '.mzg-t img{width:100%;height:100%;object-fit:cover;display:block}.mzg-t .vd{display:grid;place-items:center;background:#10233f;color:#fff;font-size:20px}' +
+    '.mzg-y{display:flex;justify-content:flex-end;padding:6px 10px 0;background:#fff}.mzg-y[hidden]{display:none}.mzg-y a{font:600 13px inherit;font-family:inherit;color:#0F6B4A;border:1.5px solid #0F6B4A;border-radius:99px;padding:6px 14px;text-decoration:none}' +
     '.mzg-n{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(16,35,63,.6);color:#fff;font-size:22px;cursor:pointer;z-index:2}.mzg-n.p{left:8px}.mzg-n.x{right:8px}';
   function embed(u) {
     u = String(u || '');
@@ -14,6 +15,7 @@
     if (m) return 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1';
     return '';
   }
+  function ytId(u) { var m = String(u || '').match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,15})/); return m ? m[1] : '' }
   function isFile(u) { return /^https:\/\/[^\s"'<>]+\.(mp4|webm|mov|m4v)(\?[^\s"'<>]*)?$/i.test(String(u || '')) }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
   function render(box, o) {
@@ -25,6 +27,8 @@
     if (!items.length) { box.innerHTML = '<span style="color:#5b6b62;padding:40px;display:block;text-align:center">Photo coming soon</span>'; return }
     var w = document.createElement('div'); w.className = 'mzg';
     var stage = document.createElement('div'); stage.className = 'mzg-s'; w.appendChild(stage);
+    var yt = ytId(o.video), yl = document.createElement('div'); yl.className = 'mzg-y'; yl.hidden = true;
+    if (yt) { yl.innerHTML = '<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + yt + '">Watch on YouTube</a>'; w.appendChild(yl) }
     var strip = document.createElement('div'), cur = 0;
     function show(i) {
       cur = (i + items.length) % items.length; var it = items[cur];
@@ -37,6 +41,7 @@
         p.onclick = function () { show(cur - 1) }; n.onclick = function () { show(cur + 1) }; stage.appendChild(p); stage.appendChild(n);
       }
       strip.querySelectorAll('button').forEach(function (b, j) { b.classList.toggle('on', j === cur) });
+      yl.hidden = !(yt && it.t === 'v');
     }
     if (items.length > 1) {
       strip.className = 'mzg-t';
