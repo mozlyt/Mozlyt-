@@ -127,7 +127,47 @@ header{background:#05070a;border-bottom:1px solid #18202a}
 .hero::after{display:none}
 .hero .wrap{display:flex;flex-direction:column;align-items:center}
 .orb{width:120px;height:120px;border-radius:30px;display:grid;place-items:center;margin-bottom:34px;background:transparent;box-shadow:none;animation:fl 6s ease-in-out infinite}
-.orb img{width:78px;height:78px;border-radius:18px}
+.orb{margin-bottom:14px}
+.hero{overflow:hidden}
+/* Logo motion: the badge pieces drop in one after another and snap together, the bolt strikes last,
+   the letters fall into place, then the outer ring keeps turning. Pieces are cut from img/logo-light.png
+   on the same canvas, so they line up exactly; 54.31% 48.85% is the centre of the rings on that canvas. */
+.mzl{position:relative;width:104px;height:104px}
+.mzl .p{position:absolute;inset:0}
+.mzl .p img{position:absolute;inset:0;display:block;width:100%;height:100%}
+.mzl .o img{transform-origin:54.31% 48.85%;animation:mzSpin 14s linear infinite}
+.mzl.off .p img{animation-play-state:paused}
+.mzw{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:30px;letter-spacing:.08em;line-height:1;color:#fff;margin:0 0 28px;display:flex;justify-content:center}
+.mzw span{display:inline-block}.mzw .g{color:var(--green)}
+@keyframes mzSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mzl .o img{animation:none}}
+@media (prefers-reduced-motion:no-preference){
+.mzl .p{opacity:0;animation:mzDrop .7s forwards}
+.mzl .o{--r:-22deg;animation-delay:.1s}
+.mzl .m{--r:18deg;animation-delay:.4s}
+.mzl .i{--r:-12deg;animation-delay:.7s}
+.mzl .b{animation:mzStrike .55s 1s forwards}
+.mzl .b .bo{animation:mzFlash .8s 1.38s ease-out both}
+.mzl .o img{animation-delay:1.7s}
+.mzw span{opacity:0;animation:mzLetter .6s forwards}
+.mzw span:nth-child(1){animation-delay:1.4s}.mzw span:nth-child(2){animation-delay:1.5s}.mzw span:nth-child(3){animation-delay:1.6s}
+.mzw span:nth-child(4){animation-delay:1.7s}.mzw span:nth-child(5){animation-delay:1.8s}.mzw span:nth-child(6){animation-delay:1.9s}
+}
+@keyframes mzDrop{0%{opacity:0;transform:translateY(-130px) rotate(var(--r,0deg)) scale(.92);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+20%{opacity:1}
+68%{opacity:1;transform:translateY(5px) rotate(0) scale(1.04,.95);animation-timing-function:ease-out}
+84%{transform:translateY(-3px) scale(.99,1.02)}
+100%{opacity:1;transform:none}}
+@keyframes mzStrike{0%{opacity:0;transform:translate(55px,-170px) rotate(10deg) scale(1.15);animation-timing-function:cubic-bezier(.6,0,1,.6)}
+25%{opacity:1}
+62%{opacity:1;transform:translate(-3px,5px) rotate(0) scale(1);animation-timing-function:ease-out}
+82%{transform:translate(1px,-2px)}
+100%{opacity:1;transform:none}}
+@keyframes mzFlash{0%{filter:brightness(2.4) drop-shadow(0 0 9px rgba(52,199,141,.95))}100%{filter:none}}
+@keyframes mzLetter{0%{opacity:0;transform:translateY(-60px) rotate(-10deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+20%{opacity:1}
+70%{opacity:1;transform:translateY(4px) rotate(0) scaleY(.9);animation-timing-function:ease-out}
+100%{opacity:1;transform:none}}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .hero .eyb{display:inline-block;margin-bottom:26px;padding:9px 18px;border-radius:999px;font-size:12.5px;letter-spacing:1.5px;color:#e8edf3;background:linear-gradient(#05080b,#05080b) padding-box,linear-gradient(90deg,#1F9D6B,#2b3a4a 50%,#F2B134) border-box;border:1px solid transparent}
 .hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.025em;line-height:1.02;font-size:clamp(46px,9vw,88px);max-width:11em;margin:0 auto 22px;background:linear-gradient(180deg,#fff 30%,#8c96a3 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
@@ -144,7 +184,8 @@ header{background:#05070a;border-bottom:1px solid #18202a}
 
 <main>
 <div class="hero"><div class="wrap">
-<div class="orb"><img src="/img/logo-light.png" alt="" width="96" height="96"></div>
+<div class="orb"><div class="mzl" aria-hidden="true"><div class="p o"><img src="/img/logo-anim/outer.png" alt="" width="104" height="104"></div><div class="p m"><img src="/img/logo-anim/middle.png" alt="" width="104" height="104"></div><div class="p i"><img src="/img/logo-anim/inner.png" alt="" width="104" height="104"></div><div class="p b"><img src="/img/logo-anim/halo.png" alt="" width="104" height="104"><img class="bo" src="/img/logo-anim/bolt.png" alt="" width="104" height="104"></div></div></div>
+<div class="mzw" role="img" aria-label="MOZLYT"><span aria-hidden="true">M</span><span aria-hidden="true">O</span><span aria-hidden="true">Z</span><span class="g" aria-hidden="true">L</span><span class="g" aria-hidden="true">Y</span><span class="g" aria-hidden="true">T</span></div>
 <div class="eyb" data-mz="home.eyebrow" data-mz-label="Small label above the headline">WELLNESS, FITNESS AND BEAUTY</div>
 <h1 data-mz="home.h1" data-mz-label="Main headline">One brand. A MOZLYT in every city.</h1>
 <p data-mz="home.lead" data-mz-label="Introduction under the headline">MOZLYT is a network of locally owned franchises. Each one gives its community services, products and the chance to start a business of their own. Find the MOZLYT near you, or own one.</p>
@@ -236,5 +277,6 @@ header{background:#05070a;border-bottom:1px solid #18202a}
 <script>/* a country switched off in Admin shows as Opening soon here */
 (function(){fetch('https://ziaoopnwhmmrtnmeotia.supabase.co/rest/v1/rpc/public_stats',{method:'POST',headers:{apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InppYW9vcG53aG1tcnRubWVvdGlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5MTA0MDAsImV4cCI6MjEwNzQ4NjQwMH0.YVeqd4OzvIRnQQN3zPrbh4K_46RWKXQTULz41uAR0Ms',Authorization:'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InppYW9vcG53aG1tcnRubWVvdGlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5MTA0MDAsImV4cCI6MjEwNzQ4NjQwMH0.YVeqd4OzvIRnQQN3zPrbh4K_46RWKXQTULz41uAR0Ms','Content-Type':'application/json'},body:'{}'}).then(function(r){return r.json()}).then(function(d){
 var off=(d&&d.paused_countries)||[];off.forEach(function(c){var a=document.querySelector('a.cc[href="/'+c+'/"]');if(!a)return;a.classList.remove('live');var t=a.querySelector('.tag');if(t){t.classList.remove('l');t.textContent='OPENING SOON'}var e=a.querySelector('em');if(e)e.remove();var dd=a.querySelector('.d');if(dd)dd.textContent=dd.textContent.split('.')[0]+'. Franchise places open soon.'})}).catch(function(){})})();</script>
+<script>(function(){var l=document.querySelector(".mzl");if(!l||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){l.classList.toggle("off",!e[0].isIntersecting)}).observe(l)})();</script>
 </body>
 </html>
