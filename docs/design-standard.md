@@ -13,14 +13,35 @@ One look for every MOZLYT screen. Read this with `docs/ui-standard.md` before ch
 | Danger | Red `#E5533D` | delete, cancel, problems |
 | Dark base | `#0a0a0c` page, `#0b1016` cards, `#1f2a36` lines | all logged-in apps |
 | Text on dark | `#ffffff`, muted `#9fb0c3` | no warm/brown off-whites |
-| Light base (public pages only) | `#F6F8F5` page, `#0E2A47` ink | home, blog, shop |
+| Light base (public pages only) | see the palette under Public pages | home, blog, shop |
 
 Never use the Lytmoz browns or oranges (`#2a2118`, `#4a3a2b`, `#c98b66`, `#d99a73`, `#cfc8bd`, `#e6e1d8`) inside MOZLYT.
 Never use MOZLYT green as the main colour inside Lytmoz. Each brand keeps its own colour.
 
-## Public pages
+## Public pages (palette from Dec 26, 2026)
 
-The public pages keep their white background in a refined "luxury white" style (`css/mz-public.css`). Deep forest green `#013b09` to `#022e0b` is used **only on buttons** there. The dark look with green menus is for the logged-in dashboards (`css/mz-nav.css`). The home page keeps its original black design.
+The public customer pages (the Ghana site under `/gh/`, its locations and blog, the main about, blog, career and legal pages, and `pay.html`) use the owner's calm wellness palette, set in `css/mz-public.css`, which every one of those pages loads last in its head.
+
+| Role | Colour | Use |
+|---|---|---|
+| Deep Botanical Green | `#0F4C3A` | logo, active tabs, the outline and words of the main button |
+| Warm Alabaster | `#F8F7F4` | page background |
+| Crisp White | `#FFFFFF` | cards, sheets, search bar, inside of buttons |
+| Soft Sage | `#E8F1EE` | second buttons, tags, selected filters |
+| Warm Gold | `#C99A49` | stars, cart badge, "Featured" pills, the GH badge, small trust icons |
+| Soft Charcoal | `#1C2421` | headings, prices, product names, body text, footer background |
+| Muted Slate | `#5C6864` | descriptions, delivery notes, weights, inactive icons |
+| Warm Mist | `#E2E0DB` | 1px outlines and dividers |
+
+Rule of thumb: 60% alabaster and white, 30% charcoal, slate and sage, 10% green and gold.
+
+**Buttons are never filled green** (owner's choice). Every button is a rounded pill:
+1. Main (one per screen or card): white inside, 2px green outline, green words. Example: "Checkout - GH₵ 300", "Book a service", "Pay now".
+2. Second: soft sage inside, green words. Example: "Request shipment and pay", "Add to list".
+3. Third: white, 1px mist outline, charcoal words. Example: "Just ask the price", "Message on WhatsApp".
+4. Dismiss: plain slate text, no box. Example: "Cancel".
+
+The logged-in dashboards keep the dark look below, and the front door (`index.html`) keeps its black design.
 
 ## Layout
 

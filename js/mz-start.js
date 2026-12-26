@@ -4,12 +4,12 @@
   if(!cc){try{cc=localStorage.getItem('mz-cc')}catch(e){}}
   cc=(cc||'gh').toLowerCase();var CC=cc.toUpperCase();
   var css='.mzs-b{position:fixed;inset:0;background:rgba(16,35,63,.55);display:none;align-items:flex-end;justify-content:center;z-index:99999;padding:0}.mzs-b.on{display:flex}'+
-  '.mzs-m{background:#fff;color:#10233f;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:22px 18px 26px;font-family:inherit;max-height:92vh;overflow:auto}'+
+  '.mzs-m{background:#fff;color:#1C2421;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:22px 18px 26px;font-family:inherit;max-height:92vh;overflow:auto}'+
   '@media(min-width:640px){.mzs-b{align-items:center;padding:20px}.mzs-m{border-radius:20px}}'+
-  '.mzs-m h2{margin:0 0 4px;font-size:24px;line-height:1.2}.mzs-m p{margin:0 0 14px;color:#4a5b73;font-size:15px}'+
-  '.mzs-c{display:flex;gap:12px;align-items:center;padding:14px;border:1.5px solid #dde4ed;border-radius:14px;margin-bottom:10px;text-decoration:none;color:inherit}.mzs-c:hover{border-color:#1f9d6b;background:#f6fbf8}'+
-  '.mzs-c b{display:block;font-size:17px}.mzs-c span{display:block;font-size:14px;color:#4a5b73;margin-top:2px}.mzs-c i{font-style:normal;font-size:22px;flex:none;width:38px;height:38px;border-radius:10px;background:#e3f6ee;display:flex;align-items:center;justify-content:center}'+
-  '.mzs-x{display:block;margin:6px auto 0;background:none;border:0;font:inherit;font-weight:700;color:#4a5b73;padding:10px;cursor:pointer}';
+  '.mzs-m h2{margin:0 0 4px;font-size:24px;line-height:1.2}.mzs-m p{margin:0 0 14px;color:#5C6864;font-size:15px}'+
+  '.mzs-c{display:flex;gap:12px;align-items:center;padding:14px;border:1.5px solid #E2E0DB;border-radius:14px;margin-bottom:10px;text-decoration:none;color:inherit}.mzs-c:hover{border-color:#0F4C3A;background:#E8F1EE}'+
+  '.mzs-c b{display:block;font-size:17px}.mzs-c span{display:block;font-size:14px;color:#5C6864;margin-top:2px}.mzs-c i{font-style:normal;font-size:22px;flex:none;width:38px;height:38px;border-radius:10px;background:#E8F1EE;display:flex;align-items:center;justify-content:center}'+
+  '.mzs-x{display:block;margin:6px auto 0;background:none;border:0;font:inherit;font-weight:700;color:#5C6864;padding:10px;cursor:pointer}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   var items=[
     ['&#128134;','I need a service','Book a massage, fitness or beauty service','/'+cc+'/#services'],
