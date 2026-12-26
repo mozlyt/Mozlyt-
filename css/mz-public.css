@@ -26,7 +26,6 @@ html body .card,html body .pc,html body .box,html body .bp{border-radius:16px}
 html body section,html body .cat{background-color:transparent}
 html body .mz-logo span:not(.mz-cc){color:var(--mz-green)!important}
 html body .mz-cc{background:var(--mz-gold)!important;color:#fff!important}
-html body .step i,html body .steps li i,html body .where span.g,html body span.g{background:var(--mz-sage)!important;border:1.5px solid var(--mz-green)!important;color:var(--mz-green)!important}
 html body a.vm,html body .vm{color:var(--mz-green)!important}
 
 /* ---------- Buttons ---------- */
@@ -91,3 +90,8 @@ html body #shipMain>#shipX{order:5}
 html body #shipMain:has(#shipPay[style*="none"]) #shipYes{background:var(--mz-white)!important;color:var(--mz-green)!important;border:2px solid var(--mz-green)!important}
 /* menu buttons: only the first green-outlined one stays main, later ones step down to third */
 html body .mz-ctas .mz-btn.mz-primary~.mz-btn.mz-primary{background:var(--mz-white)!important;color:var(--mz-ink)!important;border:1px solid var(--mz-mist)!important}
+
+/* numbered circles (steps 1, 2, 3...) match the main button: white inside, green ring, green number */
+html body .hn,html body .step i,html body .steps li i,html body .where span.g,html body span.g,html body .steps2 li:before{
+  background:var(--mz-white)!important;color:var(--mz-green)!important;border:2px solid var(--mz-green)!important;box-sizing:border-box;box-shadow:none!important;background-image:none!important
+}
