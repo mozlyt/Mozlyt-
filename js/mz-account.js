@@ -261,15 +261,17 @@
     MZ.rpc('my_support_unread', {}).then(function (n) { if (n > 0 && $('#mzaUn')) $('#mzaUn').textContent = ' - ' + n + ' new'; }, function () { });
   }
   function chatView(p) {
-    p.innerHTML = '<button class="mza-link" type="button" id="mzaCB">&larr; Back</button><div class="mza-chat" id="mzaCM"><div class="mza-empty">Loading...</div></div>' + (CREF ? '<div class="mza-sub" style="margin:6px 0">About: <b>' + esc(CREF) + '</b></div>' : '') + '<form id="mzaCF" style="display:flex;gap:8px"><input id="mzaCI" maxlength="1000" placeholder="Write your message" required style="flex:1"><button class="mza-btn" type="submit" style="width:auto;padding:10px 16px">Send</button></form><div id="mzaNote" style="margin-top:8px"></div><div class="mza-sub" style="margin-top:8px">We usually reply within a few hours. For something urgent, use WhatsApp.</div>';
+    p.innerHTML = '<button class="mza-link" type="button" id="mzaCB">&larr; Back</button><div class="mza-chat" id="mzaCM"><div class="mza-empty">Loading...</div></div>' + (CREF ? '<div class="mza-sub" style="margin:6px 0">About: <b>' + esc(CREF) + '</b></div>' : '') + '<form id="mzaCF" style="display:flex;gap:8px"><input id="mzaCI" maxlength="1000" placeholder="Write your message" required style="flex:1"><button class="mza-btn" type="submit" style="width:auto;padding:10px 16px">Send</button></form><div id="mzaNote" style="margin-top:8px"></div><div class="mza-sub" style="margin-top:8px">We reply here as soon as we can. For something urgent, use WhatsApp.</div>';
     $('#mzaCB').onclick = function () { HS = 'menu'; CREF = ''; mainView(); };
     var load = function () { MZ.rpc('my_support_messages', {}).then(function (r) {
       var box = $('#mzaCM'); if (!box) return; var atEnd = box.scrollTop + box.clientHeight >= box.scrollHeight - 40;
-      box.innerHTML = (r || []).map(function (m) { return '<div class="mza-b ' + (m.from_admin ? 'a' : 'u') + '"><div>' + esc(m.body) + '</div><small>' + (m.from_ai ? 'MOZLYT assistant (AI) &middot; ' : '') + (m.ref ? esc(m.ref) + ' &middot; ' : '') + MZ.when(m.created_at) + '</small></div>'; }).join('') || '<div class="mza-empty">Say hello. A MOZLYT team member will reply here.</div>';
+      box.innerHTML = (r || []).map(function (m) { return '<div class="mza-b ' + (m.from_admin ? 'a' : 'u') + '"><div>' + esc(m.body) + '</div><small>' + (m.from_ai ? 'MOZLYT assistant (AI) &middot; ' : '') + (m.ref ? esc(m.ref) + ' &middot; ' : '') + MZ.when(m.created_at) + '</small></div>'; }).join('') || '<div class="mza-empty">Say hello. MOZLYT will reply here.</div>';
       if (atEnd || !box.dataset.s) { box.scrollTop = box.scrollHeight; box.dataset.s = '1'; } }, function () { }); };
-    load(); clearInterval(chatT); chatT = setInterval(function () { if ($('#mzaCM') && !$('#mza').hidden) load(); else clearInterval(chatT); }, 8000);
+    // Check every 8 seconds; for 40 seconds after the customer sends, every 2 seconds, so a quick answer shows at once.
+    var fastTill = 0, lastAt = 0;
+    load(); clearInterval(chatT); chatT = setInterval(function () { if (!$('#mzaCM') || $('#mza').hidden) { clearInterval(chatT); return; } var n = Date.now(); if (n < fastTill || n - lastAt >= 8000) { lastAt = n; load(); } }, 2000);
     $('#mzaCF').onsubmit = function (e) { e.preventDefault(); var i = $('#mzaCI'), bt = $('button[type=submit]', this), v = i.value.trim(); if (!v) return; busy(bt, true, 'Sending...');
-      MZ.rpc('send_support_message', { p_body: v, p_ref: CREF || null }).then(function () { i.value = ''; CREF = ''; note(''); load(); }, function (er) { note(er.message); }).then(function () { busy(bt, false); }); };
+      MZ.rpc('send_support_message', { p_body: v, p_ref: CREF || null }).then(function () { i.value = ''; CREF = ''; note(''); fastTill = Date.now() + 40000; load(); }, function (er) { note(er.message); }).then(function () { busy(bt, false); }); };
   }
   window.MZAccount = {
     open: function () { if (cfg) open(); },
