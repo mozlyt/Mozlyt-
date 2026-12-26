@@ -100,3 +100,7 @@ html body .hn,html body .step i,html body .steps li i,html body .where span.g,ht
 html body .lz-b:not(.ghost):not(.lz-danger){background:#fff!important;color:#0F4C3A!important;border:2px solid #0F4C3A!important;filter:none!important}
 html body .lz-b:not(.ghost):not(.lz-danger):hover{background:#E8F1EE!important}
 html body .lz-b.ghost{background:#fff!important;color:#1C2421!important;border:1px solid #E2E0DB!important}
+
+/* Shop and career notices ("added to your list"): white MOZLYT card with a green tick, not a dark pill */
+html body #toast.toast{background:#FFFFFF!important;color:#1C2421!important;border:1px solid #CFE2DA;border-radius:16px!important;box-shadow:0 10px 30px rgba(28,36,33,.16);padding:12px 18px 12px 46px!important;font-weight:600;text-align:left!important;line-height:1.4;min-width:220px}
+html body #toast.toast:before{content:'';position:absolute;left:14px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#E8F1EE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5.2l3.2 3.2L11 1.6' fill='none' stroke='%230F4C3A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 10px no-repeat;border:1.5px solid #0F4C3A}
