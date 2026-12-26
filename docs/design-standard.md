@@ -41,7 +41,7 @@ Rule of thumb: 60% alabaster and white, 30% charcoal, slate and sage, 10% green 
 3. Third: white, 1px mist outline, charcoal words. Example: "Just ask the price", "Message on WhatsApp".
 4. Dismiss: plain slate text, no box. Example: "Cancel".
 
-The logged-in dashboards keep the dark look below, and the front door (`index.html`) keeps its black design.
+The rider and provider portals (`rider.html`, `provider.html`) use the same light palette through `css/mz-light.css`, linked last in the body so it wins over the older dark layers: one Online/Offline switch card, white bottom bar with a sage active tab, Log out in My details or More, no WhatsApp bubble over the dashboard. The other logged-in dashboards (HQ, franchise, seller) keep the dark look below for now, and the front door (`index.html`) keeps its black design.
 
 ## Layout
 
