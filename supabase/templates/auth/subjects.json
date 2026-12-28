@@ -1,0 +1,32 @@
+[
+ {
+  "file": "confirmation.html",
+  "template": "Confirm signup",
+  "subject": "Confirm your email for MOZLYT"
+ },
+ {
+  "file": "invite.html",
+  "template": "Invite user",
+  "subject": "You're invited to MOZLYT"
+ },
+ {
+  "file": "magic_link.html",
+  "template": "Magic link",
+  "subject": "Your MOZLYT sign-in link"
+ },
+ {
+  "file": "email_change.html",
+  "template": "Change email address",
+  "subject": "Confirm your new MOZLYT email"
+ },
+ {
+  "file": "recovery.html",
+  "template": "Reset password",
+  "subject": "Reset your MOZLYT password"
+ },
+ {
+  "file": "reauthentication.html",
+  "template": "Reauthentication",
+  "subject": "{{ .Token }} is your MOZLYT confirmation code"
+ }
+]

@@ -48,7 +48,8 @@ test('the alerts screen opens only HQ screen names', () => {
   assert.doesNotMatch(p, /innerHTML[^;]*\+ n\.(title|body)(?!\))/);
 });
 test('the HQ alert email is in MOZLYT style and links to the right HQ screen', () => {
-  const f = read('supabase/functions/notify-admin/index.ts');
-  assert.match(f, /#14663f/); assert.match(f, /Open in MOZLYT HQ/); assert.match(f, /admin\.html#go=/);
-  assert.match(f, /esc\(show\(k, row\[k\]\)\)/);
+  // Dec 28: the email moved to the shared MOZLYT layout (emails.ts + mz-email.ts); rowsPanel escapes every value.
+  const f = read('supabase/functions/notify-admin/index.ts'), e = read('supabase/functions/notify-admin/emails.ts'), l = read('supabase/functions/notify-admin/mz-email.ts');
+  assert.match(l, /#0F4C3A/); assert.match(e, /Open in MOZLYT HQ/); assert.match(e, /admin\.html#go=/);
+  assert.match(f, /show\(k, row\[k\]\)/); assert.match(l, /\$\{esc\(v\)\}/);
 });
