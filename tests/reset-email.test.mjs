@@ -14,6 +14,7 @@ test('reset email uses MOZLYT colours, never the Lytmoz browns', () => {
 test('reset email escapes the address and keeps the link flow', () => {
   assert.match(email, /const esc = /);
   assert.match(email, /href="\$\{l\}"/);
+  assert.ok(!/Copy this address/.test(email), "no written-out link in the HTML email (owner asked, Dec 28)");
   assert.match(index, /seller\.html\?type=recovery&token_hash=/);
   assert.match(index, /subject: 'Reset your MOZLYT password', html, text/);
 });

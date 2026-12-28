@@ -48,9 +48,6 @@ export function resetEmailHtml(email: string, link: string): string {
 <p style="margin:0 0 8px 0;${F};font-size:15px;font-weight:bold;color:#1C2421">How to use it</p>
 <ol style="margin:0;padding:0 0 0 20px;${F};font-size:15px;line-height:1.6;color:#1C2421"><li style="margin:0 0 6px 0">Tap “Choose a new password”. It opens MOZLYT on mozlyt.com.</li><li style="margin:0 0 6px 0">Type your new password and tap Save.</li><li style="margin:0 0 6px 0">You’re signed in. Next time, sign in with your new password.</li></ol>
 </td></tr>
-<tr><td style="padding:16px 32px 0 32px">
-<p style="margin:0;${F};font-size:13px;line-height:1.6;color:#5C6864">Button not opening? Copy this address into your browser:<br><a href="${l}" style="color:#0F4C3A;word-break:break-all">${l}</a></p>
-</td></tr>
 <tr><td style="padding:16px 32px 0 32px"><p style="margin:0;${F};font-size:14px;line-height:1.6;color:#5C6864">The link works once and stops working after one hour. If it has expired, tap “Forgot password?” again to get a new email.</p></td></tr>
 <tr><td style="padding:18px 32px 0 32px"><div style="border-left:3px solid #C99A49;padding:2px 0 2px 12px;${F};font-size:14px;line-height:1.6;color:#5C6864">Didn’t ask for this? You can ignore this email. Your password stays the same, and nobody can change it without this link. If you get these emails again and again, tell us.</div></td></tr>
 <tr><td style="padding:24px 32px 28px 32px">
