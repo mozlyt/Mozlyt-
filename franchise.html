@@ -316,6 +316,66 @@ body.has-list .wa-float{bottom:84px}
 .lbody{white-space:pre-wrap;line-height:1.65;font-size:16px}.vid{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:0 0 14px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .f textarea{min-height:110px}
 [hidden]{display:none!important}
+/* ===== Franchise sign-in and sign-up, dark card in the Lytmoz HQ layout (31 Dec 2026) ===== */
+body.fr-auth .mz-header,body.fr-auth .mz-footer,body.fr-auth .wa-float{display:none!important}
+body.fr-auth{background:#F8F7F4!important}
+body.fr-auth .dash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 0}
+.fa-wrap{width:100%;display:flex;justify-content:center}
+html body #frAuth{width:100%;max-width:440px;background:#0E1F17!important;border:1px solid #21402F!important;border-radius:22px!important;padding:30px 26px!important;color:#FFFFFF!important;box-shadow:0 18px 40px rgba(14,31,23,.18)!important;font-family:inherit}
+html body #frAuth .fa-brand{display:flex;align-items:center;gap:10px;margin:0 0 22px}
+html body #frAuth .fa-brand img{width:34px;height:34px;display:block}
+html body #frAuth .fa-word{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:23px;letter-spacing:.5px;color:#FFFFFF!important}
+html body #frAuth .fa-word i{font-style:normal;color:#3DDC97!important}
+html body #frAuth .fa-tag{font-size:11px;font-weight:600;letter-spacing:1px;color:#9FB8AA!important;border:1px solid #2B4A3A;border-radius:99px;padding:3px 9px}
+html body #frAuth .fa-badge{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.6px;border-radius:99px;padding:4px 10px;background:#3A2E10!important;color:#F2B134!important}
+html body #frAuth .fa-badge.ok{background:#173D2B!important;color:#3DDC97!important}
+html body #frAuth .fa-h{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:32px;line-height:1.1;margin:0 0 12px;color:#FFFFFF!important}
+html body #frAuth .fa-p{color:#9FB8AA!important;font-size:14.5px;line-height:1.55;margin:0 0 18px}
+html body #frAuth .fa-k{color:#3DDC97!important;font-size:11.5px;font-weight:700;letter-spacing:1px;margin:0 0 6px}
+html body #frAuth .fa-f{display:grid;gap:14px}
+html body #frAuth .fa-f label{display:grid;gap:7px;font-size:13.5px;font-weight:600;color:#C9D6CE!important}
+html body #frAuth .fa-f small{font-weight:500;font-size:12.5px;color:#9FB8AA!important}
+html body #frAuth input:not([type=checkbox]):not([type=file]),html body #frAuth select{width:100%;padding:13px 14px!important;border-radius:12px!important;border:1px solid #2B4A3A!important;background:#13291E!important;color:#FFFFFF!important;font:16px inherit;font-family:inherit;color-scheme:dark;box-shadow:none!important}
+html body #frAuth input::placeholder{color:#5F7D6D!important}
+html body #frAuth input:focus,html body #frAuth select:focus{outline:2px solid #3DDC97!important;outline-offset:1px;border-color:transparent!important}
+html body #frAuth .fa-go{width:100%;min-height:48px;border:0!important;border-radius:99px!important;background:#1F9D6B!important;color:#FFFFFF!important;font:700 15.5px inherit;font-family:inherit;cursor:pointer;margin-top:4px}
+html body #frAuth .fa-go:hover{background:#157650!important}
+html body #frAuth .fa-go:disabled{background:#1A3326!important;color:#7E9A8B!important;border:1px solid #2B4A3A!important;cursor:not-allowed}
+html body #frAuth .fa-small{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:16px}
+html body #frAuth .fa-small button,html body #frAuth .fa-small a{background:transparent!important;color:#FFFFFF!important;border:1px solid #2B4A3A!important;border-radius:99px!important;padding:9px 15px!important;font:700 13.5px inherit;font-family:inherit;cursor:pointer;text-decoration:none;min-height:38px}
+html body #frAuth .fa-small button:hover,html body #frAuth .fa-small a:hover{border-color:#3DDC97!important}
+html body #frAuth .fa-steps{list-style:none;display:flex;margin:0 0 18px;padding:0;counter-reset:none}
+html body #frAuth .fa-steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;font-size:12px;color:#9FB8AA!important}
+html body #frAuth .fa-steps li::before{content:"";position:absolute;top:13px;left:calc(50% + 16px);right:calc(-50% + 16px);height:2px;background:#2B4A3A}
+html body #frAuth .fa-steps li:last-child::before{display:none}
+html body #frAuth .fa-steps li b{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;background:#13291E;border:1px solid #2B4A3A;color:#9FB8AA!important;position:relative;z-index:1}
+html body #frAuth .fa-steps li.on b,html body #frAuth .fa-steps li.done b{background:#1F9D6B!important;border-color:#1F9D6B;color:#FFFFFF!important}
+html body #frAuth .fa-steps li.done::before{background:#1F9D6B}
+html body #frAuth .fa-steps li.on span{color:#FFFFFF!important;font-weight:700}
+html body #frAuth .fa-item{display:flex;gap:12px;background:#13291E!important;border:1px solid #2B4A3A!important;border-radius:14px!important;padding:14px!important}
+html body #frAuth .fa-item.done{border-color:#1F9D6B!important}
+html body #frAuth .fa-item b{color:#FFFFFF!important;font-size:14.5px}
+html body #frAuth .fa-item p{color:#9FB8AA!important;font-size:12.5px;line-height:1.5;margin:4px 0 10px}
+html body #frAuth .fa-n{flex:none;width:26px;height:26px;border-radius:50%;background:#2B4A3A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+html body #frAuth .fa-item.done .fa-n{background:#1F9D6B;font-size:0}
+html body #frAuth .fa-item.done .fa-n::after{content:"";width:9px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+html body #frAuth .fa-up{display:inline-flex!important;align-items:center;gap:0;margin:0 8px 8px 0;background:#1F9D6B!important;color:#FFFFFF!important;border-radius:99px;padding:8px 14px;font-size:12.5px!important;font-weight:700!important;cursor:pointer;position:relative;overflow:hidden}
+html body #frAuth .fa-up.fa-opt{background:transparent!important;border:1px solid #2B4A3A}
+html body #frAuth .fa-up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+html body #frAuth .fa-got{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:#3DDC97!important}
+html body #frAuth .fa-terms{border:1px solid #2B4A3A;border-radius:12px;padding:10px 14px;color:#C9D6CE!important;font-size:13px}
+html body #frAuth .fa-terms summary{cursor:pointer;font-weight:700;color:#FFFFFF}
+html body #frAuth .fa-terms ol{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;color:#9FB8AA!important;line-height:1.5}
+html body #frAuth .fa-agree{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important}
+html body #frAuth .fa-agree input{margin-top:3px;width:18px;height:18px;accent-color:#1F9D6B}
+html body #frAuth .fa-warn{background:#3A2E10!important;color:#F7D38A!important;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin:0 0 14px}
+html body #frAuth #aNote .msg{margin:0 0 14px;border-radius:12px}
+html body #frAuth #aNote .msg.err{background:#3A1A16!important;color:#F4B4A8!important}
+html body #frAuth #aNote .msg.ok{background:#173D2B!important;color:#9EF0C8!important}
+html body #frAuth #aNote .msg.info{background:#3A2E10!important;color:#F7D38A!important}
+html body #frAuth #s3Need{color:#F7D38A!important;font-size:12.5px}
+@media(max-width:420px){html body #frAuth{padding:24px 18px!important}html body #frAuth .fa-h{font-size:28px}}
+html body #frAuth label span>button{color:#3DDC97!important}
 </style>
 
 <style id="mz-fr">
@@ -583,12 +643,89 @@ html body #dtabs .navhelp{background:#157650!important;border:1px solid #2fb582!
 </header>
 <main class="dash"><div class="wrap">
 
-<section id="authView" class="authcard" hidden>
-  <h1>MOZLYT franchise</h1><p class="sub">For MOZLYT franchise partners. Log in with the account you signed up with.</p>
-  <div class="card2"><div id="aNote"></div>
-    <form id="fLogin" class="f"><label>Email<input type="email" id="lEmail" autocomplete="email" required></label><label>Password<input type="password" id="lPass" autocomplete="current-password" required></label>
-      <button class="btn primary" type="submit">Log in</button>
-      <a class="linkbtn" href="seller.html?kind=franchise" style="display:block">No account yet? Sign up as a franchise</a></form>
+<section id="authView" class="fa-wrap" hidden>
+  <div id="frAuth" class="fa-card">
+    <div class="fa-brand"><img src="img/logo-light.png" alt="" width="34" height="34"><span class="fa-word">MOZ<i>LYT</i></span><span class="fa-tag">FRANCHISE</span><span class="fa-badge" id="faBadge" hidden></span></div>
+    <div id="aNote"></div>
+
+    <!-- log in -->
+    <div class="fa-pane" data-p="login">
+      <h1 class="fa-h">Welcome back.</h1>
+      <form id="fLogin" class="fa-f"><label>Email<input type="email" id="lEmail" autocomplete="username" required></label><label>Password<input type="password" id="lPass" autocomplete="current-password" required></label>
+        <button class="fa-go" type="submit">Log in</button></form>
+      <div class="fa-small"><button type="button" data-go="forgot">Forgot password?</button><button type="button" data-go="code">I have a reset code</button><button type="button" data-go="s1">No account yet? Sign up as a franchise</button></div>
+    </div>
+
+    <!-- forgot password -->
+    <div class="fa-pane" data-p="forgot" hidden>
+      <h1 class="fa-h">Forgot your password?</h1>
+      <p class="fa-p">Type your email. We send you a 6-digit code and a link to choose a new password.</p>
+      <form id="fForgot" class="fa-f"><label>Email<input type="email" id="fgEmail" autocomplete="username" required></label><button class="fa-go" type="submit">Send me a code</button></form>
+      <div class="fa-small"><button type="button" data-go="code">I have a reset code</button><button type="button" data-go="login">Back to log in</button></div>
+    </div>
+
+    <!-- reset code -->
+    <div class="fa-pane" data-p="code" hidden>
+      <h1 class="fa-h">Enter your reset code.</h1>
+      <p class="fa-p">Open the email from MOZLYT, type the code here, then choose a new password.</p>
+      <form id="fCode" class="fa-f"><label>Email<input type="email" id="cdEmail" autocomplete="username" required></label><label>Reset code<input id="cdCode" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required></label><button class="fa-go" type="submit">Continue</button></form>
+      <div class="fa-small"><button type="button" data-go="login">Back to log in</button></div>
+    </div>
+
+    <!-- new password -->
+    <div class="fa-pane" data-p="newpw" hidden>
+      <h1 class="fa-h">Choose a new password.</h1>
+      <form id="fNewPw" class="fa-f"><label>New password<input type="password" id="npPass" autocomplete="new-password" minlength="8" required><small>At least 8 characters.</small></label><label>Type it again<input type="password" id="npAgain" autocomplete="new-password" minlength="8" required></label><button class="fa-go" type="submit">Save and open my dashboard</button></form>
+    </div>
+
+    <!-- sign up steps -->
+    <ol class="fa-steps" id="faSteps" hidden><li data-s="1"><b>1</b><span>Location</span></li><li data-s="2"><b>2</b><span>Your details</span></li><li data-s="3"><b>3</b><span>Verify</span></li></ol>
+
+    <div class="fa-pane" data-p="s1" hidden>
+      <p class="fa-k">STEP 1 OF 3</p><h1 class="fa-h">Where is your branch?</h1>
+      <p class="fa-p">Pick the country and city where you want to open your MOZLYT franchise.</p>
+      <form id="fS1" class="fa-f"><label>Country<select id="s1Country" required><option value="">Choose your country</option></select></label><label>City or town<input id="s1City" maxlength="120" placeholder="e.g. Kumasi" autocomplete="address-level2" required></label><button class="fa-go" type="submit">Continue</button></form>
+      <div class="fa-small" id="s1Small"><button type="button" data-go="login">Already have an account? Log in</button></div>
+    </div>
+
+    <div class="fa-pane" data-p="s2" hidden>
+      <p class="fa-k">STEP 2 OF 3</p><h1 class="fa-h">Your details.</h1>
+      <p class="fa-p">This creates your franchise account. You will use the email and password to log in.</p>
+      <form id="fS2" class="fa-f"><label>Your full name<input id="s2Name" autocomplete="name" maxlength="80" placeholder="As it is written on your ID" required></label><label>WhatsApp number<input id="s2Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="e.g. 024 123 4567" required></label><label>Email<input type="email" id="s2Email" autocomplete="email" required></label><label>Password<input type="password" id="s2Pass" autocomplete="new-password" minlength="8" required><small>At least 8 characters.</small></label><button class="fa-go" type="submit">Create my account</button></form>
+      <div class="fa-small"><button type="button" data-go="s1">Back</button></div>
+    </div>
+
+    <div class="fa-pane" data-p="s3" hidden>
+      <p class="fa-k">STEP 3 OF 3</p><h1 class="fa-h">Verify your account.</h1>
+      <p class="fa-p">MOZLYT checks who you are before your franchise dashboard opens. Your photos stay private.</p>
+      <div id="s3Back" class="fa-warn" hidden></div>
+      <form id="fS3" class="fa-f" novalidate>
+        <label id="s3PhoneL" hidden>WhatsApp number we will contact you on<input id="s3Phone" type="tel" inputmode="tel" maxlength="20" placeholder="e.g. 024 123 4567"></label>
+        <div class="fa-item" data-i="id"><span class="fa-n">1</span><div><b>ID card</b><p>Ghana Card, passport or driver's licence. Clear and not expired.</p>
+          <label class="fa-up">Front of the ID<input type="file" id="s3Id" accept="image/*,application/pdf"></label><label class="fa-up fa-opt">Back of the ID (if it has one)<input type="file" id="s3IdBack" accept="image/*,application/pdf"></label><em class="fa-got" id="s3IdGot"></em></div></div>
+        <div class="fa-item" data-i="selfie"><span class="fa-n">2</span><div><b>Selfie holding your ID</b><p>Taken now with your phone camera. Your face and the ID in one photo, in good light.</p>
+          <label class="fa-up">Open camera<input type="file" id="s3Selfie" accept="image/*" capture="user"></label><em class="fa-got" id="s3SelfieGot"></em></div></div>
+        <div class="fa-item" data-i="cert"><span class="fa-n">3</span><div><b>Business certificate (optional)</b><p>Management or business course, or a business registration. It helps approval.</p>
+          <label class="fa-up fa-opt">Add file<input type="file" id="s3Cert" accept="image/*,application/pdf"></label><em class="fa-got" id="s3CertGot"></em></div></div>
+        <details class="fa-terms"><summary>MOZLYT franchise terms</summary><ol>
+          <li>I will follow the rules, policies and prices of MOZLYT, and I will not do anything that stands against them.</li>
+          <li>I will promote the beliefs and mission of MOZLYT, and I will not harm its name.</li>
+          <li>Everything I send is true. The ID and the selfie are mine, and so is the certificate if I add one.</li>
+          <li>MOZLYT may check my documents, and may pause or end my franchise if I break these terms.</li>
+          <li>After approval I pay the platform fee on time, or my branch is paused.</li>
+          <li>MOZLYT keeps my documents private and uses them only to verify me. An automated AI checker reads them, and a person at MOZLYT approves or declines.</li></ol></details>
+        <label class="fa-agree"><input id="s3Agree" type="checkbox"><span>I have read and I agree to the MOZLYT franchise terms.</span></label>
+        <button class="fa-go" type="submit" id="s3Btn" disabled>Send for verification</button>
+        <small id="s3Need"></small>
+      </form>
+      <div class="fa-small"><button type="button" data-go="s1">Change location</button><button type="button" id="s3Out">Log out</button></div>
+    </div>
+
+    <div class="fa-pane" data-p="wait" hidden>
+      <h1 class="fa-h">Thank you. We are checking.</h1>
+      <p class="fa-p" id="waitTxt">MOZLYT is checking your ID and selfie. You will hear from us on WhatsApp and by email, usually within 2 working days. When you are approved, log in here to pay the platform fee and open your dashboard.</p>
+      <div class="fa-small"><a href="index.html">Go to the MOZLYT home page</a><button type="button" id="waitOut">Log out</button></div>
+    </div>
   </div>
 </section>
 
@@ -700,6 +837,75 @@ function note(box,type,text){box.innerHTML=text?'<div class="msg '+type+'">'+esc
 function busy(btn,on,label){if(!btn)return;btn.disabled=on;if(on){if(label){btn.dataset.l=btn.textContent;btn.textContent=label}}else if(btn.dataset.l){btn.textContent=btn.dataset.l;delete btn.dataset.l}}
 function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){flash('Copied')},async function(){var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');flash('Copied')}catch(e){(await mzPrompt('Copy this:',t))}i.remove()})}
 
+/* ----- franchise sign-in, 3-step sign-up and account verification (KYC), 31 Dec 2026 ----- */
+var FRA=(function(){
+  var LOCK='mz-fr-loc',ME0=null,BLOB={};
+  function card(){return $('#frAuth')}
+  function n(){return $('#aNote')}
+  function loc(){try{var v=JSON.parse(localStorage.getItem(LOCK)||'null');return v&&v.c?v:null}catch(e){return null}}
+  function setLoc(v){try{localStorage.setItem(LOCK,JSON.stringify(v))}catch(e){}}
+  function badge(t,ok){var b=$('#faBadge');if(!b)return;b.hidden=!t;b.textContent=t||'';b.classList.toggle('ok',!!ok)}
+  function steps(s){var st=$('#faSteps');st.hidden=!s;$$('li',st).forEach(function(li){var k=Number(li.dataset.s);li.classList.toggle('on',k===s);li.classList.toggle('done',k<s||(k===2&&s===1&&!!ME0))})}
+  function pane(p,keepNote){document.body.classList.add('fr-auth');show('authView',true);show('dashView',false);
+    $$('.fa-pane',card()).forEach(function(x){x.hidden=x.dataset.p!==p});if(!keepNote)note(n(),'','');
+    steps(p==='s1'?1:p==='s2'?2:p==='s3'?3:0);
+    if(p==='s1'){var c=loc();if(c){$('#s1Country').value=c.c;$('#s1City').value=c.city||''}$('#s1Small').hidden=!!ME0}
+    if(p==='login'||p==='forgot'||p==='code'||p==='newpw'||p==='s1'||p==='s2'){if(!ME0)badge('')}
+    window.scrollTo(0,0);try{pwEye()}catch(e){}}
+  function fillCountries(){var s=$('#s1Country');if(!s||s.options.length>1)return;MZC.forEach(function(k){var o=document.createElement('option');o.value=k.c;o.textContent=k.n;s.appendChild(o)})}
+  /* phone photos are big: make them a clear JPEG of at most 1600 px before upload */
+  function shrink(f){if(!f||!/^image\//.test(f.type||'')||/gif|svg/.test(f.type))return Promise.resolve(f);
+    return new Promise(function(res){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var m=1600,w=im.naturalWidth,h=im.naturalHeight,r=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*r);c.height=Math.round(h*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){res(b?new File([b],'photo.jpg',{type:'image/jpeg'}):f)},'image/jpeg',.85)};im.onerror=function(){URL.revokeObjectURL(u);res(f)};im.src=u})}
+  function ext(f){return f.type==='application/pdf'?'pdf':'jpg'}
+  function s3check(){var miss=[];if(!$('#s3PhoneL').hidden&&($('#s3Phone').value||'').replace(/\D/g,'').length<9)miss.push('your WhatsApp number');
+    if(!BLOB.id)miss.push('the front of your ID');if(!BLOB.selfie)miss.push('your selfie holding your ID');if(!$('#s3Agree').checked)miss.push('your agreement to the terms');
+    $('#s3Btn').disabled=miss.length>0;$('#s3Need').textContent=miss.length?'Still needed: '+miss.join(', ')+'.':'';
+    $$('.fa-item',card()).forEach(function(it){var k=it.dataset.i;it.classList.toggle('done',k==='id'?!!BLOB.id:k==='selfie'?!!BLOB.selfie:!!BLOB.cert)})}
+  function pick(id,key,label){$(id).onchange=function(){var f=this.files[0];if(!f)return;if(f.size>15e6){flash('That file is too big. Use a photo or a PDF under 15 MB.');this.value='';return}
+    var got=$(id.replace(/(Back)?$/,'')+'Got')||$('#s3IdGot');shrink(f).then(function(g){if(g.size>7e6){flash('That file is still too big after shrinking. Use a smaller photo or PDF.');return}BLOB[key]=g;
+      var t=[];if(BLOB.id)t.push('Front added');if(BLOB.back)t.push('back added');if(key==='id'||key==='back')$('#s3IdGot').textContent=t.join(', ');else got.textContent=label;s3check()})}}
+  function gate(me){ME0=me||ME0;fillCountries();
+    return MZ.q('franchise_applications','select=status,country,location,review_note,phone&user_id=eq.'+ME0.id).catch(function(){return[]}).then(function(a){a=a&&a[0];
+      if(a&&a.status==='approved'){document.body.classList.remove('fr-auth');if(window.frApproved)window.frApproved(a);return}
+      if(a&&(a.status==='new'||a.status==='contacted')){badge('UNDER REVIEW');pane('wait');return}
+      badge('NOT VERIFIED');var l=loc();if(!l&&a&&a.country){l={c:a.country,city:a.location||''};setLoc(l)}
+      var back=$('#s3Back');back.hidden=!(a&&a.status==='rejected');if(a&&a.status==='rejected')back.textContent='MOZLYT asked you to send your verification again'+(a.review_note?': '+a.review_note:'.')+' Fix it below and send again.';
+      $('#s3PhoneL').hidden=!!(ME0.phone||'').replace(/\D/g,'');pane(l?'s3':'s1',true);s3check()})}
+  function start(h){fillCountries();
+    $$('[data-go]',card()).forEach(function(b){b.onclick=function(){var g=b.dataset.go;if(g==='forgot')$('#fgEmail').value=$('#lEmail').value;if(g==='code')$('#cdEmail').value=$('#lEmail').value||$('#fgEmail').value;pane(g)}});
+    $('#fLogin').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this);busy(b,true,'Logging in...');
+      MZ.signIn($('#lEmail').value.trim(),$('#lPass').value).then(function(){return window.frBoot()},function(er){note(n(),'err',/invalid/i.test(er.message||'')?'That email and password do not match. Try again, or tap Forgot password?':er.message)}).then(function(){busy(b,false)})};
+    $('#fForgot').onsubmit=function(e){e.preventDefault();var b=$('button',this),em=$('#fgEmail').value.trim();busy(b,true,'Sending...');
+      MZ.recover(em,'franchise').then(function(){$('#cdEmail').value=em;pane('code',true);note(n(),'ok','If that email has a MOZLYT account, a code is on its way. Check your inbox and spam.')},function(er){note(n(),'err',er.message)}).then(function(){busy(b,false)})};
+    $('#fCode').onsubmit=function(e){e.preventDefault();var b=$('button',this),t=($('#cdCode').value||'').replace(/\D/g,'');if(t.length<6){note(n(),'err','Type the whole code from the email.');return}busy(b,true,'Checking...');
+      MZ.verifyCode($('#cdEmail').value.trim(),t).then(function(){$('#cdCode').value='';pane('newpw')},function(er){note(n(),'err','That code did not work. It may be mistyped, used already or expired. Tap Back to log in, then Forgot password? for a new one.')}).then(function(){busy(b,false)})};
+    $('#fNewPw').onsubmit=function(e){e.preventDefault();var b=$('button',this),p=$('#npPass').value;if(p.length<8){note(n(),'err','Please use at least 8 characters.');return}if(p!==$('#npAgain').value){note(n(),'err','The two passwords do not match.');return}busy(b,true,'Saving...');
+      MZ.updatePassword(p).then(function(){flash('Password saved');return window.frBoot()},function(er){note(n(),'err',er.message)}).then(function(){busy(b,false)})};
+    $('#fS1').onsubmit=function(e){e.preventDefault();var c=$('#s1Country').value,city=($('#s1City').value||'').trim();if(!c){note(n(),'err','Please choose your country.');return}if(city.length<2){note(n(),'err','Please write your city or town.');return}
+      setLoc({c:c,city:city});if(ME0){pane('s3');s3check()}else pane('s2')};
+    $('#fS2').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this),ph=($('#s2Phone').value||'').replace(/[^\d+]/g,''),l=loc()||{};
+      if(($('#s2Name').value||'').trim().length<3){note(n(),'err','Please write your full name, as it is on your ID.');return}if(ph.replace(/\D/g,'').length<9){note(n(),'err','Please enter a valid WhatsApp number.');return}
+      busy(b,true,'Creating...');note(n(),'','');try{localStorage.setItem('mz-fran','1');localStorage.setItem('mz-cc',String(l.c||'').toLowerCase())}catch(x){}
+      MZ.signUp($('#s2Email').value.trim(),$('#s2Pass').value,{full_name:$('#s2Name').value.trim(),phone:ph,store_name:'',store_slug:'',ref:'',kind:'franchise',country:String(l.c||'').toUpperCase()},'franchise.html').then(function(r){
+        if(r.confirmed)return window.frBoot();$('#lEmail').value=$('#s2Email').value;pane('login',true);note(n(),'info','This email already has a MOZLYT account. Log in with its password, and you will go straight to verification.')},function(er){note(n(),'err',er.message)}).then(function(){busy(b,false)})};
+    pick('#s3Id','id','');pick('#s3IdBack','back','');pick('#s3Selfie','selfie','Selfie added');pick('#s3Cert','cert','Certificate added');
+    $('#s3Agree').onchange=s3check;$('#s3Phone').oninput=s3check;
+    $('#fS3').onsubmit=function(e){e.preventDefault();s3check();if($('#s3Btn').disabled)return;var b=$('#s3Btn'),u=MZ.user().id,t=Date.now(),l=loc()||{};busy(b,true,'Sending your photos...');
+      var up=function(k,f){return f?MZ.upload('franchise-docs',u+'/kyc-'+k+'-'+t+'.'+ext(f),f):Promise.resolve('')};
+      Promise.all([up('id',BLOB.id),up('idback',BLOB.back),up('selfie',BLOB.selfie),up('cert',BLOB.cert)]).then(function(p){
+        var ph=$('#s3PhoneL').hidden?(ME0.phone||''):($('#s3Phone').value||'').replace(/[^\d+]/g,'');
+        return MZ.rpc('submit_franchise_application_v4',{p_name:ME0.full_name||'',p_phone:ph,p_location:l.city||'',p_message:'',p_id_path:p[0],p_id_back_path:p[1],p_selfie_path:p[2],p_cert_path:p[3],p_cert_type:p[3]?'other':'',p_terms:true,p_country:String(l.c||'').toUpperCase()})}).then(function(id){
+        b.textContent='Checking your photos...';return MZ.fn('review-franchise',{application_id:id}).catch(function(){return null})}).then(function(){BLOB={};badge('UNDER REVIEW');pane('wait')},function(er){note(n(),'err',er.message);window.scrollTo(0,0)}).then(function(){busy(b,false);s3check()})};
+    var out=function(){MZ.signOut().then(function(){ME0=null;badge('');pane('login')})};$('#s3Out').onclick=out;$('#waitOut').onclick=out;
+    /* a reset link from the email: ?type=recovery&token_hash=... or #access_token...&type=recovery */
+    try{var q=new URLSearchParams(location.search),th=q.get('token_hash');if(th&&q.get('type')==='recovery'){history.replaceState(null,'',location.pathname);pane('login');
+      MZ.verifyRecovery(th).then(function(){pane('newpw')},function(){pane('login',true);note(n(),'err','This link has expired or was already used. Tap Forgot password? to get a new code.')});return true}}catch(x){}
+    if(h&&h.type==='recovery'){pane('newpw');return true}
+    if(/[?&]signup=1/.test(location.search)&&!MZ.loggedIn()){pane('s1');return false}
+    return false}
+  return {pane:pane,gate:gate,start:start};
+})();
+
 (function(){
   var ME=null,FR={rec:[],pays:[],ord:[]},FRP={},SEL={},WHL={},PRODUCTS=[],BILL={},aNote=$('#aNote');
   var SKILLS=[['massage','Massage'],['beauty','Beauty and skincare'],['hair','Hair and scalp care'],['fashion','Fashion and styling'],['fitness','Fitness and sculpting'],['nutrition','Nutrition and meal prep'],['catering','Catering'],['homecare','Home health care']];
@@ -708,8 +914,7 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
   function itemName(it){if(it==='pro')return'Pro (everything)';if(it==='basic')return'Basic business lessons';if(String(it).indexOf('skill:')===0){var r=SKILLS.filter(function(x){return x[0]===it.slice(6)})[0];return r?r[1]:it}return it||''}
   function frLive(){return !!(ME&&ME.franchise&&!ME.franchise_paused)}
   function frLink(){return MZ.siteUrl+'seller.html?ref='+encodeURIComponent(ME.franchise_code||'')}
-  function view(){show('authView',true);show('dashView',false)}
-  $('#fLogin').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this);busy(b,true,'Logging in...');MZ.signIn($('#lEmail').value.trim(),$('#lPass').value).then(boot,function(er){note(aNote,'err',er.message)}).then(function(){busy(b,false)})};
+  function view(){FRA.pane('login',true)}
   /* ----- my customers (private to this shop) ----- */
   var CUST=[],CUSTLOAD=false;
   function loadCust(){if(window.MZCRM){MZCRM.attach({reload:loadCust,redraw:drawCust});MZCRM.load()}var l=$('#custList');if(!CUSTLOAD)l.innerHTML='<div class="empty">Loading...</div>';
@@ -744,10 +949,11 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
       else if(t.id==='stInst'){var b=$('#frInstall');if(b)b.click();else if(DEFP){DEFP.prompt();DEFP=null}else flash('Open your browser menu and choose Add to Home Screen.')}
       else{var u=frLink();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){flash('Link copied')},function(){flash(u)})}})})();
   function fillSet(){if(!ME)return;var u=frLink();$('#stLink').textContent=u;$('#stWa').href='https://wa.me/?text='+encodeURIComponent('Join MOZLYT as a seller: '+u);$('#stSite').href=$('#btnSite').href}
-  function boot(){show('authView',false);
+  window.frBoot=function(){return boot()};window.frApproved=function(a){showApproved(a)};
+  function boot(){show('authView',false);document.body.classList.remove('fr-auth');
     return MZ.q('profiles','select=*&id=eq.'+MZ.user().id).then(function(p){
-      ME=p&&p[0];if(ME)MZ.setCountry(ME.franchise_country);if(ME&&!ME.franchise){return MZ.q('franchise_applications','select=status,country&user_id=eq.'+ME.id).catch(function(){return[]}).then(function(a){a=a&&a[0];if(a&&a.status==='approved'){showApproved(a);return}try{localStorage.setItem('mz-fran','1')}catch(e){}location.replace('seller.html?kind=franchise')})}
-      if(!ME){show('dashView',false);location.replace('seller.html?kind=franchise');return}
+      ME=p&&p[0];if(ME)MZ.setCountry(ME.franchise_country);if(ME&&!ME.franchise){return FRA.gate(ME)}
+      if(!ME){show('dashView',false);return FRA.gate({id:MZ.user().id})}
       siteLink();var kc=mzCountry(ME.franchise_country);$('#brName').innerHTML=mzFlag(ME.franchise_country,28)+esc('MOZLYT '+(kc?kc.n:''))+'<span class="sub" style="display:block;font-size:15px;font-weight:500;margin-top:4px">Country Administrator</span>';$('#who').textContent='';show('dashView',true);
       return Promise.all([MZ.q('profiles','select=id,full_name,store_name,store_slug,phone,email,sub_expires_at,plan,tier,training_paid,status,created_at&franchise_id=eq.'+ME.id+'&order=created_at.desc'),MZ.q('subscription_payments','select=*&franchise_id=eq.'+ME.id+'&order=created_at.desc&limit=200'),MZ.q('franchise_product_prices','select=product_id,price&franchise_id=eq.'+ME.id),MZ.q('products','select=id,name,category,photo,status&order=sort,name'),MZ.q('billing_settings','select=*&id=eq.1'),MZ.rpc('get_my_prices'),MZ.q('franchise_selected_products','select=product_id,qty&franchise_id=eq.'+ME.id).catch(function(){return[]}),MZ.q('product_wholesale','select=product_id,price').catch(function(){return[]})]).then(function(r){
         return MZ.q('orders','select=*&seller_id=in.('+(r[0]||[]).map(function(x){return x.id}).concat([ME.id]).join(',')+')&order=created_at.desc&limit=200').then(function(o){
@@ -996,7 +1202,7 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
   $('#fFrPrices').onsubmit=function(e){e.preventDefault();var b=$('button',this),o={};$$('#frPrices input').forEach(function(i){if(MZ.unc(i.value)!==''&&Number(MZ.unc(i.value))>=0)o[i.dataset.k]=Number(MZ.unc(i.value))});busy(b,true,'Saving...');MZ.update('profiles','id=eq.'+ME.id,{franchise_prices:o}).then(function(r){ME=r[0]||ME;flash('Prices saved')},function(er){flash(er.message)}).then(function(){busy(b,false)})};
 
   var h=MZ.takeHash();view();if(h&&h.error)note(aNote,'err',h.error);
-  if(MZ.loggedIn())boot();
+  if(!FRA.start(h)&&MZ.loggedIn())boot();
   PTIMER=setInterval(poll,20000);document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
 })();
 </script>

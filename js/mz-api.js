@@ -80,15 +80,20 @@
       if (s) call('/auth/v1/logout', { method: 'POST' }, s.access_token).catch(function () { });
       return Promise.resolve();
     },
-    recover: function (email) {
-      // Branded MOZLYT email with a link that opens on mozlyt.com; falls back to the plain Supabase email if that is not available.
-      return fetch(URL_ + '/functions/v1/send-password-reset', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
+    recover: function (email, page) {
+      // Branded MOZLYT email with a link that opens on mozlyt.com (and a 6-digit code); falls back to the plain Supabase email if that is not available.
+      return fetch(URL_ + '/functions/v1/send-password-reset', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(page ? { email: email, page: page } : { email: email }) })
         .then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); })
         .catch(function () { return call('/auth/v1/recover?redirect_to=' + encodeURIComponent(SITE + 'seller.html'), { method: 'POST', body: { email: email } }); });
     },
     verifyRecovery: function (tokenHash) {
       return call('/auth/v1/verify', { method: 'POST', body: { type: 'recovery', token_hash: tokenHash } }).then(function (j) {
         if (!j || !j.access_token) throw new Error('This link has expired or was already used.'); saveTokens(j); return true; });
+    },
+    /* the 6-digit code from the reset email signs the person in so they can choose a new password */
+    verifyCode: function (email, token) {
+      return call('/auth/v1/verify', { method: 'POST', body: { type: 'recovery', email: email, token: token } }).then(function (j) {
+        if (!j || !j.access_token) throw new Error('That code did not work. It may be mistyped, used already or expired.'); saveTokens(j); return true; });
     },
     updatePassword: function (password) {
       return freshToken().then(function (t) { if (!t) throw new Error('Your link has expired. Request a new one.'); return call('/auth/v1/user', { method: 'PUT', body: { password: password } }, t); });

@@ -1,6 +1,7 @@
 // The MOZLYT "Reset your password" email (HTML and plain text).
 // Same layout as the Lytmoz HQ reset email, in MOZLYT's own palette (docs/design-standard.md).
-// The reset flow is unchanged: one link that opens mozlyt.com/seller.html?type=recovery&token_hash=...
+// The reset flow: one link that opens mozlyt.com/seller.html (or franchise.html) ?type=recovery&token_hash=..., and, since
+// 31 Dec 2026, a 6-digit code that can be typed on the franchise sign-in page instead.
 
 const LOGO = 'https://mozlyt.com/img/logo-light.png';
 const WHATSAPP = '+233 53 872 9743';
@@ -10,8 +11,8 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const F = "font-family:Arial,Helvetica,sans-serif";
 const SERIF = "font-family:Georgia,'Times New Roman',serif";
 
-export function resetEmailHtml(email: string, link: string): string {
-  const e = esc(email), l = esc(link);
+export function resetEmailHtml(email: string, link: string, code = ''): string {
+  const e = esc(email), l = esc(link), c = esc(String(code).replace(/\D/g, '').slice(0, 10));
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -44,6 +45,10 @@ export function resetEmailHtml(email: string, link: string): string {
 </td></tr></table>
 </td></tr></table>
 </td></tr>
+${c ? `<tr><td style="padding:14px 32px 0 32px">
+<p style="margin:0 0 8px 0;${F};font-size:13px;font-weight:bold;letter-spacing:1px;color:#5C6864;text-transform:uppercase">Or type this reset code</p>
+<p style="margin:0;padding:14px;border:1px solid #E2E0DB;border-radius:14px;background:#E8F1EE;text-align:center;${F};font-size:28px;font-weight:bold;letter-spacing:8px;color:#0F4C3A">${c}</p>
+</td></tr>` : ''}
 <tr><td style="padding:18px 32px 0 32px">
 <p style="margin:0 0 8px 0;${F};font-size:15px;font-weight:bold;color:#1C2421">How to use it</p>
 <ol style="margin:0;padding:0 0 0 20px;${F};font-size:15px;line-height:1.6;color:#1C2421"><li style="margin:0 0 6px 0">Tap “Choose a new password”. It opens MOZLYT on mozlyt.com.</li><li style="margin:0 0 6px 0">Type your new password and tap Save.</li><li style="margin:0 0 6px 0">You’re signed in. Next time, sign in with your new password.</li></ol>
@@ -61,7 +66,8 @@ export function resetEmailHtml(email: string, link: string): string {
 </html>`;
 }
 
-export function resetEmailText(email: string, link: string): string {
+export function resetEmailText(email: string, link: string, code = ''): string {
+  const c = String(code).replace(/\D/g, '').slice(0, 10);
   return [
     'MOZLYT',
     '',
@@ -69,6 +75,7 @@ export function resetEmailText(email: string, link: string): string {
     '',
     `We got a request to reset the password for ${email}. Open this link to choose a new one:`,
     link,
+    ...(c ? ['', `Or type this reset code: ${c}`] : []),
     '',
     'How to use it',
     '1. Open the link. It opens MOZLYT on mozlyt.com.',
