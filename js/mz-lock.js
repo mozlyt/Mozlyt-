@@ -24,7 +24,7 @@
   function lock(){
     document.documentElement.classList.add('mz-locked');
     var st=document.createElement('style');
-    st.textContent='html.mz-locked .price,html.mz-locked .pr{visibility:hidden}#mzLockB{background:#F2B134;color:#0E2A47;text-align:center;font:600 14px/1.45 Inter,system-ui,sans-serif;padding:10px 16px}#mzLockT{position:fixed;left:16px;right:16px;bottom:90px;z-index:9999;background:#0E2A47;color:#fff;border-radius:14px;padding:14px 16px;font:500 15px/1.45 Inter,system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;max-width:520px;margin:0 auto}#mzLockT.show{opacity:1;transform:none}';
+    st.textContent='html.mz-locked .price,html.mz-locked .pr{visibility:hidden}#mzLockB{background:#C99A49;color:#0E2A47;text-align:center;font:600 14px/1.45 Inter,system-ui,sans-serif;padding:10px 16px}#mzLockT{position:fixed;left:16px;right:16px;bottom:90px;z-index:9999;background:#0E2A47;color:#fff;border-radius:14px;padding:14px 16px;font:500 15px/1.45 Inter,system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;max-width:520px;margin:0 auto}#mzLockT.show{opacity:1;transform:none}';
     document.head.appendChild(st);
     var b=document.createElement('div');b.id='mzLockB';b.textContent='Opening soon. Prices, bookings and sign-ups start when this MOZLYT branch is ready.';
     var h=document.getElementById('mzHeader')||document.querySelector('header');if(h&&h.parentNode)h.parentNode.insertBefore(b,h.nextSibling);else document.body.insertBefore(b,document.body.firstChild);

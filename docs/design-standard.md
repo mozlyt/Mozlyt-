@@ -2,21 +2,30 @@
 
 One look for every MOZLYT screen. Read this with `docs/ui-standard.md` before changing any page.
 
-## Colours (one job each)
+## Colours (one set for the whole site, from Dec 31, 2026)
 
-| Job | Colour | Use |
-|---|---|---|
-| Action / brand | MOZLYT green `#1F9D6B` (dark `#157650`, light `#3ddc97`) | buttons and confirmations |
-| Navigation bars | Deep forest green `#013b09` to `#022e0b`, line `#085022` | top menu, side menu, bottom tab bar (all in `css/mz-nav.css`) |
-| Selected tab | Grey `#4a4a4a` with mint `#acfce1` text and icons | the active item in any menu or tab bar |
-| Highlight | Gold `#F2B134` | small things only: the GH badge, ratings, money totals |
-| Danger | Red `#E5533D` | delete, cancel, problems |
-| Dark base | `#0a0a0c` page, `#0b1016` cards, `#1f2a36` lines | all logged-in apps |
-| Text on dark | `#ffffff`, muted `#9fb0c3` | no warm/brown off-whites |
-| Light base (public pages only) | see the palette under Public pages | home, blog, shop |
+Every MOZLYT screen uses one colour set: the public palette below. That covers the public pages, the 54 country sites, the shops (Ghana shop and seller shops), the logged-in apps (HQ, franchise, seller, rider, provider, which turn light through `css/mz-light.css`), the apps page, dialogs and emails.
 
-Never use the Lytmoz browns or oranges (`#2a2118`, `#4a3a2b`, `#c98b66`, `#d99a73`, `#cfc8bd`, `#e6e1d8`) inside MOZLYT.
-Never use MOZLYT green as the main colour inside Lytmoz. Each brand keeps its own colour.
+| Job | Colour |
+|---|---|
+| Brand, button outlines, active tabs | Deep green `#0F4C3A` |
+| Text, headings, footer, phone top bar | Charcoal `#1C2421` |
+| Small text, notes, icons | Slate `#5C6864` |
+| Page background | Alabaster `#F8F7F4` |
+| Cards, inside of buttons | White `#FFFFFF` |
+| Second buttons, selected tabs | Sage `#E8F1EE` (line `#CFE2DA`) |
+| Thin lines and outlines | Mist `#E2E0DB` |
+| Stars, badges, money totals (small only) | Gold `#C99A49` (the only gold) |
+| Delete, errors, problems | Red `#B3261E` (the only red) |
+
+Two screens stay dark on purpose: the front door (`index.html`) and the franchise sign-in card (`franchise.html`). Only there, on a near-black base, the bright green `#1F9D6B` is the action colour, because the deep green does not show on black.
+
+- Phone top bar: every page and every app manifest sets `theme-color` / `theme_color` to charcoal `#1C2421`.
+- The WhatsApp button keeps WhatsApp's own green `#25D366`.
+- Never use the old navy (`#0E2A47`), its blue-greys and teal, the bright gold `#F2B134`, or other reds.
+- Never use the Lytmoz browns or oranges (`#2a2118`, `#4a3a2b`, `#c98b66`, `#d99a73`, `#cfc8bd`, `#e6e1d8`) inside MOZLYT.
+- Never use MOZLYT green as the main colour inside Lytmoz. Each brand keeps its own colour.
+- Country sites are copies of one template (`_src/country-index.html` for the home page). Change colours in all of them together, and load `/css/mz-public.css` last in the head, like the Ghana pages.
 
 ## Public pages (palette from Dec 26, 2026)
 
@@ -45,10 +54,10 @@ The rider and provider portals (`rider.html`, `provider.html`) use the same ligh
 
 ## Layout
 
-- Logged-in apps are dark. Public pages stay white.
+- Every screen is light (alabaster page, white cards), except the front door and the franchise sign-in card.
 - Content sits in rounded cards (radius 16-22px). Rows are label left, value right.
-- Phones: forest-green bottom tab bar, 4-5 tabs, icon + label. Active tab = grey rounded pill with mint text and icon.
-- Larger screens: forest-green side menu and top menu, same grey selected item with mint text.
+- Phones: white bottom tab bar, 4-5 tabs, icon + label. Active tab = sage rounded pill with green text and icon.
+- Larger screens: white side menu and top menu, same sage selected item with green text.
 - Tap targets are at least 48px high. Body text at least 15px.
 - The WhatsApp floating button is for public pages only. Do not show it over a logged-in dashboard.
 
@@ -70,8 +79,8 @@ Logo on top, MOZLYT green header or button, plain short text, footer with "MOZLY
 
 ## Checklist before a pull request
 
-1. Green is the only action colour; no brown tones.
-2. Mobile screenshot of the changed screen looks right in dark mode.
+1. Only colours from the set above; green is the only action colour; no navy, no brown tones.
+2. Mobile screenshot of the changed screen looks right.
 3. No `alert`, `confirm`, `prompt` or native `<select>` list.
 4. `node --test tests/*.test.mjs` passes; `CACHE` in `sw.js` bumped.
 

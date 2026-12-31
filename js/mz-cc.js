@@ -8,7 +8,7 @@
     if (logo && !logo.querySelector('.mz-cc')) {
       var b = document.createElement('span');
       b.className = 'mz-cc'; b.textContent = cc.toUpperCase();
-      b.style.cssText = 'display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:#F2B134;color:#0E2A47;font:700 12px system-ui,sans-serif;vertical-align:middle';
+      b.style.cssText = 'display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:#C99A49;color:#0E2A47;font:700 12px system-ui,sans-serif;vertical-align:middle';
       logo.appendChild(b);
     }
     var links = document.querySelectorAll('.mz-header a[href], .mz-footer a[href], footer a[href]');
