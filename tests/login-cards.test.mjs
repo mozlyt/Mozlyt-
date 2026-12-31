@@ -32,3 +32,10 @@ test('reset email can send the admin back to admin.html', () => {
   const i = read('supabase/functions/send-password-reset/index.ts');
   assert.match(i, /body\.page === 'admin' \? 'admin\.html'/);
 });
+
+test('no Seller login link in the site menu (owner request, 31 Dec 2026: sellers use Take a shop)', () => {
+  for (const f of ['index.html', 'gh/index.html', 'admin.html', 'franchise.html', 'seller.html', 'shop.html']) {
+    if (!fs.existsSync(new URL('../' + f, import.meta.url))) continue;
+    assert.ok(!/class="mz-login"/.test(read(f)), f);
+  }
+});
