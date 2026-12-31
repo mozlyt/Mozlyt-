@@ -1,0 +1,34 @@
+// Admin and seller sign-in use the dark MOZLYT card, like the franchise sign-in (owner request, 31 Dec 2026).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read = (f) => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+
+test('admin sign-in is the owner only: no create-login form', () => {
+  const a = read('admin.html');
+  assert.match(a, /id="frAuth"/);
+  assert.match(a, /<span class="fa-tag">ADMIN<\/span>/);
+  assert.ok(!/Create your admin login|id="fSign"|id="goSign"|MOZLYT admin'\}/.test(a), 'no admin sign-up on the page');
+  assert.match(a, /MZ\.recover\(em,'admin'\)/);
+  assert.match(a, /css\/mz-auth\.css/);
+});
+
+test('seller sign-in keeps its sign-up and gets the dark card', () => {
+  const s = read('seller.html');
+  assert.match(s, /<span class="fa-tag">SELLER<\/span>/);
+  for (const id of ['fLogin', 'fSign', 'fForgot', 'fCode', 'fReset', 'tLogin', 'tSign', 'kShop', 'kTrain', 'sName', 'sPhone', 'sStore', 'sSlug', 'sEmail', 'sPass', 'subBtn']) assert.match(s, new RegExp('id="' + id + '"'), id);
+  assert.match(s, /MZ\.verifyCode\(/);
+  assert.match(s, /css\/mz-auth\.css/);
+});
+
+test('dark card sheet uses MOZLYT greens, never the Lytmoz browns', () => {
+  const c = read('css/mz-auth.css');
+  assert.match(c, /#0E1F17/);
+  assert.match(c, /#1F9D6B/);
+  for (const x of ['#2a2118', '#4a3a2b', '#c98b66', '#d99a73', '#C98A5E', '#0E0D0C']) assert.ok(!c.toLowerCase().includes(x.toLowerCase()), x);
+});
+
+test('reset email can send the admin back to admin.html', () => {
+  const i = read('supabase/functions/send-password-reset/index.ts');
+  assert.match(i, /body\.page === 'admin' \? 'admin\.html'/);
+});
