@@ -20,10 +20,10 @@
 <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="img/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="img/app-work-180.png">
-<meta name="theme-color" content="#0E2A47">
+<meta name="theme-color" content="#1C2421">
 
 <style>
-:root{--ink:#0E2A47;--green:#1F9D6B;--green-d:#157650;--gold:#F2B134;--paper:#F6F8F5;--white:#fff;--line:#DCE4DE;--mute:#5B6B7A}
+:root{--ink:#0E2A47;--green:#1F9D6B;--green-d:#157650;--gold:#C99A49;--paper:#F6F8F5;--white:#fff;--line:#DCE4DE;--mute:#5B6B7A}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:var(--paper);line-height:1.6}
@@ -97,7 +97,7 @@ textarea{min-height:110px;resize:vertical}
 .note{font-size:12.5px;color:var(--mute);padding:18px 0 4px}
 .pv-act{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#000;border:1px solid #222;border-radius:16px;padding:14px 18px;margin:0 0 14px}.pv-act b{display:block;font-size:17px}.pv-act span{display:block;font-size:13px;color:#9a9a9a}
 .pv-act button{flex:0 0 auto;width:64px;height:36px;border-radius:99px;border:1px solid #444!important;background:#2a2a2a!important;padding:0!important;position:relative;cursor:pointer;transition:background .2s}.pv-act button i{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:transform .2s}
-.pv-act.wk{border-color:#F2B134}.pv-act.wk b{color:#F2B134}.pv-act.on{border-color:#1F9D6B}.pv-act.on b{color:#34c78d}.pv-act.on button{background:#1F9D6B!important;border-color:#1F9D6B!important}.pv-act.on button i{transform:translateX(28px)}
+.pv-act.wk{border-color:#C99A49}.pv-act.wk b{color:#C99A49}.pv-act.on{border-color:#1F9D6B}.pv-act.on b{color:#34c78d}.pv-act.on button{background:#1F9D6B!important;border-color:#1F9D6B!important}.pv-act.on button i{transform:translateX(28px)}
 body:has(#dashView:not([hidden])) footer.mz-footer,body:has(#dashView:not([hidden])) .mz-ft{display:none!important}
 body:has(#dashView:not([hidden])) .dash{padding-bottom:40px}
 .btn[disabled],button.btn:disabled{color:#3d4a55!important}
@@ -116,7 +116,7 @@ html body button.btn:disabled,html body .btn[disabled],html body button.btn.prim
 .mz-btn{display:inline-block;padding:9px 16px;border-radius:10px;font-weight:600;font-size:14px;text-align:center;border:2px solid transparent;white-space:nowrap}
 .mz-btn.mz-primary{background:#1F9D6B;color:#fff}
 .mz-btn.mz-primary:hover{background:#157650}
-.mz-btn.mz-gold{background:#F2B134;color:#0E2A47}
+.mz-btn.mz-gold{background:#C99A49;color:#0E2A47}
 .mz-burger{display:none;width:44px;height:44px;border:1px solid #DCE4DE;border-radius:10px;background:#fff;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
 .mz-burger span{display:block;width:20px;height:2px;background:#0E2A47;border-radius:2px;transition:transform .2s,opacity .2s}
 .mz-open .mz-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -185,7 +185,7 @@ body.has-list .wa-float{bottom:84px}
 .f small{font-weight:400;color:var(--mute);font-size:12.5px}
 .f .btn{justify-content:center;width:100%;border:0;cursor:pointer}
 .msg{padding:11px 13px;border-radius:10px;font-size:14.5px;margin:0 0 14px}
-.msg.err{background:#FDECEA;color:#9b2c20}.msg.ok{background:#E6F5EE;color:#14663f}.msg.info{background:#FFF6DE;color:#6b4e00}
+.msg.err{background:#FDECEA;color:#B3261E}.msg.ok{background:#E6F5EE;color:#14663f}.msg.info{background:#FFF6DE;color:#6b4e00}
 .linkbtn{background:none;border:0;color:var(--green-d);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
 .top2{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
@@ -205,9 +205,9 @@ body.has-list .wa-float{bottom:84px}
 .pc input{flex:1;min-width:0;padding:10px;border:1px solid #cfd8d2;border-radius:9px;font:15px inherit;font-family:inherit}
 .pc .on{border-color:var(--green)}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 9px;background:#E6F5EE;color:#14663f}
-.tag.warn{background:#FFF1D6;color:#7a5200}.tag.bad{background:#FDECEA;color:#9b2c20}
+.tag.warn{background:#FFF1D6;color:#7a5200}.tag.bad{background:#FDECEA;color:#B3261E}
 .b2{border:0;border-radius:9px;padding:10px 14px;font:700 14px inherit;font-family:inherit;cursor:pointer;background:var(--green);color:#fff}
-.b2.ghost{background:#fff;color:#fff;border:1px solid var(--line)}.b2.red{background:#fff;color:#9b2c20;border:1px solid #f0c7c2}
+.b2.ghost{background:#fff;color:#fff;border:1px solid var(--line)}.b2.red{background:#fff;color:#B3261E;border:1px solid #f0c7c2}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tools input,.tools select{padding:10px 12px;border:1px solid #cfd8d2;border-radius:10px;font:15px inherit;font-family:inherit;background:#fff}
 .tools input{flex:1 1 200px}
 .lst{display:grid;gap:10px}
@@ -292,7 +292,7 @@ h1,h2,h3,h4,b,strong{color:#fff}
 .f input,.f select,.f textarea,.it select,.it input,.it textarea,.tbl input,.tools input,.tools select,select,textarea,input:not([type=checkbox]):not([type=radio]){background:#0a0e13!important;color:#fff!important;border:1px solid #2a3644!important}
 .f input::placeholder,textarea::placeholder{color:#6b7a8c}
 label{color:#c4cfdb}
-.tag{background:#12301f;color:#5fe0a5;border-radius:10px;white-space:normal;line-height:1.3}.tag.warn{background:#3a2c0b;color:#f2b134}.tag.bad{background:#3a1512;color:#ff8f82}
+.tag{background:#12301f;color:#5fe0a5;border-radius:10px;white-space:normal;line-height:1.3}.tag.warn{background:#3a2c0b;color:#C99A49}.tag.bad{background:#3a1512;color:#ff8f82}
 .btn.primary,.b2{background:linear-gradient(135deg,#1F9D6B 0%,#17806f 55%,#14606f 100%)!important;color:#fff!important;border:1px solid rgba(52,199,141,.4)!important;box-shadow:0 6px 18px rgba(20,96,111,.35)}
 .b2.ghost,.b2.red{background:linear-gradient(#0d1116,#07090c)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none}
 .b2.red{color:#ff8f82!important}
@@ -432,7 +432,7 @@ body{padding-bottom:96px}.wa-float{bottom:92px!important;transform:scale(.8);tra
 .f .chk label input{width:auto;flex:none;margin:0;padding:0}
 .f .chk label.on{border-color:#14663f;background:#eef8f2}
 #faBtn:disabled{pointer-events:none}
-.bdg{display:inline-block;min-width:18px;padding:2px 6px;border-radius:99px;background:#c0392b;color:#fff;font-size:12px;margin-left:4px;text-align:center}
+.bdg{display:inline-block;min-width:18px;padding:2px 6px;border-radius:99px;background:#B3261E;color:#fff;font-size:12px;margin-left:4px;text-align:center}
 .it.unread{border-left:4px solid #14663f;background:#f4fbf7}
 </style>
 <style>
@@ -535,8 +535,8 @@ function busy(btn,on,label){if(!btn)return;btn.disabled=on;if(on){if(label){btn.
       note(n,'err',er.message)}).then(function(){busy(b,false)})};
   function showWait(){views('waitView');var s=RD.status,h;
     if(s==='new')h='<b style="color:#14663f">Application received</b><p class="sub" style="margin:8px 0 0">Your franchise is checking your documents. We reply within about <b>2 working days</b>.</p>';
-    else if(s==='rejected')h='<b style="color:#9b2c20">Not accepted</b><p class="sub" style="margin:8px 0 12px">'+(RD.review_note?esc(RD.review_note):'The documents did not pass the check.')+'</p><button class="btn primary" type="button" id="btnRe">Apply again</button>';
-    else h='<b style="color:#9b2c20">Your access is closed</b><p class="sub" style="margin:8px 0 0">'+(RD.review_note?esc(RD.review_note):'Please contact your franchise.')+'</p>';
+    else if(s==='rejected')h='<b style="color:#B3261E">Not accepted</b><p class="sub" style="margin:8px 0 12px">'+(RD.review_note?esc(RD.review_note):'The documents did not pass the check.')+'</p><button class="btn primary" type="button" id="btnRe">Apply again</button>';
+    else h='<b style="color:#B3261E">Your access is closed</b><p class="sub" style="margin:8px 0 0">'+(RD.review_note?esc(RD.review_note):'Please contact your franchise.')+'</p>';
     $('#waitBox').innerHTML=h;var re=$('#btnRe');if(re)re.onclick=function(){window.__reapply=true;showApply(false)}}
 
   /* ---- GPS ---- */

@@ -16,7 +16,7 @@ header,.mz-hd,.mz-bar,.mz-wrap.mz-bar{background:#05070a!important}
 footer,.mz-ft{background:radial-gradient(700px 300px at 85% 0,rgba(31,157,107,.16),transparent 60%),linear-gradient(135deg,#020305,#07101a)!important;color:#9fb0c3!important}
 footer a,.mz-ft a{color:#c4cfdb!important}
 /* dark hero bands */
-.top,.hero,.dark,.band,.buy,[class*="hero"]{background:radial-gradient(900px 420px at 85% -10%,rgba(31,157,107,.22),transparent 60%),radial-gradient(700px 400px at 5% 110%,rgba(242,177,52,.10),transparent 60%),linear-gradient(135deg,#020305 0%,#080d14 50%,#06161f 100%)!important}
+.top,.hero,.dark,.band,.buy,[class*="hero"]{background:radial-gradient(900px 420px at 85% -10%,rgba(31,157,107,.22),transparent 60%),radial-gradient(700px 400px at 5% 110%,rgba(201,154,73,.10),transparent 60%),linear-gradient(135deg,#020305 0%,#080d14 50%,#06161f 100%)!important}
 .top h1,.hero h1{background:linear-gradient(180deg,#fff 30%,#8c96a3 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em}
 /* surfaces */
 section,main,.wrap,.sec{background-color:transparent}
@@ -41,7 +41,7 @@ input::placeholder,textarea::placeholder{color:#6b7a8c}
 /* buttons */
 .btn,.mz-btn,.add,.b2,button.primary{background:linear-gradient(135deg,#1F9D6B 0%,#17806f 55%,#14606f 100%)!important;color:#fff!important;border:1px solid rgba(52,199,141,.4)!important;box-shadow:0 6px 18px rgba(20,96,111,.3)}
 .btn.ghost,.btn.o,.btn.w,.btn.k,.btn.secondary{background:linear-gradient(#0d1116,#07090c)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:none}
-.mz-btn.mz-gold,.btn.gold{background:linear-gradient(135deg,rgba(242,177,52,.2),rgba(242,177,52,.06))!important;color:#f2b134!important;border:1px solid rgba(242,177,52,.5)!important;box-shadow:none}
+.mz-btn.mz-gold,.btn.gold{background:linear-gradient(135deg,rgba(201,154,73,.2),rgba(201,154,73,.06))!important;color:#C99A49!important;border:1px solid rgba(201,154,73,.5)!important;box-shadow:none}
 .add{background:linear-gradient(#0d1116,#07090c)!important;color:#34c78d!important}
 .add.done{background:linear-gradient(135deg,#1F9D6B,#14606f)!important;color:#fff!important}
 .tag{background:#12301f;color:#5fe0a5}

@@ -18,7 +18,7 @@
     if (preview) {
       try { var s = JSON.parse(localStorage.getItem('mz-session') || 'null'); token = s && s.access_token; } catch (e) { token = null; }
       var bar = document.createElement('div');
-      bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99;background:#F2B134;color:#0E2A47;font:600 14px/1.4 system-ui,sans-serif;padding:12px 16px;text-align:center';
+      bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99;background:#C99A49;color:#0E2A47;font:600 14px/1.4 system-ui,sans-serif;padding:12px 16px;text-align:center';
       bar.textContent = token ? 'Preview of your unpublished draft. Visitors do not see this until you publish in HQ.' : 'Sign in to MOZLYT HQ in this browser to preview your draft.';
       document.body.appendChild(bar); if (!token) return; fn = 'site_content_draft';
     }
