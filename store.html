@@ -3,599 +3,307 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Store | MOZLYT</title>
+<title>Shop | MOZLYT</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="author" content="MOZLYT">
-<meta name="geo.region" content="GH-AA">
-<meta name="geo.placename" content="Accra">
-
-
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="MOZLYT">
-
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="icon" href="img/favicon.png" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta name="theme-color" content="#0E2A47">
-
-<style>
-:root{--ink:#0E2A47;--green:#1F9D6B;--green-d:#157650;--gold:#F2B134;--paper:#F6F8F5;--white:#fff;--line:#DCE4DE;--mute:#5B6B7A}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;letter-spacing:-.01em}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;border:2px solid transparent;cursor:pointer;text-align:center;font-family:inherit}
-.btn.primary{background:var(--green);color:#fff}
-.btn.primary:hover{background:var(--green-d)}
-.btn.ghost{border-color:var(--ink);color:var(--ink);background:transparent}
-.btn.gold{background:var(--gold);color:var(--ink)}
-
-.hero{padding:64px 0 48px}
-.hero h1{font-size:clamp(34px,6vw,58px);max-width:20ch;margin-bottom:16px}
-.hero p{font-size:19px;color:var(--mute);max-width:58ch}
-
-section{padding:56px 0}
-section h2{font-size:clamp(26px,4.2vw,40px);margin-bottom:10px}
-.white{background:var(--white)}
-.story{display:grid;grid-template-columns:1fr 1.3fr;gap:44px;align-items:start}
-@media(max-width:860px){.story{grid-template-columns:1fr;gap:18px}}
-.story p{margin-bottom:14px;font-size:17px;max-width:62ch}
-.mv{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:760px){.mv{grid-template-columns:1fr}}
-.mv div{border-radius:18px;padding:28px 26px}
-.mv h3{font-size:24px;margin-bottom:8px}
-.mv .m{background:var(--ink);color:#fff}
-.mv .m p{color:#C9D6E4}
-.mv .v{background:#E6F5EE}
-.mv .v p{color:var(--mute)}
-.mv p{font-size:17px}
-
-.vals{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:22px}
-.val{border-top:4px solid var(--green);padding-top:14px}
-.val:nth-child(2){border-color:var(--gold)}
-.val:nth-child(3){border-color:var(--ink)}
-.val:nth-child(4){border-color:#8FA9C8}
-.val h3{font-size:21px;margin-bottom:6px}
-.val p{font-size:15px;color:var(--mute)}
-
-.founder{display:grid;grid-template-columns:240px 1fr;gap:34px;align-items:center}
-@media(max-width:700px){.founder{grid-template-columns:1fr}}
-.ph{aspect-ratio:1/1;border-radius:20px;background:linear-gradient(135deg,#BFE6D4,#7CCBA6);display:grid;place-items:center;font-family:Georgia,serif;font-size:64px;color:var(--ink);max-width:240px;position:relative}
-.ph small{position:absolute;bottom:10px;font-family:system-ui;font-size:11.5px;color:var(--mute)}
-img.ph{display:block;width:100%;height:auto;object-fit:cover;background:#0E2A47}
-.founder h3{font-size:26px}
-.founder .role{color:var(--green-d);font-weight:700;margin:2px 0 10px}
-.founder p{font-size:16.5px;max-width:58ch}
-
-.where{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
-.where span{padding:10px 18px;border:2px solid var(--ink);border-radius:99px;font-weight:600;font-size:14px}
-.where span.g{background:var(--green);border-color:var(--green);color:#fff}
-.where span.y{background:var(--gold);border-color:var(--gold)}
-
-.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:start}
-@media(max-width:860px){.contact{grid-template-columns:1fr}}
-.cl{list-style:none;display:grid;gap:14px;margin-top:14px}
-.cl li b{display:block;font-size:13.5px;color:var(--mute);font-weight:700}
-.cl li span{font-size:17px}
-form{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:14px}
-label{font-weight:700;font-size:13.5px;display:grid;gap:6px}
-input,textarea{padding:12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:var(--white);color:var(--ink)}
-textarea{min-height:110px;resize:vertical}
-
-.final{background:var(--ink);color:#fff;text-align:center}
-.final h2{color:#fff}
-.final p{color:#B9C7D6;max-width:52ch;margin:0 auto 24px}
-.final .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.final .btn.ghost{border-color:#fff;color:#fff}
-.note{font-size:12.5px;color:var(--mute);padding:18px 0 4px}
-@supports not (aspect-ratio:1/1){.pc .ph{position:relative;height:0!important;padding-bottom:100%;overflow:hidden}.pc .ph>img{position:absolute;top:0;left:0;width:100%;height:100%}}.btn[disabled],button.btn:disabled{color:#3d4a55!important}
-html body button.btn:disabled,html body .btn[disabled],html body button.btn.primary:disabled,html body button.b2:disabled{color:#3d4a55!important;background:#c9d1cc!important}
-</style>
-<style id="mz-shared">
-.mz-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.mz-header{background:#fff;border-bottom:1px solid #DCE4DE;position:sticky;top:0;z-index:50}
-.mz-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.mz-logo{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:22px;letter-spacing:.02em;color:#0E2A47;text-decoration:none}
-.mz-logo span{color:#1F9D6B}
-.mz-nav{display:flex;align-items:center;gap:22px;font-size:14.5px}
-.mz-nav a{color:#5B6B7A;text-decoration:none}
-.mz-nav a.mz-cur{color:#0E2A47;font-weight:700;border-bottom:3px solid #1F9D6B;padding-bottom:3px}
-.mz-ctas{display:flex;gap:10px;margin-left:8px}
-.mz-btn{display:inline-block;padding:9px 16px;border-radius:10px;font-weight:600;font-size:14px;text-align:center;border:2px solid transparent;white-space:nowrap}
-.mz-btn.mz-primary{background:#1F9D6B;color:#fff}
-.mz-btn.mz-primary:hover{background:#157650}
-.mz-btn.mz-gold{background:#F2B134;color:#0E2A47}
-.mz-burger{display:none;width:44px;height:44px;border:1px solid #DCE4DE;border-radius:10px;background:#fff;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
-.mz-burger span{display:block;width:20px;height:2px;background:#0E2A47;border-radius:2px;transition:transform .2s,opacity .2s}
-.mz-open .mz-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.mz-open .mz-burger span:nth-child(2){opacity:0}
-.mz-open .mz-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media(prefers-reduced-motion:reduce){.mz-burger span{transition:none}}
-@media(max-width:900px){
-  .mz-burger{display:flex}
-  .mz-nav{display:none;position:absolute;left:0;right:0;top:64px;background:#fff;border-bottom:1px solid #DCE4DE;flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 20px;box-shadow:0 16px 30px rgba(14,42,71,.12);font-size:16px}
-  .mz-open .mz-nav{display:flex}
-  .mz-nav > a{padding:14px 0;border-bottom:1px solid #EEF2F0}
-  .mz-nav a.mz-cur{border-bottom:1px solid #EEF2F0;padding-bottom:14px;color:#1F9D6B}
-  .mz-ctas{flex-direction:column;margin:16px 0 0}
-  .mz-btn{padding:13px 16px;font-size:15px}
-}
-.mz-footer{background:#0E2A47;color:#B9C7D6;padding:0;text-align:left;font-size:14.5px;line-height:1.55}
-.mz-fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;padding-top:52px;padding-bottom:36px}
-@media(max-width:900px){.mz-fgrid{grid-template-columns:1fr 1fr;gap:28px;padding-top:40px}.mz-fbrand{grid-column:1/-1}}
-.mz-footer .mz-logo{color:#fff;display:inline-block;padding:0}
-.mz-footer .mz-logo span{color:#5FD3A1}
-.mz-footer p{margin:12px 0 0;max-width:38ch;color:#B9C7D6}
-.mz-footer h4{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;color:#fff;margin:0 0 10px;font-weight:700}
-.mz-footer a{color:#B9C7D6;text-decoration:none;margin:0;display:block;padding:5px 0}
-.mz-footer a:hover{color:#fff;text-decoration:underline}
-.mz-contact{margin-top:14px;color:#DCE6F1}
-.mz-social{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.mz-footer .mz-social a{display:inline-block;padding:7px 14px;border:1px solid #38577A;border-radius:99px;font-size:13px;color:#DCE6F1}
-.mz-footer .mz-social a:hover{border-color:#fff;text-decoration:none}
-.mz-fbottom{border-top:1px solid #23415F;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:24px;font-size:13px;color:#8FA3BA}
-.mz-footer .mz-fbottom a{display:inline-block;margin-left:18px;padding:0;color:#B9C7D6;text-decoration:underline}
-
-.mz-footer .mz-logo{display:inline-flex}
-.mz-footer .mz-social{gap:10px}
-.mz-footer .mz-social a{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:#000;transition:transform .15s,background .15s}
-.mz-footer .mz-social a svg{width:22px;height:22px;display:block}
-.mz-footer .mz-social a:hover{background:#5FD3A1;color:#000;transform:translateY(-2px);text-decoration:none}
-@media(prefers-reduced-motion:reduce){.mz-footer .mz-social a{transition:none}.mz-footer .mz-social a:hover{transform:none}}
-:where([id]){scroll-margin-top:76px}
-.mz-logo{display:inline-flex;align-items:center}
-.mz-mark{width:36px;height:36px;border-radius:9px;margin-right:9px;display:block}
-.mz-footer .mz-contact a{display:inline;padding:0;color:#fff;text-decoration:underline}
-.wa-float{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;background:#25D366;color:#073B1F;font-weight:700;font-size:14px;padding:12px 18px 12px 14px;border-radius:99px;box-shadow:0 8px 22px rgba(0,0,0,.28);text-decoration:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wa-float svg{width:24px;height:24px;fill:#073B1F;flex:none}
-@media(max-width:600px){.wa-float span{display:none}.wa-float{padding:14px}}
-body.has-list .wa-float{bottom:84px}
-</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://ziaoopnwhmmrtnmeotia.supabase.co" crossorigin>
-<style id="mz-dash">
-.btn[disabled],button.btn:disabled{background:#c9d1cc!important;border-color:#c9d1cc!important;color:#fff!important;cursor:not-allowed;opacity:1;box-shadow:none}
-.need{color:#b3261e;font-weight:700;font-size:14.5px}
-.miss{outline:2px solid #b3261e;outline-offset:3px;border-radius:10px}
-.miss::after{content:"Please fill this in";display:block;width:100%;color:#b3261e;font-size:13px;font-weight:700;margin-top:5px}
-.miss>input,.miss>select,.miss>textarea{border-color:#b3261e!important;background:#fff6f5}
-.dash{padding:26px 0 60px;min-height:70vh}
-.dash h1{font-size:clamp(26px,4.6vw,38px);margin:0 0 6px}
-.dash .sub{color:var(--mute);margin:0 0 20px;font-size:16px}
-.card2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 22px rgba(14,42,71,.05)}
-.authcard{max-width:460px;margin:10px auto}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 18px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:99px;font:600 14.5px/1 inherit;font-family:inherit;cursor:pointer}
-.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.f{display:grid;gap:12px}
-.f label{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:var(--ink)}
-.f input,.f select,.f textarea{width:100%;padding:12px 13px;border:1px solid #cfd8d2;border-radius:10px;font:16px inherit;font-family:inherit;background:#fff;color:var(--ink)}
-.f small{font-weight:400;color:var(--mute);font-size:12.5px}
-.f .btn{justify-content:center;width:100%;border:0;cursor:pointer}
-.msg{padding:11px 13px;border-radius:10px;font-size:14.5px;margin:0 0 14px}
-.msg.err{background:#FDECEA;color:#9b2c20}.msg.ok{background:#E6F5EE;color:#14663f}.msg.info{background:#FFF6DE;color:#6b4e00}
-.linkbtn{background:none;border:0;color:var(--green-d);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
-.top2{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
-.stat b{display:block;font-size:26px;color:var(--ink);font-family:Georgia,serif}.stat span{font-size:13px;color:var(--mute)}
-.linkcard{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:16px}
-.linkcard code{background:rgba(255,255,255,.12);padding:7px 11px;border-radius:8px;font-size:14px;word-break:break-all;flex:1 1 220px}
-.linkcard .b{background:#fff;color:var(--ink);border:0;border-radius:9px;padding:9px 14px;font:700 14px inherit;font-family:inherit;cursor:pointer;text-decoration:none}
-.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.pc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.pc .ph{width:100%;max-width:none;border-radius:0;aspect-ratio:1/1;background:#eef3ef;display:grid;place-items:center;overflow:hidden;color:var(--mute);font-size:13px}
-.pc .ph img{display:block;width:100%;height:100%;object-fit:cover}
-.pc .b{padding:12px 13px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;flex:1}
-.pc h4{margin:0;font-size:15px;line-height:1.3}
-.pc .w{font-size:13px;color:var(--mute)}
-.pc .row{display:flex;gap:8px}
-.pc input{flex:1;min-width:0;padding:10px;border:1px solid #cfd8d2;border-radius:9px;font:15px inherit;font-family:inherit}
-.pc .on{border-color:var(--green)}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 9px;background:#E6F5EE;color:#14663f}
-.tag.warn{background:#FFF1D6;color:#7a5200}.tag.bad{background:#FDECEA;color:#9b2c20}
-.b2{border:0;border-radius:9px;padding:10px 14px;font:700 14px inherit;font-family:inherit;cursor:pointer;background:var(--green);color:#fff}
-.b2.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.b2.red{background:#fff;color:#9b2c20;border:1px solid #f0c7c2}
-.sband{background:linear-gradient(135deg,#0E2A47,#165a7a);color:#fff;padding:26px 0 22px}.sband h1{color:inherit;margin:0 0 4px}.sband .sub{color:inherit;opacity:.85;margin:0 0 16px}.sband .tools{margin:0}.sband .tools input,.sband .tools select{border:0;color:#10233f;min-height:46px;border-radius:12px}
-.sfoot{background:#0E2A47;color:#DCE6F1;padding:28px 0 34px;margin-top:10px}.sfoot a,.sfoot .fl{color:inherit!important}.sfoot .fl{opacity:.85}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tools input,.tools select{padding:10px 12px;border:1px solid #cfd8d2;border-radius:10px;font:15px inherit;font-family:inherit;background:#fff}
-.tools input{flex:1 1 200px}
-.lst{display:grid;gap:10px}
-.paths{display:grid;gap:12px}.pathc{display:grid;gap:4px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;font-family:inherit;color:var(--ink);cursor:pointer}.pathc b{font-size:18px}.pathc span{color:var(--mute);font-size:14.5px}.pathc:hover{border-color:var(--green)}
-.skillg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.skt{display:grid;gap:4px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;font-family:inherit;color:var(--ink);cursor:pointer}.skt b{font-size:16px}.skt span{color:var(--mute);font-size:13px}
-@media(min-width:821px){.paths{grid-template-columns:repeat(3,1fr)}.skillg{grid-template-columns:repeat(4,1fr)}}
-
-.mystore{margin-bottom:16px}.ms-h{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.ms-h code{background:#eef4f0;padding:8px 11px;border-radius:9px;font-size:13.5px;word-break:break-all}
-.pills{display:flex;gap:8px;flex-wrap:wrap}.pill2{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:10px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer;text-decoration:none}
-.pill2:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
-.prog{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;margin-bottom:16px}
-.ring{--p:0;width:72px;height:72px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p)*1%),#e6eee8 0);display:grid;place-items:center;position:relative}
-.ring:before{content:"";position:absolute;inset:8px;background:#fff;border-radius:50%}.ring b{position:relative;font-size:16px}
-.prog h3{margin:0}.prog .sub{margin:2px 0 0;font-size:14px}
-.chk{grid-column:1/-1;list-style:none;margin:10px 0 0;padding:0}
-.chk li{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--line);font-weight:600}
-.chk i{width:22px;height:22px;border-radius:50%;border:2px solid #c5d0c8;flex:none;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff}
-.chk li.done i{background:var(--green);border-color:var(--green)}.chk li.done span{color:var(--mute);text-decoration:line-through}.chk .b2{margin-left:auto;padding:7px 12px;white-space:nowrap;flex:none}.chk span{flex:1;min-width:0}.prog:not(.open) .chk li:not(.next){display:none}
-.sec{margin:20px 0 10px}
-.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
-.qa button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 6px 13px;display:grid;gap:9px;justify-items:center;font:600 13.5px inherit;font-family:inherit;color:var(--ink);cursor:pointer}
-.qa svg{width:26px;height:26px;stroke:var(--mute);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.tips{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px;margin:0 0 18px;-webkit-overflow-scrolling:touch}
-.tip{flex:0 0 min(300px,82%);scroll-snap-align:start;border-radius:16px;padding:16px 18px;background:var(--ink);color:#fff;display:grid;gap:5px;text-align:left;border:0;cursor:pointer;font-family:inherit}
-.tip b{font-size:17px}.tip span{font-size:13.5px;opacity:.92}.tip.g{background:var(--green-d)}.tip.y{background:var(--gold);color:var(--ink)}
-.seg{display:flex;gap:8px;margin:0 0 12px}.seg button{border:0;background:#eaefeb;border-radius:99px;padding:10px 16px;font:600 14.5px inherit;font-family:inherit;color:var(--mute);cursor:pointer}.seg button.on{background:#dcefe5;color:var(--ink)}
-.oc{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;width:100%;font-family:inherit;text-align:left;color:var(--ink);cursor:default}button.oc{cursor:pointer}
-.oc img,.oc .no{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#eaefeb;flex:none;display:block}
-.oc .t{flex:1;min-width:0;display:grid;gap:3px}.oc .t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.oc .t span{font-size:13px;color:var(--mute)}
-.mgroup{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}.mhead{padding:12px 16px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.mrow{display:flex;align-items:center;justify-content:space-between;width:100%;background:#fff;border:0;border-top:1px solid var(--line);padding:16px;font:600 16px inherit;font-family:inherit;color:var(--ink);text-align:left;cursor:pointer;text-decoration:none}.mhead+.mrow{border-top:0}
-.mrow:after{content:"\203A";color:var(--mute);font-size:22px;line-height:1}
-.bnav{display:none}
-@media(max-width:820px){#dtabs{display:none}
- .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
- .bnav button{border:0;background:none;display:grid;gap:3px;justify-items:center;padding:6px 0;font:600 11.5px inherit;font-family:inherit;color:var(--mute);cursor:pointer}
- .bnav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.bnav button.on{color:var(--green-d)}
- .dash{padding-bottom:100px}body.has-bnav .wa-float{display:none}}
-@media(max-width:520px){#pgrid .ph{aspect-ratio:4/3}}
-@media(min-width:821px){.qa{grid-template-columns:repeat(6,1fr)}}
-
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.per{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px;background:#fff}.per label{padding:9px 20px;font-weight:700;cursor:pointer}.per label.on{background:var(--ink);color:#fff}.per input{display:none}.plan ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}.plan li{margin:3px 0}.lockbox{background:#FFF8E6;border:1px solid #f1dfae;border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:14.5px}.lockbox .b2{margin-top:8px}
-.plan{position:relative;display:flex;flex-direction:column;gap:2px;padding:16px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer}
-.plan.on{border-color:var(--green);box-shadow:0 0 0 3px rgba(47,107,79,.12)}
-.plan input{position:absolute;opacity:0;pointer-events:none}
-.plan .pr{font-size:1.5rem;font-weight:800}
-.plan em{font-style:normal;color:#14663f;font-weight:700;font-size:.85rem;margin-top:4px}
-@media(max-width:700px){.tiers{grid-template-columns:1fr}}
-
-.it{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px}
-.it .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
-.it .m{color:var(--mute);font-size:13.5px}
-.it select,.it input,.it textarea{padding:8px 10px;border:1px solid #cfd8d2;border-radius:8px;font:14px inherit;font-family:inherit}
-.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
-.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.tbl th{background:#f3f7f4;font-size:12.5px;color:var(--mute)}
-.stack td[data-l="Store"]{font-size:16px}
-@media(max-width:760px){.scroll{overflow:visible}.tbl.stack{display:block;border:0;background:none;border-radius:0}.tbl.stack tbody{display:block}.tbl.stack tr{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:6px 0;box-shadow:0 1px 2px rgba(16,40,30,.05)}.tbl.stack tr:first-child{display:none}.tbl.stack td{display:flex;justify-content:space-between;align-items:center;gap:14px;border:0;padding:7px 14px;text-align:right}.tbl.stack td::before{content:attr(data-l);color:var(--mute);font-size:12.5px;text-align:left;flex:none}.tbl.stack td:empty{display:none}.tbl.stack td[data-l="Franchise"],.tbl.stack td[data-l="Subscription"]{flex-wrap:wrap;justify-content:flex-end}.tbl.stack td[data-l="Franchise"]::before,.tbl.stack td[data-l="Subscription"]::before{flex-basis:100%}.tbl.stack td>div,.tbl.stack td>span{max-width:100%}}
-.tbl input{width:96px;padding:7px;border:1px solid #cfd8d2;border-radius:7px;font:14px inherit;font-family:inherit}
-.scroll{overflow-x:auto}
-.empty{text-align:center;color:var(--mute);padding:30px 10px}
-.steps3{display:grid;gap:10px;margin:0;padding:0;list-style:none}.steps3 li{padding-left:34px;position:relative}
-.steps3 li:before{content:attr(data-n);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;font-size:14.5px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.bar{height:8px;border-radius:99px;background:#e3ebe6;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:99px}
-.lsn{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:left;width:100%;font:inherit;color:var(--ink)}
-.lsn .ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #cfd8d2;display:grid;place-items:center;font-size:13px;color:#fff}.lsn.done .ck{background:var(--green);border-color:var(--green)}
-.lbody{white-space:pre-wrap;line-height:1.65;font-size:16px}.vid{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:0 0 14px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.f textarea{min-height:110px}
-[hidden]{display:none!important}
+<!-- A seller's shop. It looks and works like the MOZLYT Ghana shop: same look (css/mz-shop.css) and same shop code (js/mz-shop.js),
+     with this seller's products, prices, WhatsApp number and payment. -->
+<link rel="stylesheet" href="/css/mz-shop.css?v=1">
+<style id="st-css">
+/* seller shop only: the shop name row, the account panel and small notes. The rest of the look is css/mz-shop.css. */
+.st-name{background:#fff;border-bottom:1px solid #E2E0DB}
+.st-name .mz-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px}
+#stName{font:700 21px/1.2 Georgia,"Times New Roman",serif;color:#1C2421;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-on{font-size:12px;color:#5C6864;white-space:nowrap;text-decoration:none}
+.mz-logo.st-logo{text-decoration:none}
+.st-mono{display:inline-grid!important;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid #0F4C3A;color:#0F4C3A;font:700 18px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;background:#fff;flex:none}
+.st-lock{background:#FFF6DE;color:#1C2421;border:1px solid #C99A49;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px;line-height:1.5}
+#stState{text-align:center;color:#5C6864;padding:46px 10px;font-size:16px;line-height:1.6}
+.st-btn{display:inline-block;margin-top:14px;padding:12px 20px;border:2px solid #0F4C3A;border-radius:999px;color:#0F4C3A;font-weight:700;text-decoration:none;background:#fff}
+.st-foot .st-fgrid{grid-template-columns:1fr!important}
+#stFName{font:700 22px Georgia,"Times New Roman",serif;color:#fff}
+.st-soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.st-soc a{display:inline-block!important;padding:7px 14px!important;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-size:13.5px;color:#fff!important}
+.st-pd{margin:10px 0 4px;padding:12px;border:1.5px dashed #0F4C3A;border-radius:12px;font-size:14px;line-height:1.5;display:grid;gap:4px;text-align:left}
+.st-pd .m{color:#5C6864}
+.sbox a.st-pdl{display:block;margin-top:6px;background:#fff!important;color:#0F4C3A!important;border:2px solid #0F4C3A}
+.st-ofr{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;font-weight:400!important;font-size:13.5px!important;color:#5C6864!important;margin-top:10px}
+.st-ofr input{width:auto!important;min-height:0!important;margin:3px 0 0!important;flex:none}
+/* account panel */
+.st-dr{position:fixed;inset:0;z-index:320}.st-dr[hidden]{display:none}
+.st-dbg{position:absolute;inset:0;background:rgba(28,36,33,.5)}
+.st-dp{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:#F8F7F4;color:#1C2421;padding:16px 16px calc(24px + env(safe-area-inset-bottom));overflow:auto;box-shadow:-10px 0 40px rgba(28,36,33,.18);box-sizing:border-box}
+.st-dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.st-dh h3{margin:0;font:700 21px Georgia,"Times New Roman",serif}
+#accClose{width:40px;height:40px;border-radius:999px;border:1px solid #E2E0DB;background:#fff;color:#1C2421;font-size:22px;line-height:1;cursor:pointer}
+.st-f{display:grid;gap:12px}.st-f label{display:grid;gap:5px;font-size:13.5px;font-weight:600}
+.st-f input{width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid #E2E0DB;border-radius:12px;font:16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:#1C2421;min-height:48px}
+.st-chk{display:flex!important;flex-direction:row;align-items:flex-start;gap:10px;font-weight:400!important}.st-chk input{width:auto;min-height:0;margin-top:3px}
+.st-main,.st-sec,.st-third{display:block;box-sizing:border-box;width:100%;text-align:center;text-decoration:none;border-radius:999px;padding:12px 16px;font:700 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;min-height:48px}
+.st-main{background:#fff;color:#0F4C3A;border:2px solid #0F4C3A}
+.st-sec{background:#E8F1EE;color:#0F4C3A;border:0}
+.st-third{background:#fff;color:#1C2421;border:1px solid #E2E0DB}
+.st-link{background:none;border:0;color:#0F4C3A;text-decoration:underline;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;padding:10px 0}
+.st-row{display:flex;justify-content:space-between;flex-wrap:wrap}
+.st-sub{color:#5C6864;margin:0 0 10px;font-size:15px;line-height:1.5}
+.st-msg{padding:11px 13px;border-radius:12px;font-size:14.5px;margin:10px 0 0}.st-msg.err{background:#FDECEA;color:#9b2c20}.st-msg.ok{background:#E8F1EE;color:#0F4C3A}
+.st-tabs{display:flex;gap:6px;margin:0 0 12px}.st-tabs button{flex:1;padding:10px 6px;border:1px solid #E2E0DB;background:#fff;color:#1C2421;border-radius:999px;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}.st-tabs button.on{background:#E8F1EE;border-color:#0F4C3A;color:#0F4C3A}
+#aPane{display:grid;gap:10px}
+.st-ord{background:#fff;border:1px solid #E2E0DB;border-radius:16px;padding:14px;display:grid;gap:6px;font-size:14.5px}
+.st-ord .h{display:flex;justify-content:space-between;align-items:center;gap:8px}.st-ord .m{color:#5C6864;font-size:13.5px}
+.st-ord .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}.st-ord .acts>*{font-size:13.5px;padding:10px 8px;min-height:44px}
+.st-tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#E8F1EE;color:#0F4C3A}.st-tag.bad{background:#FDECEA;color:#9b2c20}
+.st-empty{text-align:center;color:#5C6864;padding:26px 8px}
+.st-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:#0F4C3A;font-weight:700;font-size:13px;padding:8px;cursor:pointer}
+#accHelp{margin-top:16px}
+body.st-acc{overflow:hidden}
+.wa-float[hidden],#bnChat[hidden]{display:none!important}
+#stLName{font:700 22px Georgia,"Times New Roman",serif;color:#1C2421;margin-left:10px}
+@media(max-width:900px){#stLName{display:none}}
+@media(min-width:901px){.st-name{display:none}}
 </style>
+<link rel="stylesheet" href="/css/mz-public.css?v=355">
 </head>
 <body>
 
-<header class="sh"><div class="wrap sbar"><a class="sname" id="sName" href="#">Store</a><span style="display:flex;gap:8px;align-items:center"><button type="button" class="cartbtn acc ic" id="accBtn" aria-label="Account" title="Account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button><button type="button" class="cartbtn ic" id="cartBtn" aria-label="Your list" title="Your list"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="cartN">0</b></button></span></div></header>
-<div class="sband" id="band" hidden><div class="wrap">
-  <h1 id="h1"></h1><p class="sub">Order here and the seller will confirm with you on WhatsApp.</p>
-  <div class="tools"><input id="q" type="search" placeholder="Search products"><select id="cat"></select></div>
-</div></div>
-<main class="dash" style="padding-top:22px"><div class="wrap">
-<div id="state" class="empty">Loading store...</div>
-<section id="shop" hidden>
-  <div class="grid3" id="grid"></div>
-</section>
-</div></main>
-<footer class="sfoot" id="sfoot" hidden><div class="wrap">
-  <div id="soc" style="display:none;margin-bottom:16px;text-align:center"><div class="fl" style="font-size:13.5px;margin-bottom:8px">Follow us</div><div id="socRow" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"></div></div>
-  <p class="fl" style="margin:0;text-align:center;font-size:13.5px;line-height:1.6"><span id="fnote"></span>Store powered by <a href="https://mozlyt.com/" style="text-decoration:underline">MOZLYT</a>. Photos are for illustration; the product you receive may differ slightly in colour or design.</p>
-</div></footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="massage" viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14zM5 19l8-8"/></symbol>
+    <symbol id="cook" viewBox="0 0 24 24"><path d="M3 11h14v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-5zM17 13h3a2 2 0 0 1 0 4h-3M7 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5"/></symbol>
+    <symbol id="fit" viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></symbol>
+    <symbol id="skin" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+    <symbol id="nut" viewBox="0 0 24 24"><path d="M12 8c-4-2-7 1-6 5s3 7 6 7 5-3 6-7-2-7-6-5zM12 8c0-2 1-3 3-4"/></symbol>
+    <symbol id="fash" viewBox="0 0 24 24"><path d="M12 8V6.5a2 2 0 1 0-2-2M12 8L3 16h18L12 8z"/></symbol>
+    <symbol id="gift" viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/></symbol>
+    <symbol id="truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8zM6 18.5a1.5 1.5 0 1 0 .01 0M17 18.5a1.5 1.5 0 1 0 .01 0"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="mag" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></symbol>
+  </defs>
+</svg>
 
-<div class="pmod" id="pmod" hidden role="dialog" aria-modal="true"><div class="pbg" id="pbg"></div><div class="pbox"><button type="button" class="px" id="px" aria-label="Close">&times;</button><div class="pimg" id="pimg"></div><div class="pbody"><h3 id="pname"></h3><div class="price" id="pprice"></div><p id="pdesc"></p><div id="pact"></div></div></div></div>
-<div class="listbar" id="listbar"><span><b id="lcount">0</b> in your list</span><button type="button" id="lclear">Clear</button><button type="button" class="lbuy" id="lbuy">Buy</button></div>
-<div class="drawer" id="drawer" hidden><div class="dbg" id="dbg"></div><div class="dpanel">
-  <div class="top2" style="margin:0 0 10px"><h3 style="margin:0">Your list</h3><button class="b2 ghost" id="dclose" type="button">Close</button></div>
-  <div id="clines"></div><div id="ctotal" style="font-weight:700;margin:10px 0"></div>
-  <form id="fOrder" class="f">
-    <label>Your name<input id="oName" required maxlength="80" autocomplete="name"></label>
-    <label>Phone / WhatsApp<input id="oPhone" type="tel" required maxlength="20" autocomplete="tel"></label>
-    <label>Email (optional)<input id="oEmail" type="email" maxlength="120" autocomplete="email"></label>
-    <style>#dlvBox label{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;gap:10px;text-align:left}#dlvBox input[type=radio]{width:auto!important;min-width:0;margin:0;flex:none}</style><div id="dlvBox" hidden class="card2" style="padding:12px;display:grid;gap:8px"><b>How do you want to receive your order?</b>
-      <label style="display:flex;flex-direction:row;gap:8px;align-items:center;font-weight:600"><input type="radio" name="dm" value="pickup" checked> Pickup or arrange with the seller</label>
-      <label style="display:flex;flex-direction:row;gap:8px;align-items:center;font-weight:600"><input type="radio" name="dm" value="rider"> Request shipping (delivery by motorbike, car or truck)</label>
-      <div id="dlvInfo" style="font-size:14px"></div></div>
-    <label>Delivery address or area<input id="oAddr" maxlength="200" autocomplete="street-address" list="savedAddr" placeholder="e.g. East Legon, near the mall"></label><datalist id="savedAddr"></datalist>
-    <label>Note (optional)<textarea id="oNote" rows="2" maxlength="300"></textarea></label>
-    <label class="mk"><input type="checkbox" id="oOffers"><span>Send me offers and updates from this shop. I can stop any time.</span></label>
-    <div id="oNoteBox"></div>
-    <button class="btn primary" type="button" id="payNow" hidden style="width:100%;justify-content:center">Pay now with card or Mobile Money</button>
-    <div id="payOr" hidden style="text-align:center;color:#5b6b62;font-size:14px;margin:2px 0">or, if you do not have a card</div>
-    <button class="btn primary" type="submit" id="waBtn">Place order</button>
-  </form>
-  <div id="done" hidden></div>
-</div></div>
+<div class="st-name"><div class="mz-wrap"><h1 id="stName">Shop</h1><a class="st-on" href="https://mozlyt.com/" target="_blank" rel="noopener">Shop on MOZLYT</a></div></div>
+<header class="mz-header" id="mzHeader">
+  <div class="mz-wrap mz-bar">
+    <a class="mz-logo st-logo" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="Back to the top"><span class="st-mono" id="stMono">S</span><span id="stLName"></span></a>
+    <span class="mz-end">
+      <button class="mz-ib" id="mzCart" type="button" aria-label="Your list and checkout" title="Your list"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1C2421" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.4l2 10.2a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><b id="mzCartN" hidden>0</b></button>
+      <button class="mz-ib" id="mzAcct" type="button" aria-label="My account" title="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1C2421" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/></svg></button>
+    </span>
+  </div>
+</header>
 
-<div class="drawer" id="accDrawer" hidden role="dialog" aria-modal="true"><div class="dbg" id="accBg"></div><div class="dpanel">
-  <div class="top2" style="margin:0 0 10px"><h3 style="margin:0" id="accTitle">Your account</h3><button class="b2 ghost" id="accClose" type="button">Close</button></div>
+<div class="top">
+  <div class="wrap">
+    <div class="top-grid"><div class="top-l">
+    <label class="search"><input id="q" type="search" placeholder="Search products" aria-label="Search products"><span><svg class="i"><use href="#mag"/></svg></span><button type="button" class="cam" id="camBtn" aria-label="Search with a photo" title="Search with a photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/></svg></button><input type="file" id="camIn" accept="image/*" hidden></label><div id="pnote" class="pnote" hidden></div></div></div>
+  </div>
+</div>
+
+<script>(function(){var mq=window.matchMedia('(max-width:900px)'),s=document.querySelector('.top label.search'),bar=document.querySelector('.mz-bar'),end=bar&&bar.querySelector('.mz-end'),home=document.querySelector('.top-l');if(!s||!bar||!end||!home)return;function place(){if(mq.matches){bar.insertBefore(s,end)}else{home.insertBefore(s,home.firstChild)}}place();if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place)})();</script>
+
+<div class="chips" id="chipsRow">
+  <div class="wrap"></div>
+</div>
+
+<main class="wrap">
+<div class="st-lock" id="stLock" hidden><b>Opening soon.</b> You can look at the products now. Prices and orders start as soon as this MOZLYT branch is ready.</div>
+<div id="stState" hidden></div>
+<div id="shSkel" aria-label="Loading products"><section class="row skr"><div class="row-h"><span class="skl t"></span></div><div class="grid hs"><div class="card skc"><div class="pic skb"></div><span class="skl"></span><span class="skl s"></span><span class="skl b"></span></div><div class="card skc"><div class="pic skb"></div><span class="skl"></span><span class="skl s"></span><span class="skl b"></span></div><div class="card skc"><div class="pic skb"></div><span class="skl"></span><span class="skl s"></span><span class="skl b"></span></div></div></section></div>
+<div id="shelves" hidden></div>
+  <div id="lzs" aria-hidden="true"></div>
+  <div class="empty" id="empty" style="display:none">No products match your search. <a id="emptyWa" href="#" target="_blank" rel="noopener" style="color:var(--green-d);font-weight:700">Ask the shop on WhatsApp</a></div>
+</main>
+<div id="feedWrap">
+<section class="morefeed" aria-labelledby="moreT"><div class="row-h"><h2 id="moreT">More for you</h2></div><div class="grid fd" id="feed"></div><div id="fs" aria-hidden="true" style="height:1px"></div></section>
+</div>
+<footer class="mz-footer st-foot">
+  <div class="mz-wrap mz-fgrid st-fgrid">
+    <div class="mz-fbrand">
+      <span id="stFName">Shop</span>
+      <div class="mz-contact" id="stFContact"></div>
+      <div class="st-soc" id="stSoc" hidden></div>
+    </div>
+  </div>
+  <div class="mz-wrap mz-fbottom">
+    <span>Shop powered by <a href="https://mozlyt.com/" target="_blank" rel="noopener">MOZLYT</a>. Photos are for illustration; the product you receive may differ slightly in colour or design.</span>
+  </div>
+</footer>
+<div class="sbox" id="sbox"><div><div id="shipGate" style="display:none"><h3>Sign in to check out</h3><p>Create a free account to track your order, see it under My orders, and keep your delivery details ready next time. It takes under a minute.</p><button type="button" id="gateUp" style="display:block;width:100%;background:#0F4C3A;color:#fff;border:0;border-radius:12px;padding:13px;font:700 16px inherit;margin-top:8px;cursor:pointer;min-height:48px">Create account</button><button type="button" id="gateIn" style="display:block;width:100%;background:#1C2421;color:#fff;border:0;border-radius:12px;padding:13px;font:700 16px inherit;margin-top:8px;cursor:pointer;min-height:48px">I already have an account</button><button type="button" id="gateGuest" style="display:block;width:100%;background:none;color:#1C2421;border:0;padding:12px;font:600 15px inherit;margin-top:4px;cursor:pointer;text-decoration:underline">Continue as guest</button></div><div id="shipMain"><h3>Do you want it shipped?</h3><p>Request shipment and we reply on WhatsApp with the price, delivery fee and time. You pay only after we confirm.</p><div id="shipEst" style="display:none;background:#E8F1EE;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13.5px;text-align:left"></div><a id="shipYes" href="#" target="_blank" rel="noopener">Request shipment</a><a id="shipPay" href="#" style="background:#C99A49;color:#1C2421;display:none">Checkout</a><p id="shipPayNote" style="display:none;margin:6px 0 0;font-size:13px;color:#5C6864;text-align:center">Pay for the items only and arrange delivery or pickup with the seller.</p><a id="shipNo" href="#" target="_blank" rel="noopener" style="background:#1C2421">Order on WhatsApp</a><button type="button" id="shipX">Cancel</button></div><form id="shipForm" style="display:none" novalidate><h3>Delivery and payment</h3><label class="sf">Your name<input class="sfi" id="sfName" maxlength="80" autocomplete="name"></label><label class="sf">Phone / WhatsApp<input class="sfi" id="sfPhone" type="tel" maxlength="20" autocomplete="tel"></label><label class="sf">Email (optional)<input class="sfi" id="sfEmail" type="email" maxlength="120" autocomplete="email"></label><label class="sf">Delivery address or area<input class="sfi" id="sfAddr" maxlength="200" autocomplete="street-address" placeholder="Delivery address (not needed for pickup)"></label><label class="sf">Note (optional)<input class="sfi" id="sfNote" maxlength="300"></label><p style="margin:12px 0 2px;font-weight:700;font-size:14px">Choose how it is delivered</p><span id="sfVeh" style="display:block;font-size:14px">Working out the delivery charge...</span><span id="sfSum" style="display:block;margin-top:8px;font-size:14px"></span><p id="sfErr" style="display:none;color:#b3261e;font-size:13.5px;margin:8px 0 0"></p><label class="sf st-ofr"><input type="checkbox" id="sfOffers"><span>Send me offers and updates from this shop. I can stop any time.</span></label><button type="submit" id="sfPay" style="background:#0F4C3A;color:#fff">Pay now</button><button type="button" id="sfBack" style="background:none;color:#1C2421;text-decoration:underline;font-weight:600">Back</button></form><article id="shipDone" style="display:none"></article></div></div>
+<div class="listbar" id="listbar"><span><b id="lcount">0</b> in your list</span><button type="button" id="lclear">Clear</button><a class="btn" id="lsend" href="#">Buy</a></div>
+<nav class="bnav2" id="bn" aria-label="Shop">
+  <button type="button" id="bnHome" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</button>
+  <button type="button" id="bnCats"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Categories</button>
+  <a id="bnChat" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.9A8 8 0 1 1 21 12z"/></svg>Chat</a>
+  <button type="button" id="bnCart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.4l2 10.2a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><b id="bnCartN" hidden>0</b>Cart</button>
+  <button type="button" id="bnAcct"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>My profile</button>
+</nav>
+<div class="csheet" id="csheet" hidden><div class="csbg" id="csbg"></div><div class="csbox"><h3>Categories</h3><div id="csList"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="ctsheet" id="ctSheet" hidden><div class="ctbg" id="ctBg"></div><div class="ctbox" role="dialog" aria-modal="true" aria-labelledby="ctH"><div class="cth"><h3 id="ctH">Your cart</h3><button type="button" id="ctX" aria-label="Close cart">&times;</button></div><div id="ctList"></div><div class="cttot" id="ctTot"></div><button type="button" class="btn primary" id="ctGo">Checkout</button><button type="button" class="ctkeep" id="ctKeep">Keep shopping</button><button type="button" class="ctclr" id="ctClr">Clear cart</button></div></div>
+
+
+
+
+<div class="pmod" id="pmod" hidden role="dialog" aria-modal="true"><div class="pbg" id="pbg"></div><div class="pbox"><button type="button" class="px" id="px" aria-label="Close">&times;</button><div class="pimg" id="pimg"></div><div class="pbody"><h3 id="pname"></h3><div class="pr" id="pprice"></div><div id="prate" style="margin:4px 0 8px"></div><p id="pdesc"></p><div id="pact" style="display:grid;gap:8px"></div></div></div></div>
+<div class="st-dr" id="accDrawer" hidden role="dialog" aria-modal="true" aria-labelledby="accTitle"><div class="st-dbg" id="accBg"></div><div class="st-dp">
+  <div class="st-dh"><h3 id="accTitle">Your account</h3><button type="button" id="accClose" aria-label="Close">&times;</button></div>
   <div id="accBody"></div>
-  <a id="accHelp" class="btn" target="_blank" rel="noopener" hidden style="width:100%;justify-content:center;margin-top:16px;background:#E8F5EE;color:#14663f;border:1.5px solid #9fd3b6;font-weight:700;text-decoration:none">Need help? Chat with the shop on WhatsApp</a>
+  <a id="accHelp" class="st-sec" target="_blank" rel="noopener" hidden>Need help? Chat with the shop on WhatsApp</a>
 </div></div>
-
-<style>
-.pc .ph,.pc h4{cursor:pointer}
-.pmod{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:14px}.pmod[hidden]{display:none}.pbg{position:absolute;inset:0;background:rgba(10,20,15,.6)}
-.pbox{position:relative;background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.pimg{background:#eef3ef;display:grid;place-items:center;min-height:200px}.pimg img{width:100%;max-height:60vh;object-fit:contain;display:block}
-.pbody{padding:16px;display:grid;gap:8px}.pbody h3{margin:0;font-size:20px}.pbody p{margin:0;color:var(--mute,#5b6b62);white-space:pre-wrap;line-height:1.5}
-.px{position:absolute;top:8px;right:8px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:24px;line-height:1;cursor:pointer}
-
-.sh{background:#0E2A47;color:#fff;position:sticky;top:0;z-index:20}.sbar{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px}
-.ccb{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;background:#F2B134;color:#0E2A47;font:700 13px system-ui,sans-serif;vertical-align:middle}.sname{color:#fff;font:700 20px Georgia,serif;text-decoration:none}.cartbtn{background:#F2B134;color:#0E2A47;border:0;border-radius:99px;padding:9px 16px;font:700 14.5px inherit;font-family:inherit;cursor:pointer}
-.cartbtn b{background:#0E2A47;color:#fff;border-radius:99px;padding:1px 8px;margin-left:4px}
-.cartbtn.ic{position:relative;width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;max-width:none}.cartbtn.ic svg{display:block}.cartbtn.ic b{position:absolute;top:-5px;right:-5px;margin:0;padding:1px 6px;font-size:11.5px;line-height:16px;min-width:18px;text-align:center;border:2px solid #fff}
-.b2.out{background:#fff;color:var(--green-d);border:2px solid var(--green);padding:8px 14px}
-.mk{display:flex!important;gap:10px;align-items:flex-start;font-size:14px;color:#5b6b62;line-height:1.4}.mk input{width:auto!important;margin-top:3px}
-.listbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;background:#0E2A47;color:#fff;border-radius:14px;padding:10px 12px 10px 16px;display:none;align-items:center;gap:12px;box-shadow:0 12px 30px rgba(14,42,71,.35);max-width:640px;margin:0 auto}
-.listbar.show{display:flex}.listbar span{flex:1;font-size:14px}.listbar button{background:transparent;border:0;color:#B9C7D6;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px;font-family:inherit}
-.listbar .lbuy{background:#25D366;color:#073B1F;text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border-radius:10px}
-body.has-list{padding-bottom:84px}
-body.has-list .toast{bottom:88px}
-.cartbtn.acc{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.atabs{display:flex;gap:6px;margin:0 0 12px}.atabs button{flex:1;padding:9px 6px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer}.atabs button.on{background:#0E2A47;color:#fff;border-color:#0E2A47}
-.alink{background:none;border:0;color:var(--green-d);font-weight:600;font-size:14px;font-family:inherit;text-decoration:underline;cursor:pointer;padding:6px 0}
-.aord{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:grid;gap:6px;color:var(--ink)}.aord .m{color:#4b5a52;font-size:13.5px}.aord .h{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.aord form.f{background:none;border:0;padding:0;box-shadow:none}
-.aord .acts{display:flex;gap:8px;flex-wrap:wrap}.aord .acts .b2,.aord .acts a{font-size:13.5px;padding:8px 12px;text-decoration:none}
-.pc .price{font:700 18px Georgia,serif;color:var(--ink)}
-#grid.grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#grid .pc .b{padding:7px;gap:4px}#grid .pc h4{font-size:12px;line-height:1.25}#grid .pc .price{font-size:13.5px}#grid .pc .b2{width:100%;padding:7px 4px;font-size:12px}
-@media(min-width:760px){#grid.grid3{gap:14px}#grid .pc .b{padding:10px;gap:6px}#grid .pc h4{font-size:15px}#grid .pc .price{font-size:16px}#grid .pc .b2{padding:9px 8px;font-size:13.5px}}
-.drawer{position:fixed;inset:0;z-index:50}.dbg{position:absolute;inset:0;background:rgba(9,26,46,.5)}
-.dpanel{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:#fff;padding:18px;overflow-y:auto}
-.cl{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.cl .q{display:flex;align-items:center;gap:6px}.cl .q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:16px;cursor:pointer}
-</style>
-
-<script src="js/mz-ui.js"></script><script src="js/mz-api.js"></script>
-<script src="js/mz-gallery.js"></script>
+<a class="wa-float" id="stWa" href="#" target="_blank" rel="noopener" aria-label="Chat with the shop on WhatsApp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg><span>Chat on WhatsApp</span></a>
+<script src="/js/mz-api.js" defer></script>
+<script src="/js/mz-gallery.js" defer></script>
+<script src="/js/mz-shop.js?v=1"></script>
 <script>
-
-var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
-function esc(s){return MZ.esc(s)}
-var MZC="GH Ghana|NG Nigeria|BJ Benin|BF Burkina Faso|CM Cameroon|CV Cabo Verde|TD Chad|CI Cote d'Ivoire|GM Gambia|GN Guinea|GW Guinea-Bissau|LR Liberia|ML Mali|NE Niger|SN Senegal|SL Sierra Leone|TG Togo|AO Angola|BW Botswana|CD DR Congo|CG Congo|EG Egypt|ET Ethiopia|GA Gabon|KE Kenya|MW Malawi|MZ Mozambique|NA Namibia|RW Rwanda|ZA South Africa|TZ Tanzania|UG Uganda|ZM Zambia|ZW Zimbabwe|MA Morocco|DZ Algeria|TN Tunisia|BI Burundi|CF Central African Republic|KM Comoros|DJ Djibouti|GQ Equatorial Guinea|ER Eritrea|SZ Eswatini|LS Lesotho|LY Libya|MG Madagascar|MR Mauritania|MU Mauritius|ST Sao Tome and Principe|SC Seychelles|SO Somalia|SS South Sudan|SD Sudan|GB United Kingdom|US United States|CA Canada|DE Germany|FR France|NL Netherlands|IT Italy|ES Spain|AE United Arab Emirates|IN India|BR Brazil|JM Jamaica|TT Trinidad and Tobago".split('|').map(function(x){return{c:x.slice(0,2),n:x.slice(3)}});
-function mzCountry(c){c=String(c||'').toUpperCase();return MZC.filter(function(x){return x.c===c})[0]||null}
-function mzFlag(c,h){var k=mzCountry(c);return k?'<img alt="" src="https://flagcdn.com/w40/'+k.c.toLowerCase()+'.png" style="height:'+(h||22)+'px;width:auto;vertical-align:-4px;border-radius:3px;margin-right:8px;box-shadow:0 0 0 1px rgba(0,0,0,.12)">':''}
-function markMiss(ids){$$('.miss').forEach(function(e){e.classList.remove('miss')});ids.forEach(function(id){var e=document.getElementById(id);if(!e)return;(e.closest('label')||e).classList.add('miss')})}
-function pwEye(){document.querySelectorAll('input[type=password]').forEach(function(i){if(i.dataset.eye)return;i.dataset.eye='1';var w=document.createElement('span');w.style.cssText='position:relative;display:block';i.parentNode.insertBefore(w,i);w.appendChild(i);i.style.paddingRight='64px';var b=document.createElement('button');b.type='button';b.textContent='Show';b.setAttribute('aria-label','Show password');b.style.cssText='position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:#14663f;font-weight:700;font-size:13px;padding:8px;cursor:pointer';b.onclick=function(){var h=i.type==='password';i.type=h?'text':'password';b.textContent=h?'Hide':'Show';b.setAttribute('aria-label',h?'Hide password':'Show password')};w.appendChild(b)})}
-pwEye();
-function show(id,on){var e=$('#'+id);if(e)e.hidden=!on}
-function flash(t,ms){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},ms||2600)}
-function note(box,type,text){box.innerHTML=text?'<div class="msg '+type+'">'+esc(text)+'</div>':''}
-function busy(btn,on,label){if(!btn)return;btn.disabled=on;if(on){if(label){btn.dataset.l=btn.textContent;btn.textContent=label}}else if(btn.dataset.l){btn.textContent=btn.dataset.l;delete btn.dataset.l}}
-function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){flash('Copied')},async function(){var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');flash('Copied')}catch(e){(await mzPrompt('Copy this:',t))}i.remove()})}
-
+/* Seller shop: finds the shop (from ?s=name or the shop's own domain), then runs the same shop as the Ghana shop (js/mz-shop.js)
+   with this seller's products, prices, WhatsApp number and payment. The customer account panel belongs to this shop only. */
 (function(){
-  var STORE=null,CART={},KEY='mz-cart-';
-  var slug=(new URLSearchParams(location.search).get('s')||'').toLowerCase();
-  try{var qs=slug&&JSON.parse(localStorage.getItem('mz-sth-'+slug)||'null');if(qs)setTimeout(function(){try{applyShopTheme(qs)}catch(e){}},0)}catch(e){}
+  var Q=new URLSearchParams(location.search),slug=(Q.get('s')||'').toLowerCase(),SHOP=null,API=null,CFG=null,PAINT=null,ACC=null,AT='orders',AM='in';
+  function $(i){return document.getElementById(i)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function waNum(w){w=String(w||'').replace(/\D/g,'');if(w.charAt(0)==='0')w='233'+w.slice(1);return w}
+  function waLink(t){var w=SHOP&&waNum(SHOP.whatsapp);return w?'https://wa.me/'+w+'?text='+encodeURIComponent(t):''}
+  function say(t){if(API)API.say(t);else{var d=$('toast');d.textContent=t;d.classList.add('show');setTimeout(function(){d.classList.remove('show')},2600)}}
+  /* the checkout's "Sign in to check out" and the star ratings open this shop's own account panel */
+  window.MZAccount={openAuth:function(m){AM=m==='up'?'up':'in';accOpen()}};
 
-  function start(sl){
-    if(!sl){fail('No store selected. Check the link you were given.');return}
-    MZ.rpc('get_store',{p_slug:sl}).then(function(s){
-      if(!s){fail('We could not find this store. It may have moved or been paused.');return}
-      if(s.inactive){var w=String(s.whatsapp||'').replace(/\D/g,'');if(w.charAt(0)==='0')w='233'+w.slice(1);$('#state').innerHTML='<b>'+esc(s.store_name)+'</b> is temporarily closed.<br>'+(w?'<a class="b2" style="display:inline-block;margin-top:12px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+w+'">Message the seller on WhatsApp</a>':'Please check back soon.');MZ.setCountry(s.franchise_country);document.title=s.store_name+' | MOZLYT';return}
-      STORE=s;slug=sl;try{var th=s.theme||null;if(s.franchise_country&&!(th&&th.look))th=Object.assign({},th||{},{look:'white'});applyShopTheme(th);localStorage.setItem('mz-sth-'+sl,JSON.stringify(th))}catch(e){}try{var SO=s.social||{},NM={instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',x:'X',youtube:'YouTube',snapchat:'Snapchat',website:'Website'},sh='';Object.keys(NM).forEach(function(k){var u=String(SO[k]||'');if(/^https:\/\/[^\s"'<>]+$/.test(u))sh+='<a href="'+u.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener nofollow" style="display:inline-block;padding:7px 14px;border:1.5px solid #cdd6e2;border-radius:999px;font-size:14px;font-weight:600;color:var(--green-d);text-decoration:none;background:#fff">'+NM[k]+'</a>'});if(sh){document.getElementById('socRow').innerHTML=sh;document.getElementById('soc').style.display='block'}}catch(e){}try{CART=JSON.parse(localStorage.getItem(KEY+slug)||'{}')}catch(e){CART={}}
-      document.title=s.store_name+' | MOZLYT';MZ.pixels(s.meta_pixel,s.tiktok_pixel);MZ.track('ViewContent',{});$('#sName').textContent=s.store_name;$('#h1').textContent=s.store_name;if(s.franchise_country){var cc=String(s.franchise_country).toUpperCase();$('#sName').innerHTML='<img src="img/logo-light.png" alt="" width="30" height="30" style="border-radius:8px;vertical-align:middle;margin-right:8px">MOZ<span style="color:#5FD3A1">LYT</span><span class="ccb">'+esc(cc)+'</span>';$('#fnote').innerHTML='<b>'+esc(s.store_name)+'</b> is part of <a href="https://mozlyt.com/" style="color:var(--green-d);text-decoration:underline">MOZLYT</a>. ';}
-      show('state',false);show('shop',true);show('band',true);show('sfoot',true);if(s.locked&&!document.getElementById('lockN')){var ln=document.createElement('div');ln.id='lockN';ln.style.cssText='background:#FFF4D6;color:#0E2A47;border:1px solid #F2B134;border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:15px;line-height:1.5';ln.innerHTML='<b>Opening soon.</b> You can look at the products now. Prices and orders start as soon as this MOZLYT branch is ready.';var h1=$('#h1');if(h1&&h1.parentNode)h1.parentNode.insertBefore(ln,h1.nextSibling)}try{seoApply(s)}catch(e){}try{crmInit()}catch(e){}try{payDirect(s.pay_direct)}catch(e){}cats();draw();cartDraw();payCheck();accFetch();if(location.hash==='#account'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}accOpen()}if(!payOpen())payReturn();try{if(new URLSearchParams(location.search).get('go')==='ship'&&lines().length){window.__goShip=1;history.replaceState(null,'',location.pathname+'?s='+encodeURIComponent(slug));show('done',false);show('drawer',true)}}catch(e){}
-    },function(er){fail(er.message)})}
-  function fail(t){$('#state').textContent=t}
-  /* the shop owner's own colors (top bar and buttons) */
-  function seoApply(s){
-  var H=document.head,u=location.origin+location.pathname+location.search,nm=String(s.store_name||'Shop'),ps=(s.products||[]).filter(function(p){return !p.sold_out&&p.price>0}),
+  function state(html){var k=$('shSkel');if(k)k.remove();var e=$('stState');e.innerHTML=html;e.hidden=false;['chipsRow','feedWrap'].forEach(function(i){var x=$(i);if(x)x.style.display='none'})}
+  function rows(s){return(s.products||[]).map(function(p){return{id:p.id,name:p.name,category:p.category,description:p.description,photo:p.photo,photos:p.photos||[],video:p.video,video_url:p.video,status:p.sold_out?'sold out':'available',weight:p.weight,rating_avg:p.rating_avg,rating_n:p.rating_n,suggested_price:p.price}})}
+  function cleanUrl(){return location.pathname+(Q.get('s')?'?s='+encodeURIComponent(slug):'')}
+
+  /* the shop's name, WhatsApp links, footer, ad pixels and what Google shows */
+  function brand(s){var nm=String(s.store_name||'Shop'),w=waNum(s.whatsapp);
+    document.title=nm+' | MOZLYT';$('stName').textContent=nm;$('stLName').textContent=nm;$('stMono').textContent=(nm.replace(/[^A-Za-z0-9]/g,'').charAt(0)||'S').toUpperCase();$('stFName').textContent=nm;
+    var hi='Hello '+nm+', I would like to know more.';
+    [$('bnChat'),$('stWa')].forEach(function(a){if(!a)return;if(w){a.href='https://wa.me/'+w+'?text='+encodeURIComponent(hi);a.hidden=false}else a.hidden=true});
+    var ea=$('emptyWa');if(ea){if(w)ea.href='https://wa.me/'+w+'?text='+encodeURIComponent('Hello '+nm+', I am looking for a product. ');else ea.remove()}
+    $('stFContact').innerHTML=w?'WhatsApp: <a href="https://wa.me/'+w+'" target="_blank" rel="noopener">'+esc(s.whatsapp)+'</a>':'';
+    try{var SO=s.social||{},NM={instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',x:'X',youtube:'YouTube',snapchat:'Snapchat',website:'Website'},h='';Object.keys(NM).forEach(function(k){var u=String(SO[k]||'');if(/^https:\/\/[^\s"'<>]+$/.test(u))h+='<a href="'+esc(u)+'" target="_blank" rel="noopener nofollow">'+NM[k]+'</a>'});$('stSoc').innerHTML=h;$('stSoc').hidden=!h}catch(e){}
+    if(s.franchise_country){try{MZ.setCountry(s.franchise_country)}catch(e){}}
+    var ln=$('stLock');if(ln)ln.hidden=!s.locked;
+    try{MZ.pixels(s.meta_pixel,s.tiktok_pixel);MZ.track('ViewContent',{})}catch(e){}
+    try{seo(s)}catch(e){}}
+  function seo(s){var H=document.head,u=location.origin+location.pathname+location.search,nm=String(s.store_name||'Shop'),ps=(s.products||[]).filter(function(p){return!p.sold_out&&p.price>0}),
       desc=nm+' online shop in Ghana: '+ps.slice(0,4).map(function(p){return p.name}).join(', ')+(ps.length>4?' and more':'')+'. Order on WhatsApp or pay online.';
-  function meta(k,v,attr){var e=H.querySelector('meta['+(attr||'name')+'="'+k+'"]');if(!e){e=document.createElement('meta');e.setAttribute(attr||'name',k);H.appendChild(e)}e.setAttribute('content',v)}
-  meta('robots','index,follow');meta('description',desc.slice(0,300));
-  meta('og:title',nm,'property');meta('og:description',desc.slice(0,200),'property');meta('og:type','website','property');meta('og:url',u,'property');
-  if(ps[0]&&ps[0].photo)meta('og:image',ps[0].photo,'property');
-  var c=H.querySelector('link[rel=canonical]');if(!c){c=document.createElement('link');c.rel='canonical';H.appendChild(c)}c.href=u;
-  var cur={GH:'GHS',NG:'NGN',KE:'KES',ZA:'ZAR',UG:'UGX',TZ:'TZS',RW:'RWF'}[String(s.franchise_country||'GH').toUpperCase()]||'GHS';
-  var ld={'@context':'https://schema.org','@graph':[
-    {'@type':'Store','@id':u+'#store','name':nm,'url':u,'areaServed':'Ghana','image':ps[0]&&ps[0].photo||undefined},
-    {'@type':'ItemList','name':nm+' products','itemListElement':ps.slice(0,50).map(function(p,i){return{'@type':'ListItem','position':i+1,'item':{'@type':'Product','name':p.name,'description':String(p.description||p.name).slice(0,300),'image':p.photo||undefined,'category':p.category||undefined,'offers':{'@type':'Offer','price':String(p.price),'priceCurrency':cur,'availability':'https://schema.org/InStock','url':u,'seller':{'@type':'Organization','name':nm}}}}})}]};
-  var o=document.getElementById('seo-ld');if(o)o.remove();var sc=document.createElement('script');sc.type='application/ld+json';sc.id='seo-ld';sc.textContent=JSON.stringify(ld);H.appendChild(sc)
-}
-var LOOKS={rugged:{bar:'#111214',btn:'#ea580c',bg:'#1a1b1d'},lux:{bar:'#000000',btn:'#d4a84b',bg:'#0b0b0c'},snow:{bar:'#ffffff',btn:'#111111',bg:'#ffffff'},big:{},list:{},classic:{},white:{}};
-var LOOKCSS={
- big:'#grid.grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#grid .pc .b{padding:11px;gap:7px}#grid .pc h4{font-size:14.5px;line-height:1.3}#grid .pc .price{font-size:16.5px}#grid .pc .b2{padding:10px 6px;font-size:13.5px}@media(min-width:760px){#grid.grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}',
- list:'#grid.grid3{grid-template-columns:minmax(0,1fr);gap:10px}#grid .pc{flex-direction:row;align-items:stretch}#grid .pc .ph{width:36%;max-width:170px;flex:none;aspect-ratio:1/1;height:auto}#grid .pc .b{flex:1;padding:12px;gap:8px;align-content:center}#grid .pc h4{font-size:15.5px}#grid .pc .price{font-size:17px}#grid .pc .b2{width:auto;padding:9px 12px;font-size:13.5px}@media(min-width:760px){#grid.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}',
- dark:'.dash,.dash .empty{color:#ece8df}.dash .empty{opacity:.8}.pc{background:#151517;border-color:#2c2c30;color:#f1eee7}.pc h4,.pc .price{color:#f6f3ec}.pc .ph{background:#232326;color:#8d8d93}.b2.out{background:transparent!important}.pc .w{color:#a3a3aa}#grid .pc .tag.bad{background:#3a1c1c;color:#f3b4b4}',
- white:'.sband{background:#fff!important;color:#10233f!important;border-bottom:1px solid #dfe5e0}.sband .tools input,.sband .tools select{border:1.5px solid #cfd8d2}.sfoot{background:#fff!important;color:#44505e!important;border-top:1px solid #dfe5e0}',
- lux:'.sband{background:linear-gradient(135deg,#000,#1c1a16)!important;color:#f4f1ea!important;border-bottom:2px solid #d4a84b}.sband h1{letter-spacing:.02em}.sband .tools input,.sband .tools select{background:#141416;color:#f4f1ea;border:1px solid #3a342a}.sband .tools input::placeholder{color:#9b948a}.sfoot{background:#000!important;color:#d9d3c7!important;border-top:1px solid #d4a84b}.pc{border-radius:4px}.pc .ph{border-radius:0}.b2{border-radius:3px;letter-spacing:.03em}',
- snow:'.sband{background:#fff!important;color:#111!important;border-bottom:1px solid #e3e3e3}.sband h1{letter-spacing:.01em}.sband .tools input,.sband .tools select{background:#fff;color:#111;border:1px solid #cfcfcf;border-radius:3px}.sfoot{background:#111!important;color:#f1f1f1!important}.pc{border-radius:2px;border-color:#e3e3e3;box-shadow:none}.pc .ph{border-radius:0;background:#f4f4f4}.b2{border-radius:2px;letter-spacing:.04em;text-transform:uppercase;font-size:12.5px}.b2.out{border-width:1px}.cartbtn{border-radius:3px}',
- rugged:'.sband{background:#111214!important;color:#f5f5f4!important;border-bottom:4px solid #ea580c}.sband h1{text-transform:uppercase;letter-spacing:.06em}.sband .tools input,.sband .tools select{background:#1d1e21;color:#f5f5f4;border:2px solid #3a3b3f;border-radius:4px}.sband .tools input::placeholder{color:#9a9a9f}.sfoot{background:#111214!important;color:#d6d6d4!important;border-top:4px solid #ea580c}.pc{border:2px solid #3a3b3f;border-radius:3px}.pc .ph{border-radius:0}.pc h4{text-transform:uppercase;letter-spacing:.03em}.b2{border-radius:3px;text-transform:uppercase;letter-spacing:.05em}.cartbtn{border-radius:4px}'};
-function applyShopTheme(t){var old=document.getElementById('shop-theme');if(old)old.remove();document.body.className=document.body.className.replace(/\blk-\S+/g,'').trim();if(!t)return;var hx=function(h){return/^#[0-9a-fA-F]{6}$/.test(h||'')},lk=LOOKS[t.look]?t.look:'classic',dl=LOOKS[lk]||{},bar=hx(t.bar)?t.bar:(dl.bar||null),btn=hx(t.btn)?t.btn:(dl.btn||null),pg=hx(t.bg)?t.bg:(dl.bg||null);if(!bar&&!btn&&!pg&&lk==='classic')return;document.body.classList.add('lk-'+lk);
-    var L=function(h){var c=h.replace('#','');return(.299*parseInt(c.substr(0,2),16)+.587*parseInt(c.substr(2,2),16)+.114*parseInt(c.substr(4,2),16))/255},
-        D=function(h,p){var c=h.replace('#','');var r=[0,2,4].map(function(i){var v=Math.round(parseInt(c.substr(i,2),16)*(1-p));return(v<16?'0':'')+v.toString(16)});return'#'+r.join('')},css='';
-    if(bar){var tx=L(bar)>.6?'#10233f':'#ffffff';css+='.sband{background:linear-gradient(135deg,'+bar+','+D(bar,.32)+')!important;color:'+tx+'!important}.sfoot{background:'+D(bar,.18)+'!important;color:'+(L(D(bar,.18))>.6?'#10233f':'#ffffff')+'!important}.sh{background:'+bar+'!important;color:'+tx+'!important}.sname{color:'+tx+'!important}.cartbtn.acc{color:'+tx+'!important;border-color:'+tx+'!important;opacity:.95}.listbar{background:'+bar+'!important;color:'+tx+'!important}.listbar button:not(.lbuy){color:'+tx+'!important;opacity:.85}';
-      var mt=document.querySelector('meta[name=theme-color]');if(!mt){mt=document.createElement('meta');mt.name='theme-color';document.head.appendChild(mt)}mt.setAttribute('content',bar)}
-    if(pg)css+=':root{--paper:'+pg+'}html body{background:'+pg+'!important}';
-    if(btn){var bt=L(btn)>.62?'#05070a':'#ffffff',ot=L(btn)>.6?D(btn,.55):btn;css+=':root{--green:'+btn+';--green-d:'+D(btn,.25)+'}.btn.primary,.b2:not(.ghost):not(.out){background:'+btn+'!important;color:'+bt+'!important}.b2.out{color:'+ot+'!important;border-color:'+btn+'!important}.cartbtn:not(.acc){background:'+btn+'!important;color:'+bt+'!important}.cartbtn:not(.acc) b{background:'+bt+'!important;color:'+btn+'!important}.listbar .lbuy,.atabs button.on{background:'+btn+'!important;border-color:'+btn+'!important;color:'+bt+'!important}'}
-    var pre=function(c){return c.replace(/(^|\}|@media\([^)]*\)\{)([^{}@]+)\{/g,function(m,x,sel){return x+sel.split(',').map(function(z){return'body '+z.trim()}).join(',')+'{'})},lay=(lk==='list')?LOOKCSS.list:(lk==='classic')?'':LOOKCSS.big;css+=pre(lay);if(lk==='lux'||lk==='rugged')css+=pre(LOOKCSS.dark);if(LOOKCSS[lk]&&lk!=='big'&&lk!=='list')css+=pre(LOOKCSS[lk]);
-    var st=document.createElement('style');st.id='shop-theme';st.textContent=css;document.head.appendChild(st)}
-
-  /* a seller's own domain: look the store up from the web address */
-  if(!slug&&!/(^|\.)mozlyt\.com$|github\.io$|^localhost$/.test(location.hostname)){
-    /* remember which shop this domain belongs to, so repeat visits skip the lookup and start at once */
-    var DK='mz-dom-'+location.hostname,cached='';try{cached=localStorage.getItem(DK)||''}catch(e){}
-    var look=function(){return MZ.rpc('resolve_domain',{p_host:location.hostname.replace(/^www\./,'')}).then(function(r){return r||MZ.rpc('resolve_domain',{p_host:location.hostname})}).then(function(r){try{if(r)localStorage.setItem(DK,r);else localStorage.removeItem(DK)}catch(e){}return r})};
-    if(cached){try{var qs2=JSON.parse(localStorage.getItem('mz-sth-'+cached)||'null');if(qs2)setTimeout(function(){try{applyShopTheme(qs2)}catch(e){}},0)}catch(e){}start(cached);look().catch(function(){})}
-    else look().then(function(r){start(r)},function(){start('')})}else start(slug);
-
-  function cats(){var c=['All categories'].concat(STORE.products.map(function(p){return p.category}).filter(function(x,i,a){return a.indexOf(x)===i}));$('#cat').innerHTML=c.map(function(x){return'<option>'+esc(x)+'</option>'}).join('')}
-  function draw(){var q=$('#q').value.toLowerCase().trim(),c=$('#cat').value;
-    var list=STORE.products.filter(function(p){return(c==='All categories'||p.category===c)&&(!q||p.name.toLowerCase().indexOf(q)>-1)});
-    $('#grid').innerHTML=list.map(function(p){return'<div class="pc"><div class="ph" data-v="'+p.id+'">'+(p.photo?'<img loading="lazy" decoding="async" alt="'+esc(p.name)+'" src="'+esc(WP(p.photo))+'" data-o="'+esc(p.photo)+'" onerror="if(this.dataset.o&&this.src.indexOf(this.dataset.o)<0){this.src=this.dataset.o}">':'Photo coming soon')+'</div><div class="b"><h4 data-v="'+p.id+'">'+esc(p.name)+'</h4><div class="price">'+(p.price==null?'<small>Price coming soon</small>':MZ.money(p.price))+'</div>'+(p.sold_out?'<span class="tag bad">Sold out</span>':(p.price==null?'':'<button class="b2 out" data-id="'+p.id+'">'+(CART[p.id]>0?'Added \u2713':'Add to list')+'</button>'+(PAY?'<button class="b2" data-pay="'+p.id+'">Pay now</button>':'')))+'</div></div>'}).join('')||'<div class="empty" style="grid-column:1/-1">'+(STORE.products.length?'No products match.':'Coming soon. This shop is getting ready. Please check back soon.')+'</div>';
-    $$('#grid [data-id]').forEach(function(b){b.onclick=function(){var id=b.dataset.id;if(CART[id]>0){delete CART[id];flash('Removed from your list');save()}else addCart(id)}});
-    $$('#grid [data-pay]').forEach(function(b){b.onclick=function(){payNowItem(b.dataset.pay)}});
-    $$('#grid [data-v]').forEach(function(b){b.onclick=function(){openProd(b.dataset.v)}});
-  }
-  function addCart(id){CART[id]=(CART[id]||0)+1;save();flash('Added to your list');var pp=prod(id);MZ.track('AddToCart',{value:pp?pp.price:0,name:pp?pp.name:''})}
-  function WP(u){return /^img\/p\/[^?]+\.jpg$/.test(u||'')?u.slice(0,-4)+'.webp':u}
-  function openProd(id){var p=prod(id);if(!p)return;MZGallery.render($('#pimg'),{photos:[p.photo].concat(p.photos||[]).filter(Boolean),video:p.video,alt:p.name,src:WP});$('#pname').textContent=p.name;$('#pprice').textContent=p.price==null?'Price coming soon':MZ.money(p.price);$('#pdesc').textContent=(p.description||'No description yet.')+(p.weight?'\n\nWeight: '+p.weight+' kg':'');$('#pdesc').style.whiteSpace='pre-line';
-    $('#pact').innerHTML=p.sold_out?'<span class="tag bad">Sold out</span>':'<button class="btn primary" type="button" id="pAdd" style="width:100%">Add to list</button>'+(PAY?'<button class="btn" type="button" id="pPay" style="width:100%;background:#fff;color:var(--green-d);border-color:var(--green)">Pay now</button>':'');var a=$('#pAdd');if(a)a.onclick=function(){addCart(id);$('#pmod').hidden=true};var pp2=$('#pPay');if(pp2)pp2.onclick=function(){$('#pmod').hidden=true;payNowItem(id)};$('#pmod').hidden=false}
-  $('#px').onclick=$('#pbg').onclick=function(){$('#pmod').hidden=true};document.addEventListener('keydown',function(e){if(e.key==='Escape')$('#pmod').hidden=true});
-  $('#q').addEventListener('input',draw);$('#cat').addEventListener('change',draw);
-
-  function save(){try{localStorage.setItem(KEY+slug,JSON.stringify(CART))}catch(e){}cartDraw();if(STORE){draw();touchSoon()}}
-  function prod(id){return STORE.products.filter(function(p){return String(p.id)===String(id)})[0]}
-  function lines(){return Object.keys(CART).map(function(id){var p=prod(id);return p?{p:p,q:CART[id]}:null}).filter(Boolean)}
-  function total(){return lines().reduce(function(s,l){return s+l.p.price*l.q},0)}
-  var DELIV=false,DQ=null,HASR=false;
-  function fee(){return DELIV&&DQ&&DQ.ok?Number(DQ.fee):0}
-  function grand(){return total()+fee()}
-  function dlvBad(){return DELIV&&!(DQ&&DQ.ok)}
-  function dlvDraw(){var L=lines();$('#dlvBox').hidden=!(HASR&&L.length);var inf=$('#dlvInfo');
-    if(!DELIV){inf.innerHTML='';}else if(!DQ){inf.textContent='Working out the delivery charge...'}else{var vl={bike:'Motorbike rider',bicycle:'Bicycle',walk:'On foot (walking)',car:'Car',pickup:'Pickup truck',truck:'Truck',personal:'Personal delivery'};var wt=(OPTS[0]&&OPTS[0].weight)||DQ.weight;
-      var vh=OPTS.length?'<div style="display:grid;gap:6px;margin-top:6px">'+OPTS.map(function(o){var on=o.ok;return'<label style="'+(on?'':'opacity:.55')+'"><input type="radio" name="dv" value="'+o.vehicle+'"'+(on?'':' disabled')+(VSEL===o.vehicle&&on?' checked':'')+'> <span><b>'+vl[o.vehicle]+'</b> &middot; '+(on?MZ.money(o.fee):'too heavy for this vehicle')+'</span></label>'}).join('')+'</div>':'';
-      if(DQ.ok){inf.innerHTML='Weight of your order: <b>'+DQ.weight+' kg</b>'+vh+'<div style="margin-top:6px">Delivery charge: <b>'+MZ.money(DQ.fee)+'</b></div>'}else{inf.innerHTML='Weight of your order: <b>'+(wt||'?')+' kg</b>'+vh+'<div style="color:#b3261e;margin-top:6px">'+esc(DQ.error||'Delivery is not available for this order.')+'</div>'}
-      $$('input[name=dv]').forEach(function(r){r.onchange=function(){VSEL=r.value;pickOpt();dlvDraw()}})}
-    $('#ctotal').textContent=L.length?(DELIV&&DQ&&DQ.ok?'Items: '+MZ.money(total())+'  |  Delivery: '+MZ.money(DQ.fee)+'  |  Total: '+MZ.money(grand()):'Total: '+MZ.money(total())):'';
-    var bad=dlvBad();$('#waBtn').disabled=bad;$('#payNow').disabled=bad;var one=DELIV&&PAY;$('#waBtn').hidden=!!one;$('#payOr').hidden=!PAY||!!one;if(PAY){var pn=$('#payNow');if(!pn.dataset.l)pn.dataset.l=pn.textContent;if(!pn.disabled||pn.dataset.l)pn.textContent=(DELIV&&DQ&&DQ.ok)?'Pay '+MZ.money(grand())+' now (items + shipping)':pn.dataset.l}}
-  var OPTS=[],VSEL='';
-  function pickOpt(){var o=OPTS.filter(function(x){return x.vehicle===VSEL&&x.ok})[0];DQ=o||{ok:false,error:OPTS.length?'This order is too heavy for the delivery options available. Please choose pickup or message the shop.':'Delivery is not available for this shop yet.',weight:OPTS[0]&&OPTS[0].weight}}
-  function dlvQuote(){if(!DELIV){DQ=null;dlvDraw();return}var L=lines();if(!L.length){DQ=null;dlvDraw();return}DQ=null;dlvDraw();var key=JSON.stringify(L.map(function(l){return[l.p.id,l.q]}));dlvQuote.k=key;
-    MZ.rpc('delivery_options',{p_slug:slug,p_items:L.map(function(l){return{product_id:l.p.id,qty:l.q}})}).then(function(r){if(dlvQuote.k!==key)return;OPTS=r||[];var okv=OPTS.filter(function(o){return o.ok});if(!okv.some(function(o){return o.vehicle===VSEL}))VSEL=okv.length?okv.slice().sort(function(a,b){return a.fee-b.fee})[0].vehicle:'';pickOpt();dlvDraw()},function(){if(dlvQuote.k!==key)return;DQ={ok:false,error:'Could not work out the delivery charge. Please try again or choose pickup.'};dlvDraw()})}
-  $$('input[name=dm]').forEach(function(r){r.onchange=function(){DELIV=r.value==='rider'&&r.checked;if(DELIV&&!$('#oAddr').value.trim())$('#oAddr').focus();dlvQuote()}});
-  function cartDraw(){var L=lines();$('#cartN').textContent=L.reduce(function(s,l){return s+l.q},0);var lb=$('#listbar');if(lb){lb.classList.toggle('show',L.length>0);document.body.classList.toggle('has-list',L.length>0);$('#lcount').textContent=L.reduce(function(s,l){return s+l.q},0)}
-    $('#clines').innerHTML=L.map(function(l){return'<div class="cl"><span>'+esc(l.p.name)+'<br><small>'+MZ.money(l.p.price)+'</small></span><span class="q"><button data-d="'+l.p.id+'" aria-label="Less">&minus;</button>'+l.q+'<button data-u="'+l.p.id+'" aria-label="More">+</button></span></div>'}).join('')||'<div class="empty">Your list is empty.</div>';
-    $('#fOrder').hidden=!L.length;dlvQuote();
-    $$('#clines [data-d]').forEach(function(b){b.onclick=function(){var id=b.dataset.d;CART[id]--;if(CART[id]<=0)delete CART[id];save()}});$$('#clines [data-u]').forEach(function(b){b.onclick=function(){CART[b.dataset.u]++;save()}})}
-  $('#cartBtn').onclick=function(){show('done',false);show('drawer',true)};$('#dbg').onclick=$('#dclose').onclick=function(){show('drawer',false)};
-
-
-  /* online payment (card / Mobile Money) */
-  var PAY=false;
-  function payNowItem(id){if(!(CART[id]>0)){CART[id]=1;MZ.track('AddToCart',{value:(prod(id)||{}).price||0,name:(prod(id)||{}).name||''})}save();show('done',false);show('drawer',true);var f=$('#oName');if(f)setTimeout(function(){try{f.focus()}catch(e){}},50)}
-  $('#lbuy').onclick=function(){show('done',false);show('drawer',true)};
-  $('#lclear').onclick=function(){CART={};save();flash('List cleared')};
-  function payCheck(){MZ.rpc('delivery_has_rates',{p_slug:slug}).then(function(r){HASR=r===true;if(!HASR){DELIV=false;var pk=document.querySelector('input[name=dm][value=pickup]');if(pk)pk.checked=true}else if(window.__goShip){window.__goShip=0;var rd=document.querySelector('input[name=dm][value=rider]');if(rd){rd.checked=true;DELIV=true;dlvQuote();var ad=$('#oAddr');if(ad)setTimeout(function(){try{ad.focus()}catch(e){}},300)}}dlvDraw()},function(){});MZ.rpc('store_pay_ready',{p_slug:slug}).then(function(r){PAY=r===true;draw();$('#payNow').hidden=!PAY;$('#payOr').hidden=!PAY;$('#waBtn').textContent=PAY?'Order on WhatsApp instead':'Place order';dlvDraw()},function(){})}
-  $('#payNow').onclick=function(){var f=$('#fOrder'),b=this,L=lines();if(!L.length)return;if(!f.reportValidity())return;
-    busy(b,true,'Opening payment...');note($('#oNoteBox'),'','');
-    try{sessionStorage.setItem('mzDel',DELIV?'1':'')}catch(e){}
-    MZ.fn('store-pay',{action:'init',slug:slug,name:$('#oName').value.trim(),phone:$('#oPhone').value.trim(),address:$('#oAddr').value.trim(),notes:$('#oNote').value.trim(),delivery:DELIV,vehicle:VSEL||'bike',items:L.map(function(l){return{product_id:l.p.id,qty:l.q}})}).then(function(r){
-      if(r&&r.ok&&r.url){MZ.track('InitiateCheckout',{value:grand()});location.href=r.url;return}
-      note($('#oNoteBox'),'err',(r&&r.error)||'Could not open the payment page. Please order on WhatsApp.');busy(b,false)
-    },function(){note($('#oNoteBox'),'err','Could not open the payment page. Please order on WhatsApp.');busy(b,false)})};
-  function payOpen(){var ref=new URLSearchParams(location.search).get('pay')||'';if(!/^MS[A-Z0-9]{6,40}$/.test(ref))return false;
-    show('drawer',true);show('fOrder',false);$('#done').innerHTML='<div class="msg">Opening your secure payment page...</div>';show('done',true);
-    MZ.fn('store-pay',{action:'open',reference:ref}).then(function(r){
-      if(r&&r.ok&&r.status==='paid'){$('#done').innerHTML='<div class="msg ok"><b>This order is already paid.</b> Thank you!</div>';return}
-      if(r&&r.ok&&r.url){location.href=r.url;return}
-      $('#done').innerHTML='<div class="msg err">'+esc((r&&r.error)||'This payment link could not be opened. Please ask the seller for a new one.')+'</div>'},function(){$('#done').innerHTML='<div class="msg err">Could not reach the server. Please try again.</div>'});return true}
-  function payReturn(){var ref=new URLSearchParams(location.search).get('ref')||'';if(!/^MS[A-Z0-9]{6,40}$/.test(ref))return;
-    try{history.replaceState(null,'',location.pathname+'?s='+encodeURIComponent(slug))}catch(e){}
-    show('drawer',true);show('fOrder',false);$('#done').innerHTML='<div class="msg">Checking your payment...</div>';show('done',true);
-    var tries=0;(function go(){MZ.fn('store-pay',{action:'verify',reference:ref}).then(function(r){
-      if(r&&r.ok&&r.status==='paid'){CART={};save();show('fOrder',false);$('#clines').innerHTML='';$('#ctotal').textContent='';
-        var w=STORE&&STORE.whatsapp?'<a class="btn primary" style="width:100%;justify-content:center;margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/'+MZ.phoneIntl(STORE.whatsapp)+'?text='+encodeURIComponent('Hello '+STORE.store_name+', I just paid online for order #'+r.order_id+' (ref '+ref+').')+'">Message the seller on WhatsApp</a>':'';
-        var isD=false;try{isD=sessionStorage.getItem('mzDel')==='1';sessionStorage.removeItem('mzDel')}catch(e){}
-        $('#done').innerHTML=isD?'<div class="msg ok"><b>Payment received. Order #'+esc(String(r.order_id))+'.</b> Your shipping request has been sent to the dispatch team. A rider will be assigned and will deliver to your address. Items and shipping are paid in one go, so there is nothing more to do.</div>':'<div class="msg ok"><b>Payment received. Order #'+esc(String(r.order_id))+'.</b> The seller will contact you about delivery.</div>'+w;MZ.track('Purchase',{});saveOffer({id:r.order_id,phone:'',name:'',ref:ref});return}
-      if(r&&(r.status==='pending'||r.status==='ongoing'||r.status==='processing'||r.status==='abandoned'||!r.status)&&tries++<4){setTimeout(go,3000);return}
-      $('#done').innerHTML='<div class="msg err">'+esc((r&&r.error)||'We could not confirm the payment yet.')+' If money left your account, message the seller with this reference: <b>'+esc(ref)+'</b></div>'}
-    ,function(){$('#done').innerHTML='<div class="msg err">We could not check the payment. If money left your account, message the seller with this reference: <b>'+esc(ref)+'</b></div>'})})()}
-
-  /* ---------- customer account: belongs to this shop only ---------- */
-  var ACC=null,AT='orders',AM='in',PEND=null;
-  var ST={'new':'Received',confirmed:'Confirmed',paid:'Paid',delivered:'Delivered',cancelled:'Cancelled'};
-  function waLink(t){return STORE&&STORE.whatsapp?'https://wa.me/'+MZ.phoneIntl(STORE.whatsapp)+'?text='+encodeURIComponent(t):''}
-  function firstName(n){return String(n||'').trim().split(/\s+/)[0]||''}
-  function accLabel(){var b=$('#accBtn');if(b){var t=ACC&&ACC.joined?(firstName(ACC.name)||'My account'):'Account';b.setAttribute('aria-label',t);b.title=t}}
-  var TT=null;
-  function lineItems(){return lines().map(function(l){return{product_id:String(l.p.id),name:l.p.name,qty:l.q,price:l.p.price}})}
-  function touchBase(){var g=function(i){var e=$(i);return e?String(e.value||'').trim():''};return{p_slug:slug,p_name:g('#oName'),p_phone:g('#oPhone'),p_email:g('#oEmail')}}
-  function touchNow(){var b=touchBase();if(!(b.p_phone.replace(/\D/g,'').length>=9)&&!/^\S+@\S+\.\S+$/.test(b.p_email))return;b.p_items=lineItems();b.p_marketing=null;MZ.rpc('shop_touch',b).catch(function(){})}
-  function touchSoon(){clearTimeout(TT);TT=setTimeout(touchNow,1800)}
-  function consentSend(){var c=$('#oOffers');if(!c||!c.checked)return;var b=touchBase();b.p_items=null;b.p_marketing=true;MZ.rpc('shop_touch',b).catch(function(){})}
-  function payDirect(P){var old=$('#pdBox');if(old)old.remove();if(!P)return;var r='';
+    function meta(k,v,attr){var e=H.querySelector('meta['+(attr||'name')+'="'+k+'"]');if(!e){e=document.createElement('meta');e.setAttribute(attr||'name',k);H.appendChild(e)}e.setAttribute('content',v)}
+    meta('robots','index,follow');meta('description',desc.slice(0,300));meta('og:title',nm,'property');meta('og:description',desc.slice(0,200),'property');meta('og:type','website','property');meta('og:url',u,'property');
+    if(ps[0]&&ps[0].photo)meta('og:image',ps[0].photo,'property');
+    var c=H.querySelector('link[rel=canonical]');if(!c){c=document.createElement('link');c.rel='canonical';H.appendChild(c)}c.href=u;
+    var cur={GH:'GHS',NG:'NGN',KE:'KES',ZA:'ZAR',UG:'UGX',TZ:'TZS',RW:'RWF'}[String(s.franchise_country||'GH').toUpperCase()]||'GHS';
+    var ld={'@context':'https://schema.org','@graph':[{'@type':'Store','@id':u+'#store','name':nm,'url':u,'areaServed':'Ghana','image':ps[0]&&ps[0].photo||undefined},
+      {'@type':'ItemList','name':nm+' products','itemListElement':ps.slice(0,50).map(function(p,i){return{'@type':'ListItem','position':i+1,'item':{'@type':'Product','name':p.name,'description':String(p.description||p.name).slice(0,300),'image':p.photo||undefined,'category':p.category||undefined,'offers':{'@type':'Offer','price':String(p.price),'priceCurrency':cur,'availability':'https://schema.org/InStock','url':u,'seller':{'@type':'Organization','name':nm}}}}})}]};
+    var o=$('seo-ld');if(o)o.remove();var sc=document.createElement('script');sc.type='application/ld+json';sc.id='seo-ld';sc.textContent=JSON.stringify(ld);H.appendChild(sc)}
+  /* a franchise shop that takes payment straight to its own account */
+  function payDirect(P){var old=$('pdBox');if(old)old.remove();if(!P)return;var r='';
     if(P.momo_number)r+='<div><b>Mobile Money'+(P.momo_network?' ('+esc(P.momo_network)+')':'')+':</b> '+esc(P.momo_number)+(P.momo_name?' &middot; '+esc(P.momo_name):'')+'</div>';
     if(P.bank_account_number)r+='<div><b>Bank:</b> '+esc(P.bank_name||'')+' &middot; '+esc(P.bank_account_name||'')+' &middot; '+esc(P.bank_account_number)+'</div>';
-    if(/^https:\/\//.test(P.pay_link||''))r+='<div><a class="btn primary" style="display:block;text-align:center;margin-top:6px" target="_blank" rel="noopener" href="'+esc(P.pay_link)+'">Open the shop payment page</a></div>';
-    if(!r)return;var d=document.createElement('div');d.id='pdBox';d.style.cssText='margin-top:14px;padding:12px;border:1.5px dashed #1F9D6B;border-radius:12px;font-size:14px;line-height:1.5;display:grid;gap:4px';
-    d.innerHTML='<b>Prefer to pay the shop directly?</b>'+r+(P.note?'<div style="color:#5b6b62">'+esc(P.note)+'</div>':'')+'<div style="color:#5b6b62">After you pay, send the proof of payment to the shop on WhatsApp.</div>';
-    var f=$('#fOrder');if(f&&f.parentNode)f.parentNode.insertBefore(d,f.nextSibling)}
-  function crmInit(){['#oName','#oPhone','#oEmail'].forEach(function(i){var e=$(i);if(e)e.addEventListener('input',touchSoon)});var f=$('#fOrder');if(f)f.addEventListener('submit',consentSend);var pn=$('#payNow');if(pn)pn.addEventListener('click',consentSend);
-    var u=new URLSearchParams(location.search).get('unsub')||'';if(/^[0-9a-f-]{36}$/i.test(u)){MZ.rpc('unsubscribe',{p_token:u}).then(function(){flash('Done. You will not get offers from this shop any more.')},function(){})}}
-  function accPrefill(){if(!ACC||!ACC.joined)return;var ad=ACC.addresses||[];
-    if(!$('#oName').value)$('#oName').value=ACC.name||'';if(!$('#oPhone').value)$('#oPhone').value=ACC.phone||'';if(!$('#oAddr').value&&ad[0])$('#oAddr').value=ad[0];
-    $('#savedAddr').innerHTML=ad.map(function(x){return'<option value="'+esc(x)+'">'}).join('')}
-  function accFetch(){if(!MZ.loggedIn()){ACC=null;accLabel();return Promise.resolve(null)}
-    return MZ.rpc('get_my_account',{p_slug:slug}).then(function(a){ACC=a;accLabel();accPrefill();return a},function(){ACC=null;accLabel();return null})}
-  function accOpen(){var h=$('#accHelp'),l=waLink('Hello '+(STORE?STORE.store_name:'')+', I need help.');h.hidden=!l;if(l)h.href=l;show('accDrawer',true);
-    if(MZ.loggedIn()){$('#accBody').innerHTML='<div class="empty">Loading...</div>';accFetch().then(accShow)}else accShow()}
+    if(/^https:\/\//.test(P.pay_link||''))r+='<div><a class="st-pdl" target="_blank" rel="noopener" href="'+esc(P.pay_link)+'">Open the shop payment page</a></div>';
+    if(!r)return;var d=document.createElement('div');d.id='pdBox';d.className='st-pd';
+    d.innerHTML='<b>Prefer to pay the shop directly?</b>'+r+(P.note?'<div class="m">'+esc(P.note)+'</div>':'')+'<div class="m">After you pay, send the proof of payment to the shop on WhatsApp.</div>';
+    var no=$('shipNo');no.parentNode.insertBefore(d,no.nextSibling)}
+
+  function begin(s,pay,fromCache){SHOP=s;brand(s);payDirect(s.pay_direct);
+    CFG={slug:slug,name:String(s.store_name||'Shop'),whatsapp:waNum(s.whatsapp),listKey:'mz-st-list-'+slug,store:true,canPay:!!pay,cleanUrl:cleanUrl(),track:true,
+      load:function(paint){PAINT=paint;paint(rows(s),!fromCache)}};API=MZShop.start(CFG);
+    /* a list saved by the old shop page comes along */
+    try{var old=JSON.parse(localStorage.getItem('mz-cart-'+slug)||'null');if(old){var n=[];Object.keys(old).forEach(function(id){var p=(s.products||[]).filter(function(x){return String(x.id)===id})[0];for(var k=0;p&&k<Number(old[id]||0)&&k<20;k++)n.push(p.name)});localStorage.removeItem('mz-cart-'+slug);if(n.length)API.add(n)}}catch(e){}
+    try{MZBell.auto({role:'buyer',anchor:'#mzAcct',slug:slug})}catch(e){}
+    accFetch();
+    if(location.hash==='#account'){try{history.replaceState(null,'',cleanUrl())}catch(e){}accOpen()}
+    if(!payOpen()&&Q.get('go')==='ship'){try{history.replaceState(null,'',cleanUrl())}catch(e){}setTimeout(function(){API.checkout()},300)}
+    var u=Q.get('unsub')||'';if(/^[0-9a-f-]{36}$/i.test(u))MZ.rpc('unsubscribe',{p_token:u}).then(function(){say('Done. You will not get offers from this shop any more.')},function(){})}
+  /* a payment link the seller sent on WhatsApp (?pay=...) */
+  function payOpen(){var ref=Q.get('pay')||'';if(!/^MS[A-Z0-9]{6,40}$/.test(ref))return false;
+    var sb=$('sbox'),dn=$('shipDone');['shipGate','shipMain','shipForm'].forEach(function(i){$(i).style.display='none'});dn.style.display='block';sb.classList.add('show');
+    dn.innerHTML='<h3>Opening your secure payment page...</h3><p>Please wait a moment.</p>';
+    MZ.fn('store-pay',{action:'open',reference:ref}).then(function(r){
+      if(r&&r.ok&&r.status==='paid'){dn.innerHTML='<h3>This order is already paid</h3><p>Thank you!</p>';return}
+      if(r&&r.ok&&r.url){location.href=r.url;return}
+      dn.innerHTML='<h3>This payment link did not open</h3><p>'+esc((r&&r.error)||'Please ask the seller for a new link.')+'</p>'},function(){dn.innerHTML='<h3>Could not reach the server</h3><p>Please check your internet and try again.</p>'});return true}
+
+  function load(sl){
+    if(!sl){state('No shop was chosen. Please check the link you were given.');return}
+    slug=sl;var K='mz-st-'+sl,c=null;try{c=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+    if(c&&c.s&&!c.s.inactive)begin(c.s,c.pay,true);
+    Promise.all([MZ.rpc('get_store',{p_slug:sl}),MZ.rpc('store_pay_ready',{p_slug:sl}).catch(function(){return false})]).then(function(r){var s=r[0],pay=r[1]===true;
+      if(!s){try{localStorage.removeItem(K)}catch(e){}if(!SHOP)state('We could not find this shop. It may have moved or been paused.');return}
+      try{localStorage.setItem(K,JSON.stringify({s:s,pay:pay}))}catch(e){}
+      if(s.inactive){var w=waNum(s.whatsapp);document.title=s.store_name+' | MOZLYT';$('stName').textContent=s.store_name;state('<b>'+esc(s.store_name)+'</b> is closed for now.<br>'+(w?'<a class="st-btn" target="_blank" rel="noopener" href="https://wa.me/'+w+'">Message the shop on WhatsApp</a>':'Please check back soon.'));return}
+      if(!SHOP){begin(s,pay,false);return}
+      if(JSON.stringify(s)!==JSON.stringify(SHOP)||CFG.canPay!==pay){SHOP=s;CFG.canPay=pay;brand(s);payDirect(s.pay_direct);if(PAINT)PAINT(rows(s),true)}
+    },function(){if(!SHOP)state('This shop did not load. Please check your internet and try again.')})}
+
+  function go(){
+    if(!window.MZ||!window.MZShop)return setTimeout(go,200);
+    /* a seller's own domain: find the shop from the web address, remembered for the next visit */
+    if(!slug&&!/(^|\.)mozlyt\.com$|github\.io$|^localhost$/.test(location.hostname)){
+      var DK='mz-dom-'+location.hostname,cached='';try{cached=localStorage.getItem(DK)||''}catch(e){}
+      var look=function(){return MZ.rpc('resolve_domain',{p_host:location.hostname.replace(/^www\./,'')}).then(function(r){return r||MZ.rpc('resolve_domain',{p_host:location.hostname})}).then(function(r){try{if(r)localStorage.setItem(DK,r);else localStorage.removeItem(DK)}catch(e){}return r})};
+      if(cached){load(cached);look().catch(function(){})}else look().then(load,function(){load('')})}
+    else load(slug)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+
+  /* ---------- customer account: belongs to this shop only ---------- */
+  var ST={'new':'Received',confirmed:'Confirmed',paid:'Paid',delivered:'Delivered',cancelled:'Cancelled'};
+  function first(n){return String(n||'').trim().split(/\s+/)[0]||''}
+  function busy(b,on,l){if(!b)return;b.disabled=on;if(on&&l){b.dataset.l=b.textContent;b.textContent=l}else if(!on&&b.dataset.l){b.textContent=b.dataset.l;delete b.dataset.l}}
+  function aNote(t,ty){var n=$('aNote');if(n)n.innerHTML=t?'<div class="st-msg '+(ty||'err')+'">'+esc(t)+'</div>':''}
+  function eye(){[].forEach.call(document.querySelectorAll('#accBody input[type=password]'),function(i){if(i.dataset.eye)return;i.dataset.eye='1';var w=document.createElement('span');w.style.cssText='position:relative;display:block';i.parentNode.insertBefore(w,i);w.appendChild(i);i.style.paddingRight='64px';var b=document.createElement('button');b.type='button';b.textContent='Show';b.className='st-eye';b.setAttribute('aria-label','Show password');b.onclick=function(){var h=i.type==='password';i.type=h?'text':'password';b.textContent=h?'Hide':'Show';b.setAttribute('aria-label',h?'Hide password':'Show password')};w.appendChild(b)})}
+  function prefill(){if(!ACC||!ACC.joined)return;var ad=ACC.addresses||[],f=function(i,v){var e=$(i);if(e&&!e.value&&v)e.value=v};f('sfName',ACC.name);f('sfPhone',ACC.phone);f('sfEmail',ACC.email);f('sfAddr',ad[0])}
+  function accFetch(){if(!MZ.loggedIn()){ACC=null;return Promise.resolve(null)}return MZ.rpc('get_my_account',{p_slug:slug}).then(function(a){ACC=a;prefill();return a},function(){ACC=null;return null})}
+  function accOpen(){if(!SHOP)return;var h=$('accHelp'),l=waLink('Hello '+SHOP.store_name+', I need help.');h.hidden=!l;if(l)h.href=l;$('accDrawer').hidden=false;document.body.classList.add('st-acc');
+    if(MZ.loggedIn()){$('accBody').innerHTML='<div class="st-empty">Loading...</div>';accFetch().then(accShow)}else accShow()}
+  function accClose(){$('accDrawer').hidden=true;document.body.classList.remove('st-acc')}
   function accShow(){if(!MZ.loggedIn()||!ACC)authView();else if(!ACC.joined)joinView();else mainView()}
-  function aNote(t,ty){note($('#aNote'),ty||'err',t)}
-  function authView(){var b=$('#accBody'),sn=esc(STORE?STORE.store_name:'this shop');$('#accTitle').textContent=AM==='up'?'Create your account':AM==='forgot'?'Reset password':'Sign in';
-    if(AM==='forgot'){b.innerHTML='<form id="aF" class="f"><p class="sub" style="margin:0 0 8px">Enter your email and we will send you a link to set a new password. After that, come back here and sign in.</p><label>Email<input id="aE" type="email" required autocomplete="email"></label><button class="btn primary" type="submit">Send the link</button></form><div id="aNote"></div><button class="alink" type="button" id="aBack">Back to sign in</button>';
-      $('#aBack').onclick=function(){AM='in';authView()};
-      $('#aF').onsubmit=function(e){e.preventDefault();var bt=$('button[type=submit]',this);busy(bt,true,'Sending...');MZ.recover($('#aE').value.trim()).then(function(){aNote('If that email has an account, a link is on its way. Check your inbox and spam.','ok')},function(er){aNote(er.message)}).then(function(){busy(bt,false)})};return}
-    if(AM==='up'){b.innerHTML='<p class="sub" style="margin:0 0 10px">Free. Keep your orders in one place and your delivery address ready for next time. This account is only for '+sn+'.</p><form id="aF" class="f"><label>Your name<input id="aN" required maxlength="80" autocomplete="name"></label><label>Phone / WhatsApp<input id="aP" type="tel" required maxlength="20" autocomplete="tel"></label><label>Email<input id="aE" type="email" required autocomplete="email"></label><label>Password (8 or more characters)<input id="aW" type="password" required minlength="8" autocomplete="new-password"></label><button class="btn primary" type="submit">Create my account</button></form><div id="aNote"></div><button class="alink" type="button" id="aSw">I already have an account</button>';
-      pwEye();$('#aSw').onclick=function(){AM='in';authView()};
-      $('#aF').onsubmit=function(e){e.preventDefault();var bt=$('button[type=submit]',this),nm=$('#aN').value.trim(),ph=$('#aP').value.trim();busy(bt,true,'Creating...');
-        MZ.signUp($('#aE').value.trim(),$('#aW').value,{kind:'customer',full_name:nm,phone:ph},'store.html').then(function(r){
+  function authView(){var b=$('accBody'),sn=esc(SHOP?SHOP.store_name:'this shop');$('accTitle').textContent=AM==='up'?'Create your account':AM==='forgot'?'Reset password':'Sign in';
+    if(AM==='forgot'){b.innerHTML='<form id="aF" class="st-f"><p class="st-sub">Enter your email and we will send you a link to set a new password. After that, come back here and sign in.</p><label>Email<input id="aE" type="email" required autocomplete="email"></label><button class="st-main" type="submit">Send the link</button></form><div id="aNote"></div><button class="st-link" type="button" id="aBack">Back to sign in</button>';
+      $('aBack').onclick=function(){AM='in';authView()};
+      $('aF').onsubmit=function(e){e.preventDefault();var bt=this.querySelector('button[type=submit]');busy(bt,true,'Sending...');MZ.recover($('aE').value.trim()).then(function(){aNote('If that email has an account, a link is on its way. Check your inbox and spam.','ok')},function(er){aNote(er.message)}).then(function(){busy(bt,false)})};return}
+    if(AM==='up'){b.innerHTML='<p class="st-sub">Free. Keep your orders in one place and your delivery address ready for next time. This account is only for '+sn+'.</p><form id="aF" class="st-f"><label>Your name<input id="aN" required maxlength="80" autocomplete="name"></label><label>Phone / WhatsApp<input id="aP" type="tel" required maxlength="20" autocomplete="tel"></label><label>Email<input id="aE" type="email" required autocomplete="email"></label><label>Password (8 or more characters)<input id="aW" type="password" required minlength="8" autocomplete="new-password"></label><button class="st-main" type="submit">Create my account</button></form><div id="aNote"></div><button class="st-link" type="button" id="aSw">I already have an account</button>';
+      eye();$('aSw').onclick=function(){AM='in';authView()};
+      $('aF').onsubmit=function(e){e.preventDefault();var bt=this.querySelector('button[type=submit]'),nm=$('aN').value.trim(),ph=$('aP').value.trim();busy(bt,true,'Creating...');
+        MZ.signUp($('aE').value.trim(),$('aW').value,{kind:'customer',full_name:nm,phone:ph},'store.html').then(function(r){
           if(!r||!r.confirmed){aNote('That email already has an account. Please sign in instead.');AM='in';setTimeout(authView,1800);return}
           return afterAuth(nm,ph)}).catch(function(er){aNote(er.message)}).then(function(){busy(bt,false)})};return}
-    b.innerHTML='<form id="aF" class="f"><label>Email<input id="aE" type="email" required autocomplete="email"></label><label>Password<input id="aW" type="password" required autocomplete="current-password"></label><button class="btn primary" type="submit">Sign in</button></form><div id="aNote"></div><div style="display:flex;justify-content:space-between;flex-wrap:wrap"><button class="alink" type="button" id="aSw">Create a free account</button><button class="alink" type="button" id="aFg">Forgot password?</button></div>';
-    pwEye();$('#aSw').onclick=function(){AM='up';authView()};$('#aFg').onclick=function(){AM='forgot';authView()};
-    $('#aF').onsubmit=function(e){e.preventDefault();var bt=$('button[type=submit]',this);busy(bt,true,'Signing in...');
-      MZ.signIn($('#aE').value.trim(),$('#aW').value).then(function(){return afterAuth('','')}).catch(function(er){aNote(er.message)}).then(function(){busy(bt,false)})}}
-  function afterAuth(nm,ph){var p=PEND;PEND=null;
-    var c=p?MZ.rpc('claim_order',{p_slug:slug,p_order_id:p.id,p_phone:p.phone||ph||'',p_ref:p.ref||''}).catch(function(){}):Promise.resolve();
-    return c.then(function(){return nm||ph?MZ.rpc('join_shop',{p_slug:slug,p_name:nm,p_phone:ph}):null}).then(accFetch).then(accShow)}
-  function joinView(){var u=MZ.user()||{};$('#accTitle').textContent='Join '+(STORE?STORE.store_name:'this shop');
-    $('#accBody').innerHTML='<p class="sub" style="margin:0 0 10px">You are signed in as <b>'+esc(u.email||ACC.email||'')+'</b>. Add your details to start keeping your orders here.</p><form id="aF" class="f"><label>Your name<input id="aN" required maxlength="80" autocomplete="name"></label><label>Phone / WhatsApp<input id="aP" type="tel" required maxlength="20" autocomplete="tel"></label><button class="btn primary" type="submit">Join this shop</button></form><div id="aNote"></div><button class="alink" type="button" id="aOut">Not you? Sign out</button>';
-    $('#aOut').onclick=accOut;
-    $('#aF').onsubmit=function(e){e.preventDefault();var bt=$('button[type=submit]',this);busy(bt,true,'Saving...');MZ.rpc('join_shop',{p_slug:slug,p_name:$('#aN').value.trim(),p_phone:$('#aP').value.trim()}).then(accFetch).then(accShow).catch(function(er){aNote(er.message)}).then(function(){busy(bt,false)})}}
-  function accOut(){MZ.signOut().then(function(){ACC=null;AM='in';accLabel();$('#savedAddr').innerHTML='';authView()})}
+    b.innerHTML='<form id="aF" class="st-f"><label>Email<input id="aE" type="email" required autocomplete="email"></label><label>Password<input id="aW" type="password" required autocomplete="current-password"></label><button class="st-main" type="submit">Sign in</button></form><div id="aNote"></div><div class="st-row"><button class="st-link" type="button" id="aSw">Create a free account</button><button class="st-link" type="button" id="aFg">Forgot password?</button></div>';
+    eye();$('aSw').onclick=function(){AM='up';authView()};$('aFg').onclick=function(){AM='forgot';authView()};
+    $('aF').onsubmit=function(e){e.preventDefault();var bt=this.querySelector('button[type=submit]');busy(bt,true,'Signing in...');
+      MZ.signIn($('aE').value.trim(),$('aW').value).then(function(){return afterAuth('','')}).catch(function(er){aNote(er.message)}).then(function(){busy(bt,false)})}}
+  function afterAuth(nm,ph){return(nm||ph?MZ.rpc('join_shop',{p_slug:slug,p_name:nm,p_phone:ph}):Promise.resolve()).then(accFetch).then(accShow)}
+  function joinView(){var u=MZ.user()||{};$('accTitle').textContent='Join '+(SHOP?SHOP.store_name:'this shop');
+    $('accBody').innerHTML='<p class="st-sub">You are signed in as <b>'+esc(u.email||ACC.email||'')+'</b>. Add your details to start keeping your orders here.</p><form id="aF" class="st-f"><label>Your name<input id="aN" required maxlength="80" autocomplete="name"></label><label>Phone / WhatsApp<input id="aP" type="tel" required maxlength="20" autocomplete="tel"></label><button class="st-main" type="submit">Join this shop</button></form><div id="aNote"></div><button class="st-link" type="button" id="aOut">Not you? Sign out</button>';
+    $('aOut').onclick=accOut;
+    $('aF').onsubmit=function(e){e.preventDefault();var bt=this.querySelector('button[type=submit]');busy(bt,true,'Saving...');MZ.rpc('join_shop',{p_slug:slug,p_name:$('aN').value.trim(),p_phone:$('aP').value.trim()}).then(accFetch).then(accShow).catch(function(er){aNote(er.message)}).then(function(){busy(bt,false)})}}
+  function accOut(){MZ.signOut().then(function(){ACC=null;AM='in';authView()})}
   function itemsTxt(o){return(o.items||[]).map(function(i){return esc((i.qty||1)+' x '+i.name)}).join(', ')}
-  function mainView(){var a=ACC;$('#accTitle').textContent='Hi, '+(firstName(a.name)||'there');
-    $('#accBody').innerHTML='<div class="atabs"><button type="button" data-a="orders">My orders</button><button type="button" data-a="me">My details</button><button type="button" data-a="help">Help</button></div><div id="aPane"></div>';
-    $$('#accBody .atabs button').forEach(function(b){b.classList.toggle('on',b.dataset.a===AT);b.onclick=function(){AT=b.dataset.a;mainView()}});
-    var p=$('#aPane');
-    if(AT==='orders'){p.innerHTML=(a.orders||[]).map(function(o){return'<div class="aord"><div class="h"><b>Order #'+o.id+'</b><span class="tag'+(o.status==='cancelled'?' bad':o.status==='new'?' warn':'')+'">'+esc(ST[o.status]||o.status||'Received')+'</span></div><div class="m">'+MZ.when(o.created_at)+(o.paid?' &middot; Paid online':'')+'</div><div>'+itemsTxt(o)+'</div>'+(o.total!=null?'<div><b>'+MZ.money(o.total)+'</b></div>':'')+'<div class="acts"><button class="b2" type="button" data-b="'+o.id+'">Buy again</button><a class="b2 ghost" target="_blank" rel="noopener" href="'+esc(waLink('Hello '+STORE.store_name+', I have a question about my order #'+o.id+'.'))+'">Ask about this order</a></div></div>'}).join('')||'<div class="empty">No orders yet. When you order from this shop, it will show up here.</div>';
-      $$('#aPane [data-b]').forEach(function(b){b.onclick=function(){var o=(a.orders||[]).filter(function(x){return String(x.id)===b.dataset.b})[0],n=0;if(!o)return;
-        (o.items||[]).forEach(function(i){var pr=prod(i.product_id);if(pr&&!pr.sold_out&&pr.price!=null){CART[pr.id]=(CART[pr.id]||0)+Number(i.qty||1);n++}});
-        if(!n){flash('Those items are not available right now');return}save();show('accDrawer',false);show('done',false);show('drawer',true);flash('Added to your cart')}})}
+  function mainView(){var a=ACC;$('accTitle').textContent='Hi, '+(first(a.name)||'there');
+    $('accBody').innerHTML='<div class="st-tabs"><button type="button" data-a="orders">My orders</button><button type="button" data-a="me">My details</button><button type="button" data-a="help">Help</button></div><div id="aPane"></div>';
+    [].forEach.call(document.querySelectorAll('#accBody .st-tabs button'),function(b){b.classList.toggle('on',b.dataset.a===AT);b.onclick=function(){AT=b.dataset.a;mainView()}});
+    var p=$('aPane');
+    if(AT==='orders'){p.innerHTML=(a.orders||[]).map(function(o){return'<div class="st-ord"><div class="h"><b>Order #'+esc(o.id)+'</b><span class="st-tag'+(o.status==='cancelled'?' bad':'')+'">'+esc(ST[o.status]||o.status||'Received')+'</span></div><div class="m">'+MZ.when(o.created_at)+(o.paid?' &middot; Paid online':'')+'</div><div>'+itemsTxt(o)+'</div>'+(o.total!=null?'<div><b>'+MZ.money(o.total)+'</b></div>':'')+'<div class="acts"><button class="st-sec" type="button" data-b="'+esc(o.id)+'">Buy again</button><a class="st-third" target="_blank" rel="noopener" href="'+esc(waLink('Hello '+SHOP.store_name+', I have a question about my order #'+o.id+'.'))+'">Ask about this order</a></div></div>'}).join('')||'<div class="st-empty">No orders yet. When you order from this shop, it will show up here.</div>';
+      [].forEach.call(p.querySelectorAll('[data-b]'),function(b){b.onclick=function(){var o=(a.orders||[]).filter(function(x){return String(x.id)===b.dataset.b})[0],n=[];if(!o)return;
+        (o.items||[]).forEach(function(i){var pr=(SHOP.products||[]).filter(function(x){return String(x.id)===String(i.product_id)})[0];if(pr&&!pr.sold_out)for(var k=0;k<Number(i.qty||1)&&k<20;k++)n.push(pr.name)});
+        if(!n.length){say('Those items are not available right now');return}API.add(n);accClose();API.cart()}})}
     else if(AT==='me'){var ad=(a.addresses||[]).slice(0,5);if(!ad.length)ad=[''];
-      p.innerHTML='<form id="aF" class="f"><label>Name<input id="aN" required maxlength="80" value="'+esc(a.name)+'"></label><label>Phone / WhatsApp<input id="aP" type="tel" required maxlength="20" value="'+esc(a.phone)+'"></label><label>Email<input value="'+esc(a.email||'')+'" disabled></label><div id="aAd"></div><label class="mk"><input type="checkbox" id="aMk"'+(a.marketing_ok?' checked':'')+'><span>Send me offers and updates from this shop</span></label><button class="alink" type="button" id="aAdd">+ Add another address</button><button class="btn primary" type="submit">Save my details</button></form><div id="aNote"></div><button class="alink" type="button" id="aOut">Sign out</button>';
-      var drawAd=function(){$('#aAd').innerHTML=ad.map(function(x,i){return'<label>Delivery address '+(i+1)+'<input class="aad" maxlength="200" placeholder="e.g. East Legon, near the mall" value="'+esc(x)+'"></label>'}).join('');$('#aAdd').hidden=ad.length>=5;$$('.aad').forEach(function(inp,i){inp.oninput=function(){ad[i]=inp.value}})};drawAd();
-      $('#aMk').onchange=function(){var v=this.checked;MZ.rpc('set_my_marketing',{p_slug:slug,p_ok:v}).then(function(){if(ACC)ACC.marketing_ok=v;flash(v?'You will get offers from this shop':'You will not get offers any more')},function(er){flash(er.message)})};$('#aAdd').onclick=function(){ad.push('');drawAd();var l=$$('.aad');l[l.length-1].focus()};$('#aOut').onclick=accOut;
-      $('#aF').onsubmit=function(e){e.preventDefault();var bt=$('button[type=submit]',this);busy(bt,true,'Saving...');
-        MZ.rpc('save_my_account',{p_slug:slug,p_name:$('#aN').value.trim(),p_phone:$('#aP').value.trim(),p_addresses:ad.filter(function(x){return String(x).trim()})}).then(accFetch).then(function(){flash('Saved');mainView()}).catch(function(er){aNote(er.message)}).then(function(){busy(bt,false)})}}
-    else{var l=waLink('Hello '+STORE.store_name+', I need help.');
-      p.innerHTML='<div class="aord"><b>Talk to '+esc(STORE.store_name)+'</b><div class="m">Questions about an order, delivery or a product? Message the shop owner directly on WhatsApp.</div>'+(l?'<a class="btn primary" style="justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="'+esc(l)+'">Chat on WhatsApp</a>':'<div class="m">This shop has no WhatsApp number yet.</div>')+'</div>'}}
-  $('#accBtn').onclick=accOpen;$('#accBg').onclick=$('#accClose').onclick=function(){show('accDrawer',false)};
-
-  /* after an order: offer to keep it in an account (or save it straight away when signed in) */
-  function saveOffer(ctx){var host=$('#done');if(!host)return;var old=$('#saveBox');if(old)old.remove();var box=document.createElement('div');box.id='saveBox';box.style.marginTop='12px';host.appendChild(box);
-    var okMsg=function(){box.innerHTML='<div class="msg ok">Saved to your account. You can see this order any time under <b>Account</b>.</div>'};
-    if(MZ.loggedIn()){MZ.rpc('claim_order',{p_slug:slug,p_order_id:ctx.id,p_phone:ctx.phone||'',p_ref:ctx.ref||''}).catch(function(){}).then(function(){return MZ.rpc('join_shop',{p_slug:slug,p_name:ctx.name||'',p_phone:ctx.phone||''})}).then(accFetch).then(function(a){if(a&&a.joined)okMsg();else box.innerHTML=''},function(){box.innerHTML=''});return}
-    box.innerHTML='<div class="aord"><b>Save this order to an account</b><div class="m">Free. Track your orders and keep your delivery address ready for next time.</div><form id="svF" class="f"><label>Your name<input id="svN" required maxlength="80" value="'+esc(ctx.name||'')+'"></label><label>Email<input id="svE" type="email" required autocomplete="email"></label><label>Password (8 or more characters)<input id="svP" type="password" required minlength="8" autocomplete="new-password"></label><button class="btn primary" type="submit">Create my account</button></form><div id="svNote"></div><button class="alink" type="button" id="svIn">I already have an account</button></div>';pwEye();
-    $('#svIn').onclick=function(){PEND={id:ctx.id,phone:ctx.phone,ref:ctx.ref};AM='in';show('drawer',false);accOpen()};
-    $('#svF').onsubmit=function(e){e.preventDefault();var bt=$('button[type=submit]',this),nm=$('#svN').value.trim();busy(bt,true,'Creating...');
-      MZ.signUp($('#svE').value.trim(),$('#svP').value,{kind:'customer',full_name:nm,phone:ctx.phone||''},'store.html').then(function(r){
-        if(!r||!r.confirmed){note($('#svNote'),'err','That email already has an account. Tap "I already have an account" below.');return}
-        PEND={id:ctx.id,phone:ctx.phone,ref:ctx.ref};return afterAuth(nm,ctx.phone||'').then(function(){show('accDrawer',false);okMsg()})}).catch(function(er){note($('#svNote'),'err',er.message)}).then(function(){busy(bt,false)})}}
-
-  $('#fOrder').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this),L=lines();if(!L.length)return;
-    busy(b,true,'Sending...');note($('#oNoteBox'),'','');
-    MZ.rpc('place_store_order',{p_slug:slug,p_name:$('#oName').value.trim(),p_phone:$('#oPhone').value.trim(),p_address:$('#oAddr').value.trim(),p_notes:$('#oNote').value.trim(),p_delivery:DELIV,p_vehicle:VSEL||'bike',p_items:L.map(function(l){return{product_id:l.p.id,qty:l.q}})}).then(function(id){
-      var txt='Hello '+STORE.store_name+', I just placed order #'+id+':\n'+L.map(function(l){return l.q+' x '+l.p.name+' ('+MZ.money(l.p.price*l.q)+')'}).join('\n')+(DELIV&&DQ&&DQ.ok?'\nDelivery by rider ('+DQ.weight+' kg): '+MZ.money(DQ.fee):'')+'\nTotal: '+MZ.money(grand())+'\nName: '+$('#oName').value.trim()+'\nDelivery: '+($('#oAddr').value.trim()||'to be agreed');
-      var url='https://wa.me/'+MZ.phoneIntl(STORE.whatsapp)+'?text='+encodeURIComponent(txt);
-      var svName=$('#oName').value.trim(),svPhone=$('#oPhone').value.trim();
-      MZ.track('Purchase',{value:grand()});CART={};DELIV=false;DQ=null;save();show('fOrder',false);$('#clines').innerHTML='';$('#ctotal').textContent='';
-      $('#done').innerHTML='<div class="msg ok"><b>Order #'+id+' received.</b> The seller will confirm with you shortly.</div><a class="btn primary" style="width:100%;justify-content:center" target="_blank" rel="noopener" href="'+url+'">Send the details on WhatsApp</a>';show('done',true);saveOffer({id:id,phone:svPhone,name:svName,ref:''});
-    },function(er){note($('#oNoteBox'),'err',/not available/i.test(er.message)?'One of the items is no longer available. Please remove it and try again.':er.message)}).then(function(){busy(b,false)})};
+      p.innerHTML='<form id="aF" class="st-f"><label>Name<input id="aN" required maxlength="80" value="'+esc(a.name)+'"></label><label>Phone / WhatsApp<input id="aP" type="tel" required maxlength="20" value="'+esc(a.phone)+'"></label><label>Email<input value="'+esc(a.email||'')+'" disabled></label><div id="aAd"></div><label class="st-chk"><input type="checkbox" id="aMk"'+(a.marketing_ok?' checked':'')+'><span>Send me offers and updates from this shop</span></label><button class="st-link" type="button" id="aAdd">+ Add another address</button><button class="st-main" type="submit">Save my details</button></form><div id="aNote"></div><button class="st-link" type="button" id="aOut">Sign out</button>';
+      var drawAd=function(){$('aAd').innerHTML=ad.map(function(x,i){return'<label>Delivery address '+(i+1)+'<input class="aad" maxlength="200" placeholder="e.g. East Legon, near the mall" value="'+esc(x)+'"></label>'}).join('');$('aAdd').hidden=ad.length>=5;[].forEach.call(document.querySelectorAll('.aad'),function(inp,i){inp.oninput=function(){ad[i]=inp.value}})};drawAd();
+      $('aMk').onchange=function(){var v=this.checked;MZ.rpc('set_my_marketing',{p_slug:slug,p_ok:v}).then(function(){if(ACC)ACC.marketing_ok=v;say(v?'You will get offers from this shop':'You will not get offers any more')},function(er){say(er.message)})};$('aAdd').onclick=function(){ad.push('');drawAd();var l=document.querySelectorAll('.aad');l[l.length-1].focus()};$('aOut').onclick=accOut;
+      $('aF').onsubmit=function(e){e.preventDefault();var bt=this.querySelector('button[type=submit]');busy(bt,true,'Saving...');
+        MZ.rpc('save_my_account',{p_slug:slug,p_name:$('aN').value.trim(),p_phone:$('aP').value.trim(),p_addresses:ad.filter(function(x){return String(x).trim()})}).then(accFetch).then(function(){say('Saved');mainView()}).catch(function(er){aNote(er.message)}).then(function(){busy(bt,false)})}}
+    else{var l=waLink('Hello '+SHOP.store_name+', I need help.');
+      p.innerHTML='<div class="st-ord"><b>Talk to '+esc(SHOP.store_name)+'</b><div class="m">Questions about an order, delivery or a product? Message the shop owner directly on WhatsApp.</div>'+(l?'<a class="st-main" target="_blank" rel="noopener" href="'+esc(l)+'">Chat on WhatsApp</a>':'<div class="m">This shop has no WhatsApp number yet.</div>')+'</div>'}}
+  document.addEventListener('DOMContentLoaded',function(){var b=$('mzAcct');if(b)b.onclick=accOpen;var n=$('bnAcct');if(n)n.onclick=accOpen;$('accBg').onclick=$('accClose').onclick=accClose;document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('accDrawer').hidden)accClose()})});
 })();
 </script>
-<script src="/js/mz-bell.js"></script><script>MZBell.auto({role:"buyer",anchor:"#accBtn",slug:(new URLSearchParams(location.search).get("s")||"").toLowerCase()})</script>
-</body></html>
+<script src="/js/mz-bell.js"></script>
+</body>
+</html>
