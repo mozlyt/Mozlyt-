@@ -403,26 +403,30 @@ html body .mz-nav .mz-btn{display:block;text-align:center;margin-top:12px;paddin
 <main class="dash"><div class="wrap">
 
 <!-- ========== LOGIN / SIGN UP ========== -->
-<section id="authView" class="authcard" hidden>
-  <h1 id="authTitle">MOZLYT seller account</h1>
-  <p class="sub" id="authSub">Open your own online store. Sign up with your email and start with a free trial.</p>
-  <div class="card2">
-    <div class="tabs" role="tablist"><button type="button" id="tLogin" class="on">Log in</button><button type="button" id="tSign">Create account</button></div>
+<section id="authView" class="fa-wrap" hidden>
+  <div id="frAuth" class="fa-card">
+    <div class="fa-brand"><img src="img/logo-light.png" alt="" width="34" height="34"><span class="fa-word">MOZ<i>LYT</i></span><span class="fa-tag">SELLER</span></div>
+    <h1 class="fa-h" id="authTitle">Welcome back.</h1>
+    <p class="fa-p" id="authSub"></p>
+    <div class="fa-tabs" id="faTabs" role="tablist"><button type="button" id="tLogin" class="on">Log in</button><button type="button" id="tSign">Create account</button></div>
     <div id="authNote"></div>
 
-    <form id="fLogin" class="f">
-      <label>Email<input type="email" id="lEmail" autocomplete="email" required></label>
-      <label>Password<input type="password" id="lPass" autocomplete="current-password" required></label>
-      <button class="btn primary" type="submit">Log in</button>
-      <button class="linkbtn" type="button" id="goForgot">Forgot your password?</button>
-    </form>
+    <div class="fa-pane" data-p="fLogin">
+      <form id="fLogin" class="fa-f">
+        <label>Email<input type="email" id="lEmail" autocomplete="username" required></label>
+        <label>Password<input type="password" id="lPass" autocomplete="current-password" required></label>
+        <button class="fa-go" type="submit">Log in</button>
+      </form>
+      <div class="fa-small"><button type="button" id="goForgot">Forgot password?</button><button type="button" id="goCode">I have a reset code</button><button type="button" class="fa-inst" hidden>Install the app</button></div>
+    </div>
 
-    <form id="fSign" class="f" hidden>
+    <div class="fa-pane" data-p="fSign" hidden>
+      <form id="fSign" class="fa-f">
       <div class="paths" id="kindPick" style="margin-bottom:4px"><label class="pathc on" id="kShop"><input type="radio" name="kind" value="shop" checked style="display:none"><b>Take a shop</b><span>Sell online with a free trial. Training is included.</span></label><label class="pathc" id="kTrain"><input type="radio" name="kind" value="trainee" style="display:none"><b>Training only</b><span>Sign up and learn the lessons. No shop. From GH&#8373;100, paid once.</span></label><label class="pathc" id="kFran" style="display:none"><input type="radio" name="kind" value="franchise" style="display:none"><b>Franchise</b><span>Open a MOZLYT branch in your city or country.</span></label></div>
-      <div id="acctFields" class="f">
+      <div id="acctFields" class="fa-f">
       <label>Your full name<input id="sName" autocomplete="name" required maxlength="80"></label>
       <label>WhatsApp number<input id="sPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 024 123 4567" required maxlength="20"><small id="phHint">Customers from your store will message this number.</small></label>
-      <div id="shopFields" class="f">
+      <div id="shopFields" class="fa-f">
       <label>Store name<input id="sStore" placeholder="e.g. Ama's Wellness" maxlength="60"></label>
       <label>Store link<input id="sSlug" placeholder="ama-wellness" maxlength="30" autocapitalize="none" autocomplete="off"><small id="slugHint">Your link will be mozlyt.com/store.html?s=<b>your-name</b></small></label>
       </div>
@@ -433,21 +437,37 @@ html body .mz-nav .mz-btn{display:block;text-align:center;margin-top:12px;paddin
           <p class="sub" style="margin:6px 0 10px">A franchise is your own MOZLYT branch. After you create your account, we ask you to upload the documents below and agree to the franchise terms. Nothing is charged now.</p><b style="display:block;margin:8px 0 4px">What you will need to upload</b><ul class="sub" style="margin:0 0 12px;padding-left:18px;display:grid;gap:4px"><li><b>Required:</b> your ID card (Ghana Card, passport or driver's licence), photo or PDF</li><li><i>Optional:</i> your certificate (business management, marketing or a business registration), photo or PDF</li></ul><b style="display:block;margin:8px 0 4px">What you get</b><ul class="sub" style="margin:0;padding-left:18px;display:grid;gap:4px"><li>Your own dashboard, under MOZLYT</li><li>Recruit sellers and trainees with your own link</li><li>Their payments come to you, not to MOZLYT</li><li>Set the prices your recruits pay and sell at</li><li>Pause or activate your recruits if payment is late</li><li>The full shop, every lesson and every skill</li><li>Best wholesale prices from MOZLYT</li><li>You pay MOZLYT only the agreed amount, monthly or yearly</li></ul></div>
         <small><b>How it works.</b> 1. Create your account. 2. Upload your ID (a certificate is optional) and agree to the terms. 3. Wait to be approved. 4. We email you a link to pay the platform fee. 5. Pay the product deposit and we ship your products. 6. Your dashboard opens: set your prices and start selling.</small>
       </div>
-      <p class="sub" style="margin:0;font-size:14px"><span id="kindNote">Start with a free trial. After that, keep your store open with a monthly or yearly plan.</span></p><button class="btn primary" type="submit" id="subBtn">Create my account</button>
-      <small>By signing up you agree to sell honestly and deliver what customers order.</small>
+      <p class="fa-fine"><span id="kindNote">Start with a free trial. After that, keep your store open with a monthly or yearly plan.</span></p><button class="fa-go" type="submit" id="subBtn">Create my account</button>
+      <p class="fa-fine">By signing up you agree to sell honestly and deliver what customers order.</p>
           </div>
     </form>
+      <div class="fa-small"><button type="button" data-back="fLogin">Already have an account? Log in</button></div>
+    </div>
 
-    <form id="fForgot" class="f" hidden>
-      <label>Email<input type="email" id="fEmail" autocomplete="email" required></label>
-      <button class="btn primary" type="submit">Send me a reset link</button>
-      <button class="linkbtn" type="button" id="backLogin">Back to log in</button>
-    </form>
+    <div class="fa-pane" data-p="fForgot" hidden>
+      <form id="fForgot" class="fa-f">
+        <label>Email<input type="email" id="fEmail" autocomplete="username" required></label>
+        <button class="fa-go" type="submit">Send me a code</button>
+      </form>
+      <div class="fa-small"><button type="button" data-back="fCode">I have a reset code</button><button type="button" id="backLogin">Back to log in</button></div>
+    </div>
 
-    <form id="fReset" class="f" hidden>
-      <label>New password<input type="password" id="rPass" autocomplete="new-password" minlength="8" required></label>
-      <button class="btn primary" type="submit">Save new password</button>
-    </form>
+    <div class="fa-pane" data-p="fCode" hidden>
+      <form id="fCode" class="fa-f">
+        <label>Email<input type="email" id="cdEmail" autocomplete="username" required></label>
+        <label>Reset code<input id="cdCode" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required></label>
+        <button class="fa-go" type="submit">Continue</button>
+      </form>
+      <div class="fa-small"><button type="button" data-back="fLogin">Back to log in</button></div>
+    </div>
+
+    <div class="fa-pane" data-p="fReset" hidden>
+      <form id="fReset" class="fa-f">
+        <label>New password<input type="password" id="rPass" autocomplete="new-password" minlength="8" required><small>At least 8 characters.</small></label>
+        <label>Type it again<input type="password" id="rAgain" autocomplete="new-password" minlength="8" required></label>
+        <button class="fa-go" type="submit">Save new password</button>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -722,9 +742,13 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
   var authNote=$('#authNote'), dashNote=$('#dashNote');
 
   function pickTier(){if(KIND!=='shop')return'';var v='';try{v=PICK||localStorage.getItem('mz-item')||''}catch(e){}return /^tier:(standard|plus|premium)$/.test(v)?v.slice(5):''}
-  function view(name){['fLogin','fSign','fForgot','fReset'].forEach(function(i){show(i,i===name)});$('#tLogin').classList.toggle('on',name==='fLogin');$('#tSign').classList.toggle('on',name==='fSign');$('#authNote').innerHTML=''}
+  var SIGNT=['Open your shop.','Sign up and start with a free trial.'],HEADS={fLogin:['Welcome back.',''],fForgot:['Forgot your password?','Type your email. We send you a 6-digit code and a link to choose a new password.'],fCode:['Enter your reset code.','Open the email from MOZLYT, type the code here, then choose a new password.'],fReset:['Choose a new password.','']};
+  function view(name){$$('#frAuth .fa-pane').forEach(function(x){x.hidden=x.dataset.p!==name});$('#tLogin').classList.toggle('on',name==='fLogin');$('#tSign').classList.toggle('on',name==='fSign');$('#faTabs').hidden=!(name==='fLogin'||name==='fSign');
+    var hd=name==='fSign'?SIGNT:(HEADS[name]||HEADS.fLogin);$('#authTitle').textContent=hd[0];$('#authSub').textContent=hd[1];$('#authNote').innerHTML='';try{pwEye()}catch(e){}}
   $('#tLogin').onclick=function(){view('fLogin')};$('#tSign').onclick=function(){view('fSign')};
-  $('#goForgot').onclick=function(){view('fForgot')};$('#backLogin').onclick=function(){view('fLogin')};
+  $('#goForgot').onclick=function(){$('#fEmail').value=$('#lEmail').value;view('fForgot')};$('#backLogin').onclick=function(){view('fLogin')};
+  $('#goCode').onclick=function(){$('#cdEmail').value=$('#lEmail').value;view('fCode')};
+  $$('#frAuth [data-back]').forEach(function(x){x.onclick=function(){if(x.dataset.back==='fCode')$('#cdEmail').value=$('#fEmail').value;view(x.dataset.back)}});
 
   /* ----- link preview + availability ----- */
   function slugify(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30)}
@@ -737,7 +761,7 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
 
   /* ----- auth actions ----- */
   $('#fLogin').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this);busy(b,true,'Logging in...');note(authNote,'','');
-    MZ.signIn($('#lEmail').value.trim(),$('#lPass').value).then(boot,function(er){note(authNote,'err',er.message)}).then(function(){busy(b,false)})};
+    MZ.signIn($('#lEmail').value.trim(),$('#lPass').value).then(boot,function(er){note(authNote,'err',/invalid/i.test(er.message||'')?'That email and password do not match. Try again, or tap Forgot password?':er.message)}).then(function(){busy(b,false)})};
   $('#fSign').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this);var ph=$('#sPhone').value.replace(/[^\d+]/g,'');
     if(ph.replace(/\D/g,'').length<9){note(authNote,'err','Please enter a valid WhatsApp number.');return}
     busy(b,true,'Creating...');note(authNote,'','');
@@ -746,8 +770,10 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
       if(r.confirmed){boot()}else{view('fLogin');$('#lEmail').value=$('#sEmail').value;note(authNote,'err','This email already has a MOZLYT account, and it was created with a different password. Log in with that password, or tap Forgot your password to choose a new one.')}
     },function(er){note(authNote,'err',er.message)}).then(function(){busy(b,false)})};
   $('#fForgot').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this);busy(b,true,'Sending...');
-    MZ.recover($('#fEmail').value.trim()).then(function(){note(authNote,'ok','If that email has an account, a reset link is on its way.')},function(er){note(authNote,'err',er.message)}).then(function(){busy(b,false)})};
-  $('#fReset').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this);busy(b,true,'Saving...');
+    var em=$('#fEmail').value.trim();MZ.recover(em).then(function(){$('#cdEmail').value=em;view('fCode');note(authNote,'ok','If that email has a MOZLYT account, a code is on its way. Check your inbox and spam.')},function(er){note(authNote,'err',er.message)}).then(function(){busy(b,false)})};
+  $('#fCode').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this),t=($('#cdCode').value||'').replace(/\D/g,'');if(t.length<6){note(authNote,'err','Type the whole code from the email.');return}busy(b,true,'Checking...');
+    MZ.verifyCode($('#cdEmail').value.trim(),t).then(function(){$('#cdCode').value='';view('fReset')},function(){note(authNote,'err','That code did not work. It may be mistyped, used already or expired. Tap Back to log in, then Forgot password? for a new one.')}).then(function(){busy(b,false)})};
+  $('#fReset').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this);if($('#rPass').value!==$('#rAgain').value){note(authNote,'err','The two passwords do not match.');return}busy(b,true,'Saving...');
     MZ.updatePassword($('#rPass').value).then(function(){flash('Password saved');boot()},function(er){note(authNote,'err',er.message)}).then(function(){busy(b,false)})};
   $('#btnOut').onclick=function(){MZ.signOut().then(function(){ME=null;show('dashView',false);show('authView',true);view('fLogin')})};
 
@@ -801,7 +827,7 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
   /* franchise sign-up and verification now live on franchise.html (31 Dec 2026); only the fee payment after approval stays here */
   try{if(new URLSearchParams(location.search).get('kind')==='franchise'&&!MZ.loggedIn()){location.replace('franchise.html?signup=1')}}catch(e){}
   try{var qk=new URLSearchParams(location.search).get('kind');if(qk==='trainee'||qk==='shop'||qk==='franchise'){try{if(qk==='franchise')localStorage.setItem('mz-fran','1');else localStorage.removeItem('mz-fran')}catch(e){}setKind(qk);WANT=true;$('#kindPick').hidden=true;
-    var T={trainee:['Sign up for training','Create your account to start learning. The business lessons are free.'],franchise:['Sign up as a franchise','Create your account and tell us where you want to open your MOZLYT branch.'],shop:['Take a shop','Create your account and your dashboard opens straight away. Your first 7 days are free. Cancel any time.']}[qk];$('#authTitle').textContent=T[0];$('#authSub').textContent=T[1];if((qk==='trainee'||qk==='shop')&&PICK){$('#kindNote').textContent='You chose: '+pickName()+'. Create your account and your dashboard opens with it.'+(PICK==='basic'?' The business lessons are free.':PICK.indexOf('tier:')===0?' Your free trial starts now. Pay when you are ready to keep the store open.':' You pay once there.')}}}catch(e){}
+    var T={trainee:['Sign up for training','Create your account to start learning. The business lessons are free.'],franchise:['Sign up as a franchise','Create your account and tell us where you want to open your MOZLYT branch.'],shop:['Take a shop','Create your account and your dashboard opens straight away. Your first 7 days are free. Cancel any time.']}[qk];SIGNT=[T[0],T[1]];$('#authTitle').textContent=T[0];$('#authSub').textContent=T[1];if((qk==='trainee'||qk==='shop')&&PICK){$('#kindNote').textContent='You chose: '+pickName()+'. Create your account and your dashboard opens with it.'+(PICK==='basic'?' The business lessons are free.':PICK.indexOf('tier:')===0?' Your free trial starts now. Pay when you are ready to keep the store open.':' You pay once there.')}}}catch(e){}
 
   /* ----- payment reminder pop-up: shown every time a seller opens the dashboard until a plan has more than a week left ----- */
   function payPop(){
@@ -1193,9 +1219,9 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
   /* ----- start ----- */
   var h=MZ.takeHash();show('authView',true);view('fLogin');if(WANT&&!MZ.loggedIn())view('fSign');
   try{var qr=new URLSearchParams(location.search),th=qr.get('token_hash');if(th&&qr.get('type')==='recovery'){history.replaceState(null,'',location.pathname);view('fLogin');
-    MZ.verifyRecovery(th).then(function(){view('fReset');note(authNote,'info','Choose a new password.')},function(){view('fLogin');note(authNote,'err','This link has expired or was already used. Tap Forgot password to get a new one.')});return}}catch(e){}
+    MZ.verifyRecovery(th).then(function(){view('fReset')},function(){view('fLogin');note(authNote,'err','This link has expired or was already used. Tap Forgot password? to get a new code.')});return}}catch(e){}
   if(h&&h.error)note(authNote,'err',h.error);
-  if(h&&h.type==='recovery'){view('fReset');note(authNote,'info','Choose a new password.');return}
+  if(h&&h.type==='recovery'){view('fReset');return}
   if(h&&h.type==='signup')flash('Email confirmed. Welcome!');
   if(MZ.loggedIn())boot();
 })();
@@ -1282,6 +1308,12 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 <script src="js/mz-bell.js"></script><script>MZBell.auto({role:"seller",anchor:"#btnOut"})</script>
 <link rel="stylesheet" href="/css/mz-nav.css?v=352">
 <link rel="stylesheet" href="/css/mz-light.css?v=3">
+<link rel="stylesheet" href="/css/mz-auth.css?v=1">
 <script src="/js/mz-light.js"></script>
+<script>/* Install the app: a round button on the sign-in card, shown only when the phone offers to install (31 Dec 2026) */
+(function(){var b=document.querySelector('#frAuth .fa-inst'),f=document.getElementById('installApp');if(!b||!f)return;
+function sync(){b.hidden=f.style.display!=='block'}sync();
+window.addEventListener('beforeinstallprompt',function(){setTimeout(sync,0)});window.addEventListener('appinstalled',function(){b.hidden=true});
+b.onclick=function(){f.click();b.hidden=true}})();</script>
 </body>
 </html>
