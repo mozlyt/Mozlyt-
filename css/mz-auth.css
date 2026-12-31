@@ -72,3 +72,4 @@ html body #frAuth #slugHint,html body #frAuth #slugHint b{color:#9FB8AA!importan
 html body #frAuth .card2{background:#13291E!important;border:1px solid #2B4A3A!important;color:#C9D6CE!important;box-shadow:none!important}
 html body #frAuth .card2 b,html body #frAuth .card2 li{color:#FFFFFF!important}
 html body #frAuth .sub{color:#9FB8AA!important}
+html body #frAuth button[aria-label="Show password"],html body #frAuth button[aria-label="Hide password"]{color:#3DDC97!important}
