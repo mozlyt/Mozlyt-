@@ -17,7 +17,33 @@
     for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i); return out;
   }
   function device() { var u = navigator.userAgent; return (/Android/i.test(u) ? 'Android' : /iPhone|iPad/i.test(u) ? 'iPhone' : /Windows/i.test(u) ? 'Windows' : /Mac/i.test(u) ? 'Mac' : 'Browser') + (/Chrome/i.test(u) ? ' Chrome' : /Firefox/i.test(u) ? ' Firefox' : /Safari/i.test(u) ? ' Safari' : ''); }
-  function reg() { return navigator.serviceWorker.getRegistration('/').then(function (r) { return r || navigator.serviceWorker.register('/sw.js'); }).then(function () { return navigator.serviceWorker.ready; }); }
+  /* HQ alerts use a helper that looks after the HQ pages only (scope /admin), so Android shows them under the
+     MOZLYT HQ app, not under the MOZLYT shop app or Chrome. The rest of the site keeps the helper at /. */
+  var HQ_SCOPE = '/admin';
+  function activeReg(r) {
+    if (r.active) return Promise.resolve(r);
+    var w = r.installing || r.waiting; if (!w) return Promise.resolve(r);
+    return new Promise(function (ok) { var done = function () { if (w.state === 'activated' || w.state === 'redundant') ok(r); }; w.addEventListener('statechange', done); done(); });
+  }
+  function reg() { return navigator.serviceWorker.register('/sw.js', { scope: HQ_SCOPE }).then(activeReg); }
+  /* phones that turned alerts on before this change hold them on the site-wide helper: move them over once */
+  function moveOld() {
+    return navigator.serviceWorker.getRegistration('/').then(function (old) {
+      if (!old || old.scope !== location.origin + '/') return null;
+      return old.pushManager.getSubscription().then(function (sub) {
+        if (!sub) return null; var ep = sub.endpoint;
+        return sub.unsubscribe().then(function () { return rpc('mz_push_unsubscribe', { endpoint_: ep }).catch(function () { }); }).then(function () { return true; });
+      });
+    }).catch(function () { return null; });
+  }
+  function subscribeHere() {
+    return Promise.all([reg(), publicKey(4)]).then(function (r) {
+      return r[0].pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(r[1]) });
+    }).then(function (sub) {
+      var j = sub.toJSON();
+      return rpc('mz_push_subscribe', { endpoint_: j.endpoint, p256dh_: j.keys.p256dh, auth_: j.keys.auth, device_: device() });
+    });
+  }
   function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
 
   function css() {
@@ -52,7 +78,12 @@
     if (!can) { P.state = 'unsupported'; return Promise.resolve(paint()); }
     if (Notification.permission === 'denied') { P.state = 'blocked'; return Promise.resolve(paint()); }
     return reg().then(function (r) { return r.pushManager.getSubscription(); }).then(function (sub) {
-      if (!sub) { P.state = 'off'; return; }
+      if (!sub) {
+        return moveOld().then(function (moved) {
+          if (!moved || Notification.permission !== 'granted') { P.state = 'off'; return; }
+          return subscribeHere().then(function (res) { P.state = res && res.ok === false ? 'off' : 'on'; });
+        });
+      }
       var j = sub.toJSON(); P.state = 'on'; // keep HQ's list in step with this phone (the phone may renew its address)
       return rpc('mz_push_subscribe', { endpoint_: j.endpoint, p256dh_: j.keys.p256dh, auth_: j.keys.auth, device_: device() }).then(function () { }, function () { });
     }).catch(function () { P.state = 'off'; }).then(paint);
@@ -69,12 +100,7 @@
     P.busy = true; say('');
     return Notification.requestPermission().then(function (perm) {
       if (perm !== 'granted') { P.state = perm === 'denied' ? 'blocked' : 'off'; throw new Error(perm === 'denied' ? '' : 'Alerts were not allowed on this phone.'); }
-      return Promise.all([reg(), publicKey(4)]);
-    }).then(function (r) {
-      return r[0].pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(r[1]) });
-    }).then(function (sub) {
-      var j = sub.toJSON();
-      return rpc('mz_push_subscribe', { endpoint_: j.endpoint, p256dh_: j.keys.p256dh, auth_: j.keys.auth, device_: device() });
+      return moveOld().then(subscribeHere);
     }).then(function (res) {
       if (res && res.ok === false) throw new Error(res.error);
       P.state = 'on'; P.busy = false; say('Phone alerts are on. Tap Send a test alert to check.', 'ok');
