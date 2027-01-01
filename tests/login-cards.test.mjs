@@ -15,7 +15,7 @@ test('admin sign-in is the owner only: no create-login form', () => {
 
 test('seller sign-in keeps its sign-up and gets the dark card', () => {
   const s = read('seller.html');
-  assert.match(s, /<span class="fa-tag">SELLER<\/span>/);
+  assert.match(s, /<span class="fa-tag"( id="faTag")?>SELLER<\/span>/);
   for (const id of ['fLogin', 'fSign', 'fForgot', 'fCode', 'fReset', 'tLogin', 'tSign', 'kShop', 'kTrain', 'sName', 'sPhone', 'sStore', 'sSlug', 'sEmail', 'sPass', 'subBtn']) assert.match(s, new RegExp('id="' + id + '"'), id);
   assert.match(s, /MZ\.verifyCode\(/);
   assert.match(s, /css\/mz-auth\.css/);

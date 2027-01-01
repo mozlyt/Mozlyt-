@@ -573,6 +573,7 @@ html body #dashView>#dtabs button.on svg{stroke:#157650!important}
     <p class="sub">Create courses and lessons for your trainees. Only published courses are visible to sellers. Videos: paste a YouTube link.</p>
     <div class="tools"><select id="tcSel"></select><button class="b2" id="tcNew" type="button">New course</button></div>
     <div id="tcBox"></div>
+    <div class="card2" id="skWant" style="margin-top:16px"></div>
   </div>
   <div id="pane-ledger" hidden></div>
   <div id="pane-subs" hidden>
@@ -1457,7 +1458,15 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
 
   /* ----- training editor ----- */
   var TC=null,TL=[],tcCur=null;
-  function loadTrain(){Promise.all([MZ.q('courses','select=*&order=sort,id'),MZ.q('lessons','select=*&order=course_id,sort,id')]).then(function(r){TC=r[0];TL=r[1];if(tcCur===null&&TC.length)tcCur=TC[0].id;drawTrain()},function(er){flash(er.message)})}
+  function loadTrain(){Promise.all([MZ.q('courses','select=*&order=sort,id'),MZ.q('lessons','select=*&order=course_id,sort,id')]).then(function(r){TC=r[0];TL=r[1];if(tcCur===null&&TC.length)tcCur=TC[0].id;drawTrain()},function(er){flash(er.message)});loadWant()}
+  /* learners waiting for a skill to open ("Tell me" on their dashboard, 1 Jan 2027) */
+  var SKN={massage:'Massage',beauty:'Beauty and skincare',hair:'Hair and scalp care',fashion:'Fashion and styling',fitness:'Fitness and sculpting',nutrition:'Nutrition and meal prep',catering:'Catering',homecare:'Home health care'};
+  function loadWant(){var box=$('#skWant');if(!box)return;box.innerHTML='<h3 style="margin:0 0 4px">Learners waiting for a skill</h3><p class="sub" style="margin:0">Loading...</p>';
+    MZ.q('skill_interest','select=user_id,skill,created_at&order=created_at.desc&limit=500').then(function(w){w=w||[];var ids=w.map(function(x){return x.user_id}).filter(function(v,i,a){return a.indexOf(v)===i});
+      return(ids.length?MZ.q('profiles','select=id,full_name,phone,email&id=in.('+ids.join(',')+')'):Promise.resolve([])).then(function(p){var P={};(p||[]).forEach(function(x){P[x.id]=x});
+        var by={};w.forEach(function(x){(by[x.skill]=by[x.skill]||[]).push(x)});var ks=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length});
+        box.innerHTML='<h3 style="margin:0 0 4px">Learners waiting for a skill</h3><p class="sub" style="margin:0 0 10px">People who tapped "Tell me" because the skill has no lessons yet. Let them know when you publish its first course.</p>'+(ks.length?ks.map(function(k){return'<details style="margin-bottom:8px"><summary><b>'+esc(SKN[k]||k)+'</b> &middot; '+by[k].length+' waiting</summary><div class="lst" style="margin-top:8px">'+by[k].map(function(x){var u=P[x.user_id]||{};return'<div class="it"><b>'+esc(u.full_name||'Learner')+'</b><div class="m">'+esc(u.phone||'')+(u.email?' &middot; '+esc(u.email):'')+' &middot; since '+MZ.when(x.created_at)+'</div></div>'}).join('')+'</div></details>'}).join(''):'<div class="empty">Nobody is waiting yet.</div>')})
+    },function(){box.innerHTML='<h3 style="margin:0 0 4px">Learners waiting for a skill</h3><p class="sub" style="margin:0">This list opens once the database update for it is in place.</p>'})}
   function drawTrain(){var sel=$('#tcSel');sel.innerHTML=TC.map(function(c){return'<option value="'+c.id+'"'+(c.id===tcCur?' selected':'')+'>'+esc(c.title)+(c.published?'':' (draft)')+((c.tracks||[]).length?'':' (not shown anywhere)')+'</option>'}).join('')||'<option>No courses yet</option>';
     var c=TC.filter(function(x){return x.id===tcCur})[0],box=$('#tcBox');if(!c){box.innerHTML='<div class="empty">Create your first course.</div>';return}
     var ls=TL.filter(function(l){return l.course_id===c.id});
