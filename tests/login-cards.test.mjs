@@ -30,7 +30,7 @@ test('dark card sheet uses MOZLYT greens, never the Lytmoz browns', () => {
 
 test('reset email can send the admin back to admin.html', () => {
   const i = read('supabase/functions/send-password-reset/index.ts');
-  assert.match(i, /body\.page === 'admin' \? 'admin\.html'/);
+  for (const pg of ['admin', 'provider', 'rider', 'franchise']) assert.match(i, new RegExp(pg + ": '" + pg + '\\.html'));
 });
 
 test('no Seller login link in the site menu (owner request, 31 Dec 2026: sellers use Take a shop)', () => {
@@ -38,4 +38,17 @@ test('no Seller login link in the site menu (owner request, 31 Dec 2026: sellers
     if (!fs.existsSync(new URL('../' + f, import.meta.url))) continue;
     assert.ok(!/class="mz-login"/.test(read(f)), f);
   }
+});
+
+test('Work and Rider use the dark card, 3 sign-up steps and reset by code', () => {
+  for (const [f, tag, page] of [['provider.html', 'WORK', 'provider'], ['rider.html', 'RIDER', 'rider']]) {
+    const s = read(f);
+    assert.match(s, new RegExp('<span class="fa-tag">' + tag + '</span>'), f);
+    for (const id of ['frAuth', 'frApply', 'frWait', 'fLogin', 'fForgot', 'fCode', 'fNewPw', 'fApply', 'faBtn', 'apSteps', 'apBack', 'btnOut2', 'btnOut3', 'jName', 'jEmail', 'jPass', 'faPhone', 'faCountry', 'faId', 'faAgree']) assert.match(s, new RegExp('id="' + id + '"'), f + ' ' + id);
+    for (const n of [1, 2, 3]) assert.match(s, new RegExp('data-step="' + n + '"'), f);
+    assert.match(s, new RegExp("MZ\\.recover\\(em,'" + page + "'\\)"), f);
+    assert.match(s, /css\/mz-auth\.css/);
+  }
+  assert.match(read('rider.html'), /id="faSelfie" type="file" accept="image\/\*" capture="user"/);
+  for (const id of ['faSvc', 'faCertTitle', 'faCert']) assert.match(read('provider.html'), new RegExp('id="' + id + '"'));
 });

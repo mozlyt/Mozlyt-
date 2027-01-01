@@ -353,46 +353,79 @@ form{background:transparent!important;border:0!important;padding:0!important}
 </header>
 <main class="dash"><div class="wrap">
 
-<section id="authView" class="authcard" hidden>
-  <h1>Work with us</h1><p class="sub">Offer your service to MOZLYT clients. Log in, or create an account with your ID, certificate and the services you handle. When a client books one of them, you are told on your dashboard.</p>
-  <div class="card2"><div id="aNote"></div>
-    <div class="tabs" id="atabs"><button type="button" class="on" data-v="login">Log in</button><button type="button" data-v="join">Create account</button></div>
-    <form id="fLogin" class="f"><label>Email<input type="email" id="lEmail" autocomplete="email" required></label><label>Password<input type="password" id="lPass" autocomplete="current-password" required></label>
-      <button class="btn primary" type="submit">Log in</button></form>
+<section id="authView" class="fa-wrap" hidden>
+  <div id="frAuth" class="fa-card">
+    <div class="fa-brand"><img src="img/logo-light.png" alt="" width="34" height="34"><span class="fa-word">MOZ<i>LYT</i></span><span class="fa-tag">WORK</span></div>
+    <div id="aNote"></div>
+    <div class="fa-pane" data-p="login">
+      <h1 class="fa-h">Welcome back.</h1>
+      <p class="fa-p">Offer your service to MOZLYT clients.</p>
+      <div class="fa-tabs" id="atabs" role="tablist"><button type="button" class="on" data-v="login">Log in</button><button type="button" data-v="join">Create account</button></div>
+      <form id="fLogin" class="fa-f"><label>Email<input type="email" id="lEmail" autocomplete="username" required></label><label>Password<input type="password" id="lPass" autocomplete="current-password" required></label>
+        <button class="fa-go" type="submit">Log in</button></form>
+      <div class="fa-small"><button type="button" data-go="forgot">Forgot password?</button><button type="button" data-go="code">I have a reset code</button><button type="button" class="fa-inst" hidden>Install the app</button></div>
+    </div>
+    <div class="fa-pane" data-p="forgot" hidden>
+      <h1 class="fa-h">Forgot your password?</h1>
+      <p class="fa-p">Type your email. We send you a 6-digit code and a link to choose a new password.</p>
+      <form id="fForgot" class="fa-f"><label>Email<input type="email" id="fgEmail" autocomplete="username" required></label><button class="fa-go" type="submit">Send me a code</button></form>
+      <div class="fa-small"><button type="button" data-go="code">I have a reset code</button><button type="button" data-go="login">Back to log in</button></div>
+    </div>
+    <div class="fa-pane" data-p="code" hidden>
+      <h1 class="fa-h">Enter your reset code.</h1>
+      <p class="fa-p">Open the email from MOZLYT, type the code here, then choose a new password.</p>
+      <form id="fCode" class="fa-f"><label>Email<input type="email" id="cdEmail" autocomplete="username" required></label><label>Reset code<input id="cdCode" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required></label><button class="fa-go" type="submit">Continue</button></form>
+      <div class="fa-small"><button type="button" data-go="login">Back to log in</button></div>
+    </div>
+    <div class="fa-pane" data-p="newpw" hidden>
+      <h1 class="fa-h">Choose a new password.</h1>
+      <form id="fNewPw" class="fa-f"><label>New password<input type="password" id="npPass" autocomplete="new-password" minlength="8" required><small>At least 8 characters.</small></label><label>Type it again<input type="password" id="npAgain" autocomplete="new-password" minlength="8" required></label><button class="fa-go" type="submit">Save and continue</button></form>
+    </div>
   </div>
 </section>
 
-<section id="applyView" hidden>
-  <div class="top2"><div><h1 id="apTitle">Apply to work with MOZLYT</h1><p class="sub">Only people who are qualified in the services they choose are accepted. Nothing is charged to apply. We reply within about 2 working days.</p></div><button class="b2 ghost" type="button" id="btnOut2">Log out</button></div>
-  <div class="card2"><div id="faNote"></div>
-  <form id="fApply" class="f" novalidate>
-    <div id="joinFields" class="f" hidden><label>Full name<input id="jName" maxlength="80" autocomplete="name"></label><label>Email<input type="email" id="jEmail" autocomplete="email"></label><label>Password<input type="password" id="jPass" autocomplete="new-password" minlength="8"><small>At least 8 characters.</small></label></div>
-    <label id="faEmailRow">Email<input id="faEmail" readonly></label>
-    <label>WhatsApp number we will contact you on<input id="faPhone" type="tel" maxlength="30" placeholder="e.g. 0241234567"></label>
-    <label>Country<select id="faCountry"><option value="">Select your country</option></select></label>
-    <label>City or town (optional)<input id="faLoc" maxlength="120" placeholder="e.g. Accra"></label>
-    <div><b>Which services will you be responsible for?</b><div class="sub" style="margin:2px 0 8px">Tick only the services you are qualified for.</div><div id="faSvc" class="chk"></div></div>
-    <label>What does your certificate say? (required, for example: Diploma in Massage Therapy)<input id="faCertTitle" maxlength="160"></label>
-    <label>Your ID card (Ghana Card, passport or driver's licence) - photo or PDF<input id="faId" type="file" accept="image/*,application/pdf"></label>
-    <label>Your certificate for these services - photo or PDF<input id="faCert" type="file" accept="image/*,application/pdf"></label>
-    <label>Anything else we should know (optional)<textarea id="faMsg" rows="3" maxlength="800"></textarea></label>
-    <div class="card2" style="margin:0"><b>MOZLYT service provider terms</b>
-      <ol class="sub" style="margin:8px 0 0;padding-left:18px;display:grid;gap:6px">
+<section id="applyView" class="fa-wrap" hidden>
+  <div id="frApply" class="fa-card">
+    <div class="fa-brand"><img src="img/logo-light.png" alt="" width="34" height="34"><span class="fa-word">MOZ<i>LYT</i></span><span class="fa-tag">WORK</span></div>
+    <ol class="fa-steps" id="apSteps"><li data-s="1"><b>1</b><span>Your details</span></li><li data-s="2"><b>2</b><span>Services</span></li><li data-s="3"><b>3</b><span>Verify</span></li></ol>
+    <p class="fa-k" id="apK">STEP 1 OF 3</p><h1 class="fa-h" id="apTitle">Your details.</h1><p class="fa-p" id="apSub"></p>
+    <div id="faNote"></div>
+    <form id="fApply" class="fa-f" novalidate>
+      <div class="fa-f" data-step="1">
+        <div id="joinFields" class="fa-f" hidden><label>Full name<input id="jName" maxlength="80" autocomplete="name"></label><label>Email<input type="email" id="jEmail" autocomplete="email"></label><label>Password<input type="password" id="jPass" autocomplete="new-password" minlength="8"><small>At least 8 characters.</small></label></div>
+        <label id="faEmailRow">Email<input id="faEmail" readonly></label>
+        <label>WhatsApp number we will contact you on<input id="faPhone" type="tel" maxlength="30" placeholder="e.g. 0241234567"></label><label>Country<select id="faCountry"><option value="">Select your country</option></select></label><label>City or town (optional)<input id="faLoc" maxlength="120" placeholder="e.g. Accra"></label>
+        <button class="fa-go" type="button" data-next="2">Continue</button>
+      </div>
+      <div class="fa-f" data-step="2" hidden>
+        <div><div id="faSvc" class="chk"></div></div><label>What does your certificate say?<small>For example: Diploma in Massage Therapy</small><input id="faCertTitle" maxlength="160"></label>
+        <button class="fa-go" type="button" data-next="3">Continue</button>
+      </div>
+      <div class="fa-f" data-step="3" hidden>
+        <div class="fa-item"><span class="fa-n">1</span><div style="flex:1;min-width:0"><b>Your ID card</b><p>Ghana Card, passport or driver's licence. Photo or PDF.</p><label class="fa-up">Add photo or PDF<input id="faId" type="file" accept="image/*,application/pdf"></label><i class="fa-got"></i></div></div><div class="fa-item"><span class="fa-n">2</span><div style="flex:1;min-width:0"><b>Your certificate</b><p>For the services you ticked. Photo or PDF.</p><label class="fa-up">Add photo or PDF<input id="faCert" type="file" accept="image/*,application/pdf"></label><i class="fa-got"></i></div></div>
+        <label>Anything else we should know (optional)<textarea id="faMsg" rows="3" maxlength="800"></textarea></label>
+        <details class="fa-terms"><summary>Read the MOZLYT service provider terms</summary><ol>
         <li>I am qualified for every service I choose, and the ID and certificate I send are mine and true.</li>
         <li>I will follow the rules, quality standards and prices of MOZLYT, and I will not do anything that stands against them.</li>
         <li>I will respect every client, arrive on time, and keep their information and safety private and secure.</li>
         <li>I will promote the beliefs and mission of MOZLYT and I will not harm its name.</li>
         <li>MOZLYT may check my documents, and may pause or end my access if I break these terms or am not qualified for a service.</li>
-        <li>MOZLYT keeps my documents private and uses them only to verify me. The arrangement for each booking is agreed with MOZLYT before I start.</li></ol>
-    </div>
-    <label style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start"><input id="faAgree" type="checkbox" style="margin-top:4px"><span>I have read and I agree to the MOZLYT service provider terms.</span></label>
-    <div id="faWrap"><button class="btn primary" type="submit" id="faBtn" disabled style="width:100%">Send my application</button></div><div id="faNeed" class="need"></div>
-  </form></div>
+        <li>MOZLYT keeps my documents private and uses them only to verify me. The arrangement for each booking is agreed with MOZLYT before I start.</li></ol></details>
+        <label class="fa-agree"><input id="faAgree" type="checkbox"><span>I have read and I agree to the MOZLYT service provider terms.</span></label>
+        <div id="faWrap"><button class="fa-go" type="submit" id="faBtn" disabled>Send my application</button></div><div id="faNeed" class="need fa-need"></div>
+      </div>
+    </form>
+    <div class="fa-small"><button type="button" id="apBack" hidden>Back</button><button type="button" id="btnOut2">I already have an account</button></div>
+  </div>
 </section>
 
-<section id="waitView" hidden>
-  <div class="top2"><div><h1>Your application</h1></div><button class="b2 ghost" type="button" id="btnOut3">Log out</button></div>
-  <div class="card2" id="waitBox"></div>
+<section id="waitView" class="fa-wrap" hidden>
+  <div id="frWait" class="fa-card">
+    <div class="fa-brand"><img src="img/logo-light.png" alt="" width="34" height="34"><span class="fa-word">MOZ<i>LYT</i></span><span class="fa-tag">WORK</span></div>
+    <h1 class="fa-h">Your application.</h1>
+    <div id="waitBox"></div>
+    <div class="fa-small"><button type="button" id="btnOut3">Log out</button></div>
+  </div>
 </section>
 
 <section id="dashView" hidden class="pv">
@@ -571,7 +604,19 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
   function out(){clearInterval(timer);MZ.signOut().then(function(){ME=null;APP=null;views('authView')})}
   $('#btnOut').onclick=$('#btnOut3').onclick=out;$('#btnOut2').onclick=function(){if(JOIN){views('authView')}else out()};
   $$('#atabs button').forEach(function(b){b.onclick=function(){if(b.dataset.v==='join'){ME={};APP=null;showApply(true);return}$$('#atabs button').forEach(function(x){x.classList.toggle('on',x===b)});note(aNote,'','')}});
-  $('#fLogin').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this);busy(b,true,'Logging in...');MZ.signIn($('#lEmail').value.trim(),$('#lPass').value).then(boot,function(er){note(aNote,'err',er.message)}).then(function(){busy(b,false)})};
+  $('#fLogin').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this);busy(b,true,'Logging in...');MZ.signIn($('#lEmail').value.trim(),$('#lPass').value).then(boot,function(er){note(aNote,'err',/invalid/i.test(er.message||'')?'That email and password do not match. Try again, or tap Forgot password?':er.message)}).then(function(){busy(b,false)})};
+  function authPane(p){$$('#frAuth .fa-pane').forEach(function(x){x.hidden=x.dataset.p!==p});note(aNote,'','');try{pwEye()}catch(e){}}
+  $$('#frAuth [data-go]').forEach(function(b){b.onclick=function(){var g=b.dataset.go;if(g==='forgot')$('#fgEmail').value=$('#lEmail').value;if(g==='code')$('#cdEmail').value=$('#lEmail').value||$('#fgEmail').value;authPane(g)}});
+  $('#fForgot').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this),em=$('#fgEmail').value.trim();busy(b,true,'Sending...');
+    MZ.recover(em,'provider').then(function(){$('#cdEmail').value=em;authPane('code');note(aNote,'ok','If that email has a MOZLYT account, a code is on its way. Check your inbox and spam.')},function(er){note(aNote,'err',er.message)}).then(function(){busy(b,false)})};
+  $('#fCode').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this),t=($('#cdCode').value||'').replace(/\D/g,'');if(t.length<6){note(aNote,'err','Type the whole code from the email.');return}busy(b,true,'Checking...');
+    MZ.verifyCode($('#cdEmail').value.trim(),t).then(function(){$('#cdCode').value='';authPane('newpw')},function(){note(aNote,'err','That code did not work. It may be mistyped, used already or expired. Tap Back to log in, then Forgot password? for a new one.')}).then(function(){busy(b,false)})};
+  $('#fNewPw').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this),p=$('#npPass').value;if(p.length<8){note(aNote,'err','Please use at least 8 characters.');return}if(p!==$('#npAgain').value){note(aNote,'err','The two passwords do not match.');return}busy(b,true,'Saving...');
+    MZ.updatePassword(p).then(function(){flash('Password saved');$('#npPass').value='';$('#npAgain').value='';authPane('login');return boot()},function(er){note(aNote,'err',er.message)}).then(function(){busy(b,false)})};
+  /* a reset link from the email: ?type=recovery&token_hash=... */
+  try{var rq=new URLSearchParams(location.search),rth=rq.get('token_hash');if(rth&&rq.get('type')==='recovery'){history.replaceState(null,'',location.pathname);window.__mzRec=1;
+    MZ.verifyRecovery(rth).then(function(){views('authView');authPane('newpw')},function(){views('authView');authPane('login');note(aNote,'err','This link has expired or was already used. Tap Forgot password? to get a new code.')})}}catch(x){}
+
 
 
   function boot(){
@@ -585,14 +630,26 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
   function svcDraw(){$('#faSvc').innerHTML=SERVICES.map(function(s,i){return'<label><input type="checkbox" value="'+esc(s)+'"> <span>'+esc(s)+'</span></label>'}).join('');
     $$('#faSvc input').forEach(function(c){c.onchange=function(){c.parentNode.classList.toggle('on',c.checked);faCheck()}})}
   function chosen(){return $$('#faSvc input').filter(function(c){return c.checked}).map(function(c){return c.value})}
-  function faCheck(){var miss=[],first=null;var ids=[];function m(t,id){miss.push(t);ids.push(id);if(!first)first=id}
+  function faCheck(){var miss=[],first=null;MISSL=[];var ids=[];function m(t,id){MISSL.push([t,id]);miss.push(t);ids.push(id);if(!first)first=id}
     if(JOIN){if(($('#jName').value||'').trim().length<2)m('your full name','jName');if(!/^\S+@\S+\.\S+$/.test($('#jEmail').value.trim()))m('your email','jEmail');if(($('#jPass').value||'').length<8)m('a password of 8 or more characters','jPass')}
     if(!$('#faPhone').value||$('#faPhone').value.replace(/\D/g,'').length<9)m('your WhatsApp number','faPhone');if(!$('#faCountry').value)m('your country','faCountry');if(!chosen().length)m('at least one service','faSvc');if(!$('#faCertTitle').value.trim())m('what your certificate says','faCertTitle');if(!$('#faId').files[0])m('your ID card','faId');if(!$('#faCert').files[0])m('your certificate','faCert');if(!$('#faAgree').checked)m('agreeing to the terms','faAgree');
-    markMiss(ids);$('#faBtn').disabled=miss.length>0;$('#faBtn').dataset.first=first||'';$('#faNeed').textContent=miss.length?'To send, please still add: '+miss.join(', ')+'. (Tap here to go to it.)':'Everything is ready. You can send now.';$('#faNeed').style.color=miss.length?'':'#14663f'}
+    markMiss(ids.filter(function(i){return TRIED&&TRIED[stepOf(i)]}));$('#faBtn').disabled=miss.length>0;$('#faBtn').dataset.first=first||'';$('#faNeed').textContent=miss.length?'To send, please still add: '+miss.join(', ')+'. (Tap here to go to it.)':'Everything is ready. You can send now.';$('#faNeed').style.color=miss.length?'':'#3DDC97'}
   function goMiss(){var id=$('#faBtn').dataset.first;if(!id)return;var e=$('#'+id);if(!e)return;var box=e.closest('label')||e;box.scrollIntoView({behavior:'smooth',block:'center'});try{e.focus({preventScroll:true})}catch(x){}}
   $('#faNeed').onclick=$('#faWrap').onclick=function(){if($('#faBtn').disabled)goMiss()};
+  /* ---- sign-up in 3 steps on the dark card (1 Jan 2027) ---- */
+  var MISSL=[],TRIED={},CUR=1,STEPS={1:["jName","jEmail","jPass","faPhone","faCountry","faLoc"],2:["faSvc","faCertTitle"],3:["faId","faCert","faMsg","faAgree"]},STEPT={1: ["Your details.", "This creates your account. Nothing is charged to apply."], 2: ["Your services.", "Tick only the services you are qualified for."], 3: ["Verify yourself.", "MOZLYT checks your ID and certificate by hand. We reply within about 2 working days."]};
+  function stepOf(id){for(var k in STEPS)if(STEPS[k].indexOf(id)>-1)return +k;return 3}
+  function apStep(n){CUR=n;$$('#fApply [data-step]').forEach(function(d){d.hidden=+d.dataset.step!==n});$$('#apSteps li').forEach(function(li){var k=+li.dataset.s;li.classList.toggle('on',k===n);li.classList.toggle('done',k<n)});
+    $('#apK').textContent='STEP '+n+' OF 3';$('#apTitle').textContent=STEPT[n][0];$('#apSub').textContent=n===1&&!JOIN?'Check your phone number and where you work.':STEPT[n][1];show('apBack',n>1);faCheck();try{window.scrollTo(0,0)}catch(e){}try{pwEye()}catch(e){}}
+  $$('#fApply [data-next]').forEach(function(b){b.onclick=function(){TRIED[CUR]=1;faCheck();var bad=MISSL.filter(function(x){return stepOf(x[1])===CUR});
+    if(bad.length){note($('#faNote'),'err','Please add '+bad.map(function(x){return x[0]}).join(', ')+'.');var e=$('#'+bad[0][1]);if(e){try{(e.closest('label')||e).scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}}return}
+    note($('#faNote'),'','');apStep(+b.dataset.next)}});
+  $('#apBack').onclick=function(){note($('#faNote'),'','');apStep(Math.max(1,CUR-1))};
+  $('#fApply').addEventListener('submit',function(e){if(CUR<3){e.preventDefault();e.stopImmediatePropagation();var b=$('#fApply [data-step="'+CUR+'"] [data-next]');if(b)b.click()}},true);
+  $('#faNeed').onclick=$('#faWrap').onclick=function(){if(!$('#faBtn').disabled)return;var id=$('#faBtn').dataset.first;if(!id)return;var st=stepOf(id);TRIED[st]=1;if(st!==CUR)apStep(st);else faCheck();var e=$('#'+id);if(e){var box=e.closest('.fa-item')||e.closest('label')||e;try{box.scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}}};
+  $$('#fApply input[type=file]').forEach(function(i){i.addEventListener('change',function(){var it=i.closest('.fa-item');if(!it)return;it.classList.toggle('done',!!i.files[0]);var g=it.querySelector('.fa-got');if(g)g.textContent=i.files[0]?'Added: '+i.files[0].name:''})});
   var JOIN=false;
-  function showApply(join){JOIN=!!join;views('applyView');show('joinFields',JOIN);show('faEmailRow',!JOIN);$('#apTitle').textContent=JOIN?'Create your account and apply':'Apply to work with MOZLYT';$('#btnOut2').textContent=JOIN?'I already have an account':'Log out';$('#faEmail').value=ME.email||'';$('#faPhone').value=ME.phone||'';$('#faCountry').innerHTML='<option value="">Select your country</option>'+MZC.map(function(k){return'<option value="'+k.c+'">'+esc(k.n)+'</option>'}).join('');$('#faCountry').value='GH';svcDraw();faCheck();
+  function showApply(join){JOIN=!!join;views('applyView');show('joinFields',JOIN);show('faEmailRow',!JOIN);$('#btnOut2').textContent=JOIN?'I already have an account':'Log out';$('#faEmail').value=ME.email||'';$('#faPhone').value=ME.phone||'';$('#faCountry').innerHTML='<option value="">Select your country</option>'+MZC.map(function(k){return'<option value="'+k.c+'">'+esc(k.n)+'</option>'}).join('');$('#faCountry').value='GH';svcDraw();faCheck();TRIED={};apStep(1);
     if(APP&&APP.status==='rejected')note($('#faNote'),'err','Your last application was not accepted'+(APP.review_note?': '+APP.review_note:'')+'. You can apply again with the right documents.')}
   ['jName','jEmail','jPass','faPhone','faCountry','faCertTitle','faId','faCert','faAgree'].forEach(function(i){var e=$('#'+i);e.addEventListener('input',faCheck);e.addEventListener('change',faCheck)});
   $('#fApply').onsubmit=function(e){e.preventDefault();var b=$('#faBtn'),n=$('#faNote'),id=$('#faId').files[0],ce=$('#faCert').files[0];note(n,'','');
@@ -607,9 +664,9 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
       note(n,'err',er.message)}).then(function(){busy(b,false)})};
 
   function showWait(){views('waitView');var s=APP.status,h;
-    if(s==='new')h='<b style="color:#14663f">Application received</b><p class="sub" style="margin:8px 0 0">MOZLYT is checking your ID and certificate. We reply within about <b>2 working days</b>. You asked for: '+esc((APP.services||[]).join(', '))+'.</p>';
-    else if(s==='rejected')h='<b style="color:#B3261E">Not accepted</b><p class="sub" style="margin:8px 0 12px">'+(APP.review_note?esc(APP.review_note):'The documents did not match the services you chose.')+'</p><button class="btn primary" type="button" id="btnRe">Apply again</button>';
-    else h='<b style="color:#B3261E">Your access is closed</b><p class="sub" style="margin:8px 0 0">'+(APP.review_note?esc(APP.review_note):'Please message MOZLYT on WhatsApp.')+'</p>';
+    if(s==='new')h='<b class="fa-ok">Application received</b><p class="sub" style="margin:8px 0 0">MOZLYT is checking your ID and certificate. We reply within about <b>2 working days</b>. You asked for: '+esc((APP.services||[]).join(', '))+'.</p>';
+    else if(s==='rejected')h='<b class="fa-bad">Not accepted</b><p class="sub" style="margin:8px 0 12px">'+(APP.review_note?esc(APP.review_note):'The documents did not match the services you chose.')+'</p><button class="fa-go" type="button" id="btnRe">Apply again</button>';
+    else h='<b class="fa-bad">Your access is closed</b><p class="sub" style="margin:8px 0 0">'+(APP.review_note?esc(APP.review_note):'Please message MOZLYT on WhatsApp.')+'</p>';
     $('#waitBox').innerHTML=h;var re=$('#btnRe');if(re)re.onclick=function(){window.__reapply=true;showApply(false)}}
 
   /* ---- dashboard ---- */
@@ -732,7 +789,7 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
     $$('.it.unread').forEach(function(el){el.onclick=function(){var id=Number(el.dataset.id);MZ.update('provider_notifications','id=eq.'+id,{read:true}).then(function(){NOTES.forEach(function(n){if(n.id===id)n.read=true});drawNotes()})}})}
   $('#btnAll').onclick=function(){if(!NOTES.some(function(n){return!n.read}))return;MZ.update('provider_notifications','read=eq.false',{read:true}).then(function(){NOTES.forEach(function(n){n.read=true});drawNotes()})};
 
-  if(MZ.loggedIn()){boot()}else{views('authView')}
+  if(window.__mzRec){views('authView')}else if(MZ.loggedIn()){boot()}else{views('authView')}
   try{var q=new URLSearchParams(location.search).get('join');if(q&&!MZ.loggedIn()){ME={};showApply(true)}}catch(e){}
 })();
 </script>
@@ -804,5 +861,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 <script src="js/mz-bell.js"></script><script>MZBell.auto({role:"provider",anchor:"#btnOut"})</script>
 <link rel="stylesheet" href="/css/mz-nav.css?v=352">
 <link rel="stylesheet" href="/css/mz-light.css?v=3">
+<link rel="stylesheet" href="/css/mz-auth.css?v=3">
+<script>/* Install the app: a round button on the sign-in card, shown only when the phone offers to install (1 Jan 2027) */
+(function(){var b=document.querySelector('#frAuth .fa-inst'),f=document.getElementById('installApp');if(!b||!f)return;
+function sync(){b.hidden=f.style.display!=='block'}sync();
+window.addEventListener('beforeinstallprompt',function(){setTimeout(sync,0)});window.addEventListener('appinstalled',function(){b.hidden=true});
+b.onclick=function(){f.click();b.hidden=true}})();</script>
 </body>
 </html>
