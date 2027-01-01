@@ -89,3 +89,5 @@ html body :is(#frAuth,#frApply,#frWait) #waitBox .fa-go{margin-top:6px}
 html body :is(#frAuth,#frApply,#frWait) textarea{width:100%;padding:13px 14px!important;border-radius:12px!important;border:1px solid #2B4A3A!important;background:#13291E!important;color:#FFFFFF!important;font:16px inherit;font-family:inherit;box-shadow:none!important}
 html body :is(#frAuth,#frApply,#frWait) input[readonly]{opacity:.75}
 html body :is(#frAuth,#frApply,#frWait) .fa-item p{margin:4px 0 10px!important}
+html body :is(#frAuth,#frApply,#frWait) select:not([multiple]){color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;background-color:#13291E!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%233DDC97' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;padding-right:40px!important;opacity:1!important}
+html body :is(#frAuth,#frApply,#frWait) select option{color:#1C2421;background:#FFFFFF}
