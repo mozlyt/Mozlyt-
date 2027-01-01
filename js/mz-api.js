@@ -3,7 +3,20 @@
 (function () {
   var URL_ = 'https://ziaoopnwhmmrtnmeotia.supabase.co';
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InppYW9vcG53aG1tcnRubWVvdGlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5MTA0MDAsImV4cCI6MjEwNzQ4NjQwMH0.YVeqd4OzvIRnQQN3zPrbh4K_46RWKXQTULz41uAR0Ms';
-  var SKEY = 'mz-session';
+  /* Each installed app keeps its own sign-in, so signing in or out of one app never changes another
+     (1 Jan 2027). The public site and shop keep the original key. The franchise fee step on the seller page
+     (seller.html?kind=franchise) belongs to the Franchise app. */
+  var SKEY = (function () {
+    var p = location.pathname, k = '';
+    try { k = new URLSearchParams(location.search).get('kind') || ''; } catch (e) { }
+    if (/^\/admin/.test(p)) return 'mz-session-hq';
+    if (/^\/franchise/.test(p)) return 'mz-session-franchise';
+    if (/^\/learn/.test(p)) return 'mz-session-learn';
+    if (/^\/seller/.test(p)) return k === 'franchise' ? 'mz-session-franchise' : 'mz-session-seller';
+    if (/^\/provider/.test(p)) return 'mz-session-work';
+    if (/^\/rider/.test(p)) return 'mz-session-rider';
+    return 'mz-session';
+  })();
   var SITE = 'https://mozlyt.com/';
 
   function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
@@ -57,6 +70,7 @@
 
   var MZ = {
     siteUrl: SITE,
+    sessionKey: SKEY,
     /* ---------- accounts ---------- */
     user: function () { var s = getSession(); return s && s.user ? s.user : null; },
     loggedIn: function () { return !!getSession(); },
@@ -77,7 +91,7 @@
     },
     signOut: function () {
       var s = getSession(); setSession(null);
-      if (s) call('/auth/v1/logout', { method: 'POST' }, s.access_token).catch(function () { });
+      if (s) call('/auth/v1/logout?scope=local', { method: 'POST' }, s.access_token).catch(function () { });
       return Promise.resolve();
     },
     recover: function (email, page) {

@@ -13,7 +13,7 @@
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   var items=[
     ['&#128134;','I need a service','Book a massage, fitness or beauty service','/'+cc+'/#services'],
-    ['&#127891;','Take a skill','Learn on your own training dashboard. The business basics are free','/seller.html?kind=trainee&item=basic'],
+    ['&#127891;','Take a skill','Learn on your own training dashboard. The business basics are free','/learn.html?kind=trainee&item=basic'],
     ['&#128717;','Take a shop','Open your own online shop with a 7-day free trial','/seller.html?kind=shop'],
     ['&#129309;','Work with us','Offer your service to customers as a MOZLYT provider','/provider.html']
   ];
