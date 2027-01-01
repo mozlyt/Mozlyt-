@@ -457,7 +457,7 @@ body.has-list .wa-float{bottom:84px}
         <div id="lvPro" hidden><p class="sub" style="margin:0 0 10px">You get every skill and every lesson made available on the platform, now and later.</p>
           <details><summary>What you get</summary><ul class="inc"><li>Everything in Basic business skill</li><li>Everything in Standard: every skill, all categories, not just one</li><li>All new lessons as we publish them</li><li>Your own training dashboard, yours to keep</li><li>No shop included</li></ul></details></div>
         <p class="sub" id="lvSoon" hidden style="margin:0 0 10px">Coming soon. Sign up free now and start with the business lessons. There is nothing to pay, and we will tell you when it opens.</p>
-        <a class="btn primary" id="skBtn" href="/seller.html?kind=trainee&amp;item=basic">Subscribe</a></div>
+        <a class="btn primary" id="skBtn" href="/learn.html?kind=trainee&amp;item=basic">Subscribe</a></div>
       <div class="plan best pl"><div class="ph"><h3>Take a shop</h3><b>From <span id="prS0">GH&#8373;50</span> a month</b></div><p class="sub" style="margin:4px 0 12px">Your own online store with training included.</p>
         <details><summary>What you get</summary><ul class="inc"><li><b>Standard:</b> <span id="prS">GH&#8373;50 a month or GH&#8373;500 a year</span></li><li><b>Plus:</b> <span id="prP">GH&#8373;100 a month or GH&#8373;1,000 a year</span></li><li><b>Premium:</b> <span id="prR">GH&#8373;150 a month or GH&#8373;1,500 a year</span></li><li><span id="prT">7</span>-day free trial to start</li><li>Business training lessons included</li><li>Premium also includes one free skill of your choice</li><li>Your own online store and store link</li><li>Pick products and set your own prices</li><li>Orders and sales dashboard</li><li>Optional: Facebook, Instagram and TikTok ad tracking</li><li>Optional: your own custom address, like www.yourbrand.com</li></ul></details>
         <div class="lv" id="shopLv">
@@ -538,7 +538,7 @@ var PLATFORM_URL="";
   var WA="233538729743";
   document.querySelectorAll('a.go').forEach(function(a){
     var label=a.textContent.trim();
-    if(label!=="Talk to us"){a.href=label==="Sign up for training"?"/seller.html?kind=trainee&item=basic":"/seller.html?kind=shop";return}
+    if(label!=="Talk to us"){a.href=label==="Sign up for training"?"/learn.html?kind=trainee&item=basic":"/seller.html?kind=shop";return}
     var m=a.getAttribute("data-msg")||"Hello MOZLYT, I would like to join the network ("+label+"). Please tell me how it works and what the next step is.";
     a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(m);
     a.target="_blank";a.rel="noopener";
@@ -589,7 +589,7 @@ homecare:["Basics of caring for someone at home","Hygiene, safe lifting and movi
   function link(){var v=(document.querySelector('input[name=lv]:checked')||{}).value||'basic';
     ['Basic','Standard','Pro'].forEach(function(n){document.getElementById('lv'+n).hidden=n.toLowerCase()!==v});
     document.querySelectorAll('#lv .lvc').forEach(function(l){l.classList.toggle('on',l.querySelector('input').checked)});
-    btn.href='/seller.html?kind=trainee&item='+(v==='standard'?'skill:'+sel.value:v);
+    btn.href='/learn.html?kind=trainee&item='+(v==='standard'?'skill:'+sel.value:v);
     /* a skill or Pro with no lessons yet: sign up free, nothing to pay (1 Jan 2027) */
     var soon=(v==='standard'&&READY.indexOf(sel.value)<0)||(v==='pro'&&!READY.length);btn.textContent=soon?'Sign up free':'Subscribe';var sn=document.getElementById('lvSoon');if(sn)sn.hidden=!soon}
   window.__lvLink=link;

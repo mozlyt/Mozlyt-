@@ -3,6 +3,8 @@
 // and only calls this code when nothing matches, so it runs for few visits.
 //   /          -> index.html          /gh/      -> gh/index.html
 //   /about     -> about.html          /gh       -> redirect to /gh/
+//   /learn.html -> the seller page in learner mode, dressed as the MOZLYT Training app
+//                  (its own install file, icon and title, so it installs as a separate app)
 //   anything else -> 404.html with a "not found" status
 const HAS_EXT = /\.[a-z0-9]+$/i;
 
@@ -16,6 +18,19 @@ export default {
     const url = new URL(request.url);
     const path = decodeURIComponent(url.pathname);
     const last = path.slice(path.lastIndexOf('/') + 1);
+
+    if (path === '/learn.html' || path === '/learn') {
+      const r = await asset(env, request, url, '/seller.html');
+      if (r) {
+        const headers = new Headers(r.headers);
+        headers.delete('etag'); headers.set('cache-control', 'no-cache');
+        return new HTMLRewriter()
+          .on('link[rel="manifest"]', { element(e) { e.setAttribute('href', '/learn.webmanifest'); } })
+          .on('link[rel="apple-touch-icon"]', { element(e) { e.setAttribute('href', '/img/app-learn-180.png'); } })
+          .on('title', { element(e) { e.setInnerContent('Learn with MOZLYT'); } })
+          .transform(new Response(r.body, { status: 200, headers }));
+      }
+    }
 
     if (path.endsWith('/')) {
       const r = await asset(env, request, url, path + 'index.html');
