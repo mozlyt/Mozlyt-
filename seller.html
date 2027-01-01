@@ -288,7 +288,22 @@ body.has-list .wa-float{bottom:84px}
 .bar{height:8px;border-radius:99px;background:#e3ebe6;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:99px}
 .lsn{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:left;width:100%;font:inherit;color:var(--ink)}
 .lsn .ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #cfd8d2;display:grid;place-items:center;font-size:13px;color:#fff}.lsn.done .ck{background:var(--green);border-color:var(--green)}
-.lbody{white-space:pre-wrap;line-height:1.65;font-size:16px}.vid{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:0 0 14px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lbody{white-space:pre-wrap;line-height:1.65;font-size:16px}
+/* learner dashboard (1 Jan 2027): lesson progress line, shop note, summary boxes, certificate view */
+.ldots{display:flex;gap:4px;margin:0 0 12px}.ldots i{flex:1;height:5px;border-radius:9px;background:#E2E0DB}.ldots i.d{background:#0F4C3A}.ldots i.c{background:#C99A49}
+.shopnote{background:#FFF8EC;border:1px solid #EBD9B6;color:#1C2421;border-radius:12px;padding:10px 12px;font-size:14.5px;margin:0 0 14px}
+.stats.lstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#certView{position:fixed;inset:0;z-index:9000;background:#F8F7F4;overflow:auto;padding:14px}
+#certView .cv-bar{display:flex;justify-content:space-between;gap:10px;max-width:900px;margin:0 auto 12px}
+#certView .cv-page{max-width:900px;margin:0 auto}
+#certView .cv-c{background:#fff;border:10px double #0F4C3A;padding:28px 18px;text-align:center;color:#1C2421;font-family:Georgia,serif;aspect-ratio:297/210;display:flex;flex-direction:column;justify-content:center;gap:4px}
+#certView .cv-lg{font:800 20px Arial,sans-serif;letter-spacing:3px}#certView .cv-lg span{color:#0F4C3A}
+#certView h2{font-size:clamp(18px,4vw,40px);letter-spacing:2px;margin:10px 0 4px}
+#certView .cv-s{font:clamp(11px,1.8vw,16px) Arial,sans-serif;color:#5C6864}
+#certView .cv-n{font-size:clamp(22px,4.5vw,40px);margin:8px auto;border-bottom:2px solid #C99A49;padding:0 24px 6px}
+#certView .cv-t{font-size:clamp(16px,3vw,28px);font-weight:bold;margin:6px 0 10px}
+#certView .cv-f{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;font:clamp(9px,1.4vw,14px) Arial,sans-serif;color:#5C6864}
+@media print{@page{size:A4 landscape;margin:0}body.cv-open>*:not(#certView){display:none!important}body.cv-open #certView{position:static;padding:0;background:#fff}body.cv-open .cv-bar{display:none}body.cv-open .cv-page{max-width:none}body.cv-open .cv-c{width:297mm;height:210mm;aspect-ratio:auto;box-sizing:border-box;padding:22mm 24mm}}.vid{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:0 0 14px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .f textarea{min-height:110px}
 [hidden]{display:none!important}
 </style>
@@ -404,7 +419,7 @@ html body .mz-nav .mz-btn{display:block;text-align:center;margin-top:12px;paddin
 <!-- ========== LOGIN / SIGN UP ========== -->
 <section id="authView" class="fa-wrap" hidden>
   <div id="frAuth" class="fa-card">
-    <div class="fa-brand"><img src="img/logo-light.png" alt="" width="34" height="34"><span class="fa-word">MOZ<i>LYT</i></span><span class="fa-tag">SELLER</span></div>
+    <div class="fa-brand"><img src="img/logo-light.png" alt="" width="34" height="34"><span class="fa-word">MOZ<i>LYT</i></span><span class="fa-tag" id="faTag">SELLER</span></div>
     <h1 class="fa-h" id="authTitle">Welcome back.</h1>
     <p class="fa-p" id="authSub"></p>
     <div class="fa-tabs" id="faTabs" role="tablist"><button type="button" id="tLogin" class="on">Log in</button><button type="button" id="tSign">Create account</button></div>
@@ -421,7 +436,7 @@ html body .mz-nav .mz-btn{display:block;text-align:center;margin-top:12px;paddin
 
     <div class="fa-pane" data-p="fSign" hidden>
       <form id="fSign" class="fa-f">
-      <div class="paths" id="kindPick" style="margin-bottom:4px"><label class="pathc on" id="kShop"><input type="radio" name="kind" value="shop" checked style="display:none"><b>Take a shop</b><span>Sell online with a free trial. Training is included.</span></label><label class="pathc" id="kTrain"><input type="radio" name="kind" value="trainee" style="display:none"><b>Training only</b><span>Sign up and learn the lessons. No shop. From GH&#8373;100, paid once.</span></label><label class="pathc" id="kFran" style="display:none"><input type="radio" name="kind" value="franchise" style="display:none"><b>Franchise</b><span>Open a MOZLYT branch in your city or country.</span></label></div>
+      <div class="paths" id="kindPick" style="margin-bottom:4px"><label class="pathc on" id="kShop"><input type="radio" name="kind" value="shop" checked style="display:none"><b>Take a shop</b><span>Sell online with a free trial. Training is included.</span></label><label class="pathc" id="kTrain"><input type="radio" name="kind" value="trainee" style="display:none"><b>Training only</b><span>Start with the free business lessons. No shop needed.</span></label><label class="pathc" id="kFran" style="display:none"><input type="radio" name="kind" value="franchise" style="display:none"><b>Franchise</b><span>Open a MOZLYT branch in your city or country.</span></label></div>
       <div id="acctFields" class="fa-f">
       <label>Your full name<input id="sName" autocomplete="name" required maxlength="80"></label>
       <label>WhatsApp number<input id="sPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 024 123 4567" required maxlength="20"><small id="phHint">Customers from your store will message this number.</small></label>
@@ -437,7 +452,7 @@ html body .mz-nav .mz-btn{display:block;text-align:center;margin-top:12px;paddin
         <small><b>How it works.</b> 1. Create your account. 2. Upload your ID (a certificate is optional) and agree to the terms. 3. Wait to be approved. 4. We email you a link to pay the platform fee. 5. Pay the product deposit and we ship your products. 6. Your dashboard opens: set your prices and start selling.</small>
       </div>
       <p class="fa-fine"><span id="kindNote">Start with a free trial. After that, keep your store open with a monthly or yearly plan.</span></p><button class="fa-go" type="submit" id="subBtn">Create my account</button>
-      <p class="fa-fine">By signing up you agree to sell honestly and deliver what customers order.</p>
+      <p class="fa-fine" id="signFine">By signing up you agree to sell honestly and deliver what customers order.</p>
           </div>
     </form>
       <div class="fa-small"><button type="button" data-back="fLogin">Already have an account? Log in</button></div>
@@ -505,7 +520,7 @@ html body .mz-nav .mz-btn{display:block;text-align:center;margin-top:12px;paddin
   <div id="dashNote"></div><div id="subNote"></div>
   <div class="card2 mystore" id="myStoreCard"><div class="ms-h"><b>My store</b><code id="storeUrl" hidden></code></div>
     <div class="pills"><a class="pill2" id="openUrl" target="_blank" rel="noopener">Visit store</a><button class="pill2" type="button" id="cpUrl">Copy link</button><a class="pill2" id="shareUrl" target="_blank" rel="noopener">Share on WhatsApp</a></div></div>
-  <div class="tabs" id="dtabs"><div class="ngrp"><span class="ngl">Business</span><button type="button" data-t="over" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></button><button type="button" data-t="prod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>My products</span></button><button type="button" data-t="ord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Orders</span></button><button type="button" data-t="cust"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5a3 3 0 0 1 0 6M18 14.8c2 .6 3 2.3 3 5.2"/></svg><span>Customers</span></button></div><div class="ngrp"><span class="ngl">Money</span><button type="button" data-t="money"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg><span>Payment records</span></button><button type="button" data-t="sub"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg><span>Subscription</span></button></div><div class="ngrp"><span class="ngl">Growth</span><button type="button" data-t="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13M9 8h6"/></svg><span>Training</span></button></div><div class="ngrp"><span class="ngl">Store</span><button type="button" data-t="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Store settings</span></button><button type="button" data-t="acc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Account</span></button></div></div>
+  <div class="tabs" id="dtabs"><div class="ngrp"><span class="ngl">Business</span><button type="button" data-t="over" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></button><button type="button" data-t="prod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>My products</span></button><button type="button" data-t="ord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Orders</span></button><button type="button" data-t="cust"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5a3 3 0 0 1 0 6M18 14.8c2 .6 3 2.3 3 5.2"/></svg><span>Customers</span></button></div><div class="ngrp"><span class="ngl">Money</span><button type="button" data-t="money"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg><span>Payment records</span></button><button type="button" data-t="sub"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg><span id="subTabLbl">Subscription</span></button></div><div class="ngrp"><span class="ngl">Growth</span><button type="button" data-t="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13M9 8h6"/></svg><span>Training</span></button><button type="button" data-t="cert" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></svg><span>Certificates</span></button></div><div class="ngrp"><span class="ngl">Store</span><button type="button" data-t="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Store settings</span></button><button type="button" data-t="acc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Account</span></button></div></div>
 
   <div id="pane-over">
     <div class="card2 prog" id="progCard"><div class="ring" id="ring"><b id="ringN">0%</b></div><div><h3>Get started</h3><p class="sub" id="progSub"></p><button type="button" class="linkbtn" id="progTog" style="padding:4px 0;font-size:14px">Show all steps</button></div><ul class="chk" id="chk"></ul></div>
@@ -524,6 +539,7 @@ html body .mz-nav .mz-btn{display:block;text-align:center;margin-top:12px;paddin
   </div>
 
   <div id="pane-learn" hidden><div id="learnBox"></div></div>
+  <div id="pane-cert" hidden><div id="certBox"></div></div>
 
   <div id="pane-ord" hidden><div class="lst" id="ordList"></div></div>
   <div id="pane-cust" hidden>
@@ -543,7 +559,8 @@ html body .mz-nav .mz-btn{display:block;text-align:center;margin-top:12px;paddin
 
   <div id="pane-sub" hidden>
     <div class="card2" id="subStatus"></div>
-    <h3 style="margin:22px 0 10px">Choose a plan</h3>
+    <div class="card2" id="shopOffer" hidden style="margin-top:16px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b>Open a shop</b><span class="sub" id="shopFrom"></span></div><p class="sub" style="margin:4px 0 10px">Sell what you learn. Your lessons stay with you.</p><button class="b2 ghost" type="button" id="seePlans">See shop plans</button></div>
+    <h3 style="margin:22px 0 10px" id="plansHead">Choose a plan</h3>
     <div class="plans" id="plans"></div>
     <h3 style="margin:22px 0 4px" id="trHead">Training, pay once</h3><p class="sub" style="margin:0 0 10px" id="trSub">Pick the lessons you want. Each is paid once and kept for good.</p>
     <div class="plans" id="trainPlans"></div>
@@ -635,6 +652,9 @@ html body .mz-nav .mz-btn{display:block;text-align:center;margin-top:12px;paddin
     <button type="button" data-t="ord"><svg viewBox="0 0 24 24"><path d="M5 9h14l-1.5 9a2 2 0 0 1-2 1.7h-7a2 2 0 0 1-2-1.7z"/><path d="M9 9l2-5M15 9l-2-5"/></svg>Orders</button>
     <button type="button" data-t="prod"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Products</button>
     <button type="button" data-t="learn"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>Learn</button>
+    <button type="button" data-t="cert" style="display:none"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></svg>Certificates</button>
+    <button type="button" data-t="sub" style="display:none"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>Payments</button>
+    <button type="button" data-t="acc" style="display:none"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Account</button>
     <button type="button" data-t="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</button>
   </nav>
 </section>
@@ -812,21 +832,31 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
   var PICK='';try{var qi=new URLSearchParams(location.search).get('item');if(qi&&/^(basic|pro|skill:[a-z]{2,20}|tier:(standard|plus|premium))$/.test(qi)){PICK=qi;localStorage.setItem('mz-item',qi)}else PICK=localStorage.getItem('mz-item')||''}catch(e){}
   var PRE=null;
   function applyPick(){if(!PICK)return;var it=PICK;PICK='';try{localStorage.removeItem('mz-item')}catch(e){}
-    if(it==='pro'){buy('pro');return}
+    if((it==='pro'||it.indexOf('skill:')===0)&&!LOADED){PEND=it;return}
+    if(it==='pro'){if(READY.length)buy('pro');else go('learn');return}
+    if(it.indexOf('skill:')===0&&READY.indexOf(it.slice(6))<0){tellMe(it.slice(6),true);go('learn');return}
     if(it.indexOf('tier:')===0){TIER=it.slice(5);drawSub();return}
     PRE=it==='basic'?{path:'basic',skill:null}:{path:'skill',skill:it.slice(6)};
     if(TR){TR.path=PRE.path;TR.skill=PRE.skill;PRE=null}go('learn')}
   var KIND='shop',WANT=false;
   function setKind(k){KIND=k;$$('input[name=kind]').forEach(function(i){i.checked=i.value===k});$('#kShop').classList.toggle('on',k==='shop');$('#kTrain').classList.toggle('on',k==='trainee');$('#kFran').classList.toggle('on',k==='franchise');
-    var fr=k==='franchise';$('#franBox').hidden=!fr;$('#subBtn').textContent=fr?'Sign up as a franchise':k==='trainee'?'Sign up for training':'Create my account';
+    var fr=k==='franchise';$('#franBox').hidden=!fr;$('#subBtn').textContent=fr?'Sign up as a franchise':k==='trainee'?'Create my learning account':'Create my account';
+    $('#faTag').textContent=k==='trainee'?'LEARNER':'SELLER';
+    $('#signFine').innerHTML=k==='trainee'?'By signing up you agree to the MOZLYT <a href="terms.html" target="_blank" rel="noopener">terms</a> and <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.':'By signing up you agree to sell honestly and deliver what customers order.';
     $('#shopFields').hidden=true;$('#phHint').hidden=k!=='shop';$('#sStore').required=false;$('#sSlug').required=false;
-    $('#kindNote').textContent=fr?'Next step: upload your ID (certificate optional) and agree to the terms.':k==='trainee'?'You will get your own training dashboard. Choose your lessons and pay once. You can add a shop later.':'Start with a free trial. After that, keep your store open with a monthly or yearly plan.'}
+    $('#kindNote').textContent=fr?'Next step: upload your ID (certificate optional) and agree to the terms.':k==='trainee'?'You get your own learning dashboard. The business lessons are free. You can add a shop later.':'Start with a free trial. After that, keep your store open with a monthly or yearly plan.'}
   $$('input[name=kind]').forEach(function(i){i.onchange=function(){setKind(i.value)}});
   function pickName(){return PICK.indexOf('tier:')===0?cap(PICK.slice(5))+' shop plan':PICK==='basic'?'Business lessons (Basic)':PICK==='pro'?'Pro: everything':PICK.indexOf('skill:')===0?skName(PICK.slice(6)):''}
   /* franchise sign-up and verification now live on franchise.html (31 Dec 2026); only the fee payment after approval stays here */
   try{if(new URLSearchParams(location.search).get('kind')==='franchise'&&!MZ.loggedIn()){location.replace('franchise.html?signup=1')}}catch(e){}
   try{var qk=new URLSearchParams(location.search).get('kind');if(qk==='trainee'||qk==='shop'||qk==='franchise'){try{if(qk==='franchise')localStorage.setItem('mz-fran','1');else localStorage.removeItem('mz-fran')}catch(e){}setKind(qk);WANT=true;$('#kindPick').hidden=true;
-    var T={trainee:['Sign up for training','Create your account to start learning. The business lessons are free.'],franchise:['Sign up as a franchise','Create your account and tell us where you want to open your MOZLYT branch.'],shop:['Take a shop','Create your account and your dashboard opens straight away. Your first 7 days are free. Cancel any time.']}[qk];SIGNT=[T[0],T[1]];$('#authTitle').textContent=T[0];$('#authSub').textContent=T[1];if((qk==='trainee'||qk==='shop')&&PICK){$('#kindNote').textContent='You chose: '+pickName()+'. Create your account and your dashboard opens with it.'+(PICK==='basic'?' The business lessons are free.':PICK.indexOf('tier:')===0?' Your free trial starts now. Pay when you are ready to keep the store open.':' You pay once there.')}}}catch(e){}
+    var T={trainee:['Sign up to learn','Start today with the free business lessons.'],franchise:['Sign up as a franchise','Create your account and tell us where you want to open your MOZLYT branch.'],shop:['Take a shop','Create your account and your dashboard opens straight away. Your first 7 days are free. Cancel any time.']}[qk];SIGNT=[T[0],T[1]];$('#authTitle').textContent=T[0];$('#authSub').textContent=T[1];if((qk==='trainee'||qk==='shop')&&PICK){$('#kindNote').textContent='You chose: '+pickName()+'. Create your account and your dashboard opens with it.'+(PICK==='basic'?' The business lessons are free.':PICK.indexOf('tier:')===0?' Your free trial starts now. Pay when you are ready to keep the store open.':' You pay once there.')}
+    if(qk==='trainee'){try{document.title='Learn with MOZLYT'}catch(e){}if(PICK&&PICK!=='basic'&&PICK.indexOf('tier:')!==0)soonCheck()}}}catch(e){}
+  /* a skill (or Pro) picked on the career page may have no lessons yet: say so plainly, with nothing to pay (1 Jan 2027) */
+  function soonCheck(){var it=PICK;var t=setInterval(function(){if(!window.MZ||!MZ.rpc)return;clearInterval(t);MZ.rpc('training_catalog',{}).then(function(cat){
+      var ready=(cat||[]).filter(function(c){return c.skill}).map(function(c){return c.skill});
+      var soon=it==='pro'?!ready.length:ready.indexOf(it.slice(6))<0;if(!soon||PICK!==it)return;
+      $('#kindNote').innerHTML='You picked <b>'+esc(pickName())+'</b>. '+(it==='pro'?'The skills are':'Its lessons are')+' coming soon, so there is nothing to pay now. Start with the free business lessons and we will tell you when '+(it==='pro'?'they open':'it opens')+'.'},function(){})},150);setTimeout(function(){clearInterval(t)},8000)}
 
   /* ----- payment reminder pop-up: shown every time a seller opens the dashboard until a plan has more than a week left ----- */
   function payPop(){
@@ -843,11 +873,11 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
     $('#ppYes').onclick=function(){close();var sb=$('[data-t=sub]');if(sb)sb.click();else go('sub');try{window.scrollTo(0,0)}catch(e){}};
   }
   /* ----- tabs ----- */
-  var PANES=['over','prod','ord','cust','money','learn','sub','set','acc','fr','more'];
+  var PANES=['over','prod','ord','cust','money','learn','cert','sub','set','acc','fr','more'];
   function flag(k,set){var key='mz-f-'+(ME?ME.id:'x')+'-'+k;try{if(set){localStorage.setItem(key,'1');return true}return localStorage.getItem(key)==='1'}catch(e){return false}}
   function go(t){if(t==='fr'){location.href='franchise.html';return}PANES.forEach(function(x){show('pane-'+x,x===t)});$$('#dtabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
-    var bt=['over','prod','ord','learn'].indexOf(t)>-1?t:'more';$$('#bnav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===bt)});
-    if(t==='learn'){flag('learn',true);loadTrain()}if(t==='set'&&window.MZLook&&!window.__lkDone){window.__lkDone=1;MZLook.mount('#shopLook',{franchise:false})}if(t==='cust')loadCust();if(t==='money'&&window.MZLedger)MZLedger.mount('#pane-money',{rpc:'seller_ledger',title:'Payment records',note:'Every payment from your customers, what went to your franchise and to MOZLYT, and what you keep, with a running balance. Only completed payments are counted. Orders where the customer paid you directly (cash or your own MoMo) are not listed here.',k:{inNote:'paid by your customers',out:'',outNote:'franchise share, fees and subscriptions',net:'Your balance',netNote:'money in minus money out'}});if(t==='fr')loadFr();try{window.scrollTo(0,0)}catch(e){}}
+    var bt=isTrainee()?(['learn','cert','sub','acc'].indexOf(t)>-1?t:'learn'):(['over','prod','ord','learn'].indexOf(t)>-1?t:'more');$$('#bnav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===bt)});
+    if(t==='learn'){flag('learn',true);loadTrain()}if(t==='cert')loadTrain(drawCerts);if(t==='set'&&window.MZLook&&!window.__lkDone){window.__lkDone=1;MZLook.mount('#shopLook',{franchise:false})}if(t==='cust')loadCust();if(t==='money'&&window.MZLedger)MZLedger.mount('#pane-money',{rpc:'seller_ledger',title:'Payment records',note:'Every payment from your customers, what went to your franchise and to MOZLYT, and what you keep, with a running balance. Only completed payments are counted. Orders where the customer paid you directly (cash or your own MoMo) are not listed here.',k:{inNote:'paid by your customers',out:'',outNote:'franchise share, fees and subscriptions',net:'Your balance',netNote:'money in minus money out'}});if(t==='fr')loadFr();try{window.scrollTo(0,0)}catch(e){}}
   $$('#dtabs button,#bnav button').forEach(function(b){b.onclick=function(){go(b.dataset.t)}});
   $$('#pane-more [data-go]').forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
   $('#moreOut').onclick=function(){$('#btnOut').click()};
@@ -873,15 +903,18 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
       show('dashView',true);if(ME.franchise&&location.search.indexOf('own=1')<0){location.replace('franchise.html');return}
       paint();if(isTrainee())go('learn');applyPick();if(window.mzAppPop)setTimeout(window.mzAppPop,900);if(!isTrainee()&&!ME.franchise)setTimeout(payPop,1600);
       if(ME.status==='suspended')note(dashNote,'err','Your store is paused. Please contact MOZLYT on WhatsApp.');
-      return Promise.all([MZ.q('products','select=id,category,name,photo,suggested_price,status,weight_kg&order=sort,name'),MZ.q('seller_products','select=product_id,price,active,weight_kg&seller_id=eq.'+ME.id),MZ.q('orders','select=*&seller_id=eq.'+ME.id+'&order=created_at.desc&limit=200'),MZ.q('billing_settings','select=*&id=eq.1'),MZ.q('subscription_payments','select=*&seller_id=eq.'+ME.id+'&order=created_at.desc&limit=50'),MZ.rpc('get_my_prices').catch(function(){return null}),MZ.q('franchise_product_prices','select=product_id,price').catch(function(){return []})]);
+      return Promise.all([MZ.q('products','select=id,category,name,photo,suggested_price,status,weight_kg&order=sort,name'),MZ.q('seller_products','select=product_id,price,active,weight_kg&seller_id=eq.'+ME.id),MZ.q('orders','select=*&seller_id=eq.'+ME.id+'&order=created_at.desc&limit=200'),MZ.q('billing_settings','select=*&id=eq.1'),MZ.q('subscription_payments','select=*&seller_id=eq.'+ME.id+'&order=created_at.desc&limit=50'),MZ.rpc('get_my_prices').catch(function(){return null}),MZ.q('franchise_product_prices','select=product_id,price').catch(function(){return []}),MZ.q('courses','select=skill&skill=not.is.null').catch(function(){return []}),MZ.q('skill_interest','select=skill').catch(function(){return []})]);
       }
-    }).then(function(r){if(!r)return;setTimeout(function(){try{if(location.hash==='#sub'){var sb=$('[data-t=sub]');if(sb)sb.click()}}catch(e){}},500);PAYINFO=r[5]||'';PRODUCTS=r[0];MINE={};r[1].forEach(function(x){MINE[x.product_id]=x});ORDERS=r[2];BILL=(r[3]&&r[3][0])||{monthly_price:0,yearly_price:0,pay_instructions:''};PAYS=r[4]||[];FPP={};if(r[5]&&r[5].franchise_live&&!ME.franchise)(r[6]||[]).forEach(function(x){FPP[x.product_id]=Number(x.price)});if(r[5]&&typeof r[5]==='object')BILL=Object.assign({},BILL,r[5]);if(r[5].franchise_country){MZ.setCountry(r[5].franchise_country);if((r[5].pay_method||(MZ.cc==='gh'?'paystack':'manual'))!=='paystack'){var pn=$('#payNow');if(pn)pn.style.display='none'}BILL.pay_method=r[5].pay_method||(MZ.cc==='gh'?'paystack':'manual');}drawAll()},function(er){
+    }).then(function(r){if(!r)return;setTimeout(function(){try{if(location.hash==='#sub'){var sb=$('[data-t=sub]');if(sb)sb.click()}}catch(e){}},500);PAYINFO=r[5]||'';PRODUCTS=r[0];MINE={};r[1].forEach(function(x){MINE[x.product_id]=x});ORDERS=r[2];BILL=(r[3]&&r[3][0])||{monthly_price:0,yearly_price:0,pay_instructions:''};PAYS=r[4]||[];READY=[];(r[7]||[]).forEach(function(x){if(x.skill&&READY.indexOf(x.skill)<0)READY.push(x.skill)});WANTSK=(r[8]||[]).map(function(x){return x.skill});FPP={};if(r[5]&&r[5].franchise_live&&!ME.franchise)(r[6]||[]).forEach(function(x){FPP[x.product_id]=Number(x.price)});if(r[5]&&typeof r[5]==='object')BILL=Object.assign({},BILL,r[5]);if(r[5].franchise_country){MZ.setCountry(r[5].franchise_country);if((r[5].pay_method||(MZ.cc==='gh'?'paystack':'manual'))!=='paystack'){var pn=$('#payNow');if(pn)pn.style.display='none'}BILL.pay_method=r[5].pay_method||(MZ.cc==='gh'?'paystack':'manual');}drawAll();LOADED=true;if(PEND){PICK=PEND;PEND='';applyPick()}},function(er){
       if(er.status===401||/JWT|expired/i.test(er.message)){MZ.signOut();show('dashView',false);show('authView',true);view('fLogin');note(authNote,'info','Please log in again.')}else{show('authView',true);view('fLogin');note(authNote,'err',er.message)}});
   }
   function storeUrl(){return(ME.custom_domain&&false?('https://'+ME.custom_domain+'/'):MZ.siteUrl+'store.html?s='+ME.store_slug)}
   function isTrainee(){return !!(ME&&ME.account_type==='trainee'&&!ME.franchise)}
   function applyMode(){var t=isTrainee();
-    $$('#dtabs [data-t=over],#dtabs [data-t=prod],#dtabs [data-t=ord],#dtabs [data-t=cust],#dtabs [data-t=set],#bnav [data-t=over],#bnav [data-t=prod],#bnav [data-t=ord],#pane-more [data-go=set],#pane-more [data-go=cust]').forEach(function(b){b.style.display=t?'none':''});var ms=$('#myStoreCard');if(ms)ms.style.display=t?'none':''}
+    $$('#dtabs [data-t=over],#dtabs [data-t=prod],#dtabs [data-t=ord],#dtabs [data-t=cust],#dtabs [data-t=set],#dtabs [data-t=money],#bnav [data-t=over],#bnav [data-t=prod],#bnav [data-t=ord],#bnav [data-t=more],#pane-more [data-go=set],#pane-more [data-go=cust],#pane-more [data-go=money]').forEach(function(b){b.style.display=t?'none':''});var ms=$('#myStoreCard');if(ms)ms.style.display=t?'none':'';
+    /* learners get their own tabs: Learn, Certificates, Payments, Account (1 Jan 2027) */
+    $$('#dtabs [data-t=cert],#bnav [data-t=cert],#bnav [data-t=sub],#bnav [data-t=acc]').forEach(function(b){b.style.display=t?'':'none'});
+    var sl=$('#subTabLbl');if(sl)sl.textContent=t?'Payments':'Subscription'}
   function paint(){
     applyMode();
     ['#tabFr','#moreFr'].forEach(function(q){var e=$(q);if(e)e.style.display=ME.franchise?'':'none'});
@@ -903,7 +936,7 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
   function hasSk(k){return !!(ME&&(allSk()||(ME.skills_unlocked||[]).indexOf(k)>-1||(ME.tier==='premium'&&daysLeft()>0&&ME.free_skill===k)))}
   function freeAvail(){return !!(ME&&ME.tier==='premium'&&daysLeft()>0&&!ME.free_skill&&!allSk())}
   function hasTraining(){return !!(hasBiz()||allSk()||(ME&&((ME.skills_unlocked||[]).length||ME.free_skill)))}
-  var SKSEL='';
+  var SKSEL='',READY=[],WANTSK=[],SHOWPLANS=false,LOADED=false,PEND='';
   function dflt(n){return MZ.cc==='gh'?n:null}
   function skPrice(k){var v=BILL['skill_'+k];return v!=null?v:dflt(100)}
   function skName(k){var r=SKILLS.filter(function(x){return x[0]===k})[0];return r?r[1]:k}
@@ -918,7 +951,7 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
     var d=daysLeft(),live=d>0,box=$('#subStatus'),nt=$('#subNote');
     var until=ME.sub_expires_at?new Date(ME.sub_expires_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
     var planTxt=ME.plan?(cap(ME.tier||'standard')+' &middot; '+(ME.plan==='yearly'?'Yearly':'Monthly')):'Free trial';
-    box.innerHTML=isTrainee()?'<b>Training account</b><br>'+(hasTraining()?'Your lessons are open.':'Pick your lessons below and pay once.')+' You do not have a shop yet. Choose a shop plan below to open one.':ME.franchise?'<b style="color:#14663f">MOZLYT franchise partner</b><br>Your shop (with ad tracking and your own address) and every lesson and skill are included. Open the Franchise tab to manage your recruits.':live?'<b style="color:#14663f">Your store is live</b><br>'+planTxt+' &middot; active until <b>'+until+'</b> ('+d+' day'+(d===1?'':'s')+' left)':'<b style="color:#B3261E">Your store is closed</b><br>Your subscription ended'+(until?' on '+until:'')+'. Customers see a closed page until you renew. Your products and orders are safe.'+(ME.training_paid?'<br>Your training stays open.':'');
+    box.innerHTML=isTrainee()?'<b>Your lessons</b><br>'+(hasBiz()?'The business lessons are open to you.':'Pay once below to open the business lessons.')+((ME.skills_unlocked||[]).length?'<br>Skills: '+ME.skills_unlocked.map(function(k){return esc(skName(k))}).join(', ')+'.':''):ME.franchise?'<b style="color:#14663f">MOZLYT franchise partner</b><br>Your shop (with ad tracking and your own address) and every lesson and skill are included. Open the Franchise tab to manage your recruits.':live?'<b style="color:#14663f">Your store is live</b><br>'+planTxt+' &middot; active until <b>'+until+'</b> ('+d+' day'+(d===1?'':'s')+' left)':'<b style="color:#B3261E">Your store is closed</b><br>Your subscription ended'+(until?' on '+until:'')+'. Customers see a closed page until you renew. Your products and orders are safe.'+(ME.training_paid?'<br>Your training stays open.':'');
     if(!isTrainee()&&!ME.franchise){box.insertAdjacentHTML('beforeend','<div style="margin-top:12px">'+(!ME.plan&&live?'<div class="sub" style="margin-bottom:8px">Your free trial has <b>'+d+' day'+(d===1?'':'s')+'</b> left. If it is not for you, cancel below and nothing is charged.</div>':'')+(ME.cancel_requested?'<span class="tag">Cancelled. It will not renew'+(until?' after '+until:'')+'.</span> <button class="b2 ghost" id="btnKeep" type="button">Keep my subscription</button>':'<button class="b2 ghost" id="btnCancel" type="button">Cancel subscription</button>')+'</div>');
       var cb=$('#btnCancel')||$('#btnKeep');if(cb)cb.onclick=async function(){var on=cb.id==='btnCancel';if(on&&!(await mzConfirm('Cancel your subscription? Your store stays open until the end of the period you have, then it will not renew.')))return;cb.disabled=true;MZ.rpc('cancel_my_subscription',{p_on:on}).then(function(){ME.cancel_requested=on;paint();flash(on?'Subscription cancelled':'Subscription kept')},function(er){cb.disabled=false;flash(er.message)})}}
     nt.innerHTML='';
@@ -938,9 +971,16 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
     function trCard(v,title,price,sub,lis,extra){return'<label class="plan'+(TIER===v?' on':'')+'"><input type="radio" name="tier" value="'+v+'"'+(TIER===v?' checked':'')+'><b>'+title+'</b><span class="pr">'+MZ.money(price)+'</span><small>'+sub+'</small>'+(extra||'')+'<ul>'+lis.map(function(f){return'<li>'+esc(f)+'</li>'}).join('')+'</ul></label>'}
     var tc=[];
     if(!hasBiz())tc.push(trCard('tr-basic','Basic',BILL.training_price!=null?BILL.training_price:dflt(100),'one time',['Business lessons: sell and offer services','No shop included']));
-    if(lockedSk.length)tc.push(trCard('tr-skill','Standard: one skill',skPrice(SKSEL),'one time, you choose the skill',['All lessons for your skill','Pay again for another skill later'],'<select id="skSel" style="margin:8px 0;width:100%">'+lockedSk.map(function(k){return'<option value="'+k[0]+'"'+(k[0]===SKSEL?' selected':'')+'>'+esc(k[1])+' &middot; '+MZ.money(skPrice(k[0]))+'</option>'}).join('')+'</select>'));
-    if(!allSk())tc.push(trCard('tr-pro','Pro: everything',BILL.training_pro_price!=null?BILL.training_pro_price:dflt(150),'one time',['Business lessons','Every skill, now and later']));
+    var lockedReady=lockedSk.filter(function(k){return READY.indexOf(k[0])>-1});if(lockedReady.length&&READY.indexOf(SKSEL)<0)SKSEL=lockedReady[0][0];if(!lockedReady.length&&TIER==='tr-skill')TIER='standard';if(!READY.length&&TIER==='tr-pro')TIER='standard';
+    if(lockedReady.length)tc.push(trCard('tr-skill','Standard: one skill',skPrice(SKSEL),'one time, you choose the skill',['All lessons for your skill','Pay again for another skill later'],'<select id="skSel" aria-label="Choose your skill" style="margin:8px 0;width:100%">'+lockedReady.map(function(k){return'<option value="'+k[0]+'"'+(k[0]===SKSEL?' selected':'')+'>'+esc(k[1])+' &middot; '+MZ.money(skPrice(k[0]))+'</option>'}).join('')+'</select>'));
+    function soonCard(title,txt){return'<div class="plan" style="opacity:.75"><b>'+title+' <span class="tag">Coming soon</span></b><small>'+txt+'</small></div>'}
+    if(lockedSk.length&&!lockedReady.length)tc.push(soonCard('One skill','From '+MZ.money(skPrice(lockedSk[0][0]))+', paid once. Opens when the first skill is ready.'));
+    if(!allSk()&&!READY.length)tc.push(soonCard('Pro: every skill',MZ.money(BILL.training_pro_price!=null?BILL.training_pro_price:dflt(150))+', paid once. On sale again when skills are ready.'));
+    if(!allSk()&&READY.length)tc.push(trCard('tr-pro','Pro: everything',BILL.training_pro_price!=null?BILL.training_pro_price:dflt(150),'one time',['Business lessons','Every skill, now and later']));
     $('#trainPlans').innerHTML=tc.length?'<div class="tiers">'+tc.join('')+'</div>':'';$('#trHead').hidden=!tc.length;$('#trSub').hidden=!tc.length;
+    var tv=isTrainee();$('#shopOffer').hidden=!tv||SHOWPLANS;$('#plansHead').hidden=tv&&!SHOWPLANS;$('#plans').hidden=tv&&!SHOWPLANS;$('#shopFrom').textContent='from '+MZ.money(BILL.monthly_price)+' a month';
+    $('#seePlans').onclick=function(){SHOWPLANS=true;TIER='standard';drawSub();var h=$('#plansHead');if(h)h.scrollIntoView({behavior:'smooth'})};
+    if(tv){$('#trHead').textContent='Learn more';$('#fPayBox').hidden=!(isTr()||SHOWPLANS)}
     if(freeAvail())$('#trSub').innerHTML='Your Premium shop includes <b>one free skill</b>. Open the Training tab and choose it. Or buy more below.';else $('#trSub').textContent='Pick the lessons you want. Each is paid once and kept for good.';
     $$('#plans input[name=tier],#trainPlans input[name=tier]').forEach(function(i){i.onchange=function(){TIER=i.value;drawSub()}});
     var ss=$('#skSel');if(ss)ss.onchange=function(e){SKSEL=ss.value;TIER='tr-skill';drawSub()};
@@ -1068,19 +1108,33 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
   /* ----- training ----- */
   var TR=null;
   var PATHS=[['basic','Basic business skill','Free. How to sell products, or become a service provider.'],['sell','Sell products','Take a shop and learn how to sell with confidence.'],['service','Offer a service','Get clients, book them and keep them coming back.'],['skill','Learn a skill','Massage, beauty, fashion and more.']];
-  function loadTrain(){var box=$('#learnBox');
-    if(TR){drawTrain();return}
-    box.innerHTML='<div class="empty">Loading lessons...</div>';
-    Promise.all([MZ.q('courses','select=*&order=sort,id'),MZ.q('lessons','select=*&order=course_id,sort,id'),MZ.q('lesson_progress','select=lesson_id')]).then(function(r){if(TR){drawTrain();return}TR={c:r[0],l:r[1],p:{},course:null,lesson:null,path:PRE?PRE.path:null,skill:PRE?PRE.skill:null};PRE=null;r[2].forEach(function(x){TR.p[x.lesson_id]=1});drawTrain()},function(er){box.innerHTML='<div class="msg err">'+esc(er.message)+'</div>'})}
+  function loadTrain(cb){var box=$('#learnBox');cb=cb||drawTrain;
+    if(TR){cb();return}
+    box.innerHTML='<div class="empty">Loading lessons...</div>';if(cb!==drawTrain)$('#certBox').innerHTML='<div class="empty">Loading...</div>';
+    Promise.all([MZ.q('courses','select=*&order=sort,id'),MZ.q('lessons','select=*&order=course_id,sort,id'),MZ.q('lesson_progress','select=lesson_id,done_at')]).then(function(r){if(TR){cb();return}TR={c:r[0],l:r[1],p:{},course:null,lesson:null,path:PRE?PRE.path:null,skill:PRE?PRE.skill:null};PRE=null;r[2].forEach(function(x){TR.p[x.lesson_id]=x.done_at||1});cb()},function(er){var m='<div class="msg err">'+esc(er.message)+'</div>';box.innerHTML=m;$('#certBox').innerHTML=m})}
+  /* the day the last lesson of a course was finished (for the certificate) */
+  function finishedOn(cid){var t=0;lessonsOf(cid).forEach(function(l){var v=TR.p[l.id];if(typeof v==='string'){var x=Date.parse(v);if(x>t)t=x}});return t?new Date(t):new Date()}
+  function courseDone(c){var n=lessonsOf(c.id).length;return n>0&&doneOf(c.id)>=n}
+  /* "Tell me": a learner asks to hear when a skill opens (skill_interest, 1 Jan 2027) */
+  function tellMe(k,quiet){if(WANTSK.indexOf(k)>-1){if(!quiet)flash('We will tell you when '+skName(k)+' opens.');return Promise.resolve()}
+    return MZ.q('skill_interest','on_conflict=user_id,skill',{method:'POST',body:{skill:k},prefer:'resolution=ignore-duplicates,return=minimal'}).then(function(){WANTSK.push(k);if(!quiet)flash('Done. We will tell you when '+skName(k)+' opens.');if(TR)drawTrain()},function(er){if(!quiet)flash(er.message)})}
   function lessonsOf(cid){return TR.l.filter(function(l){return l.course_id===cid})}
   function doneOf(cid){return lessonsOf(cid).filter(function(l){return TR.p[l.id]}).length}
   function embed(u){var m=/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,15})/.exec(u||'');return m?'https://www.youtube.com/embed/'+m[1]:''}
-  function certificate(C){var nm=(ME&&(ME.full_name||ME.store_name))||'Learner',d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),id='MZ-'+(ME&&ME.id?String(ME.id).slice(0,6).toUpperCase():'000000')+'-'+C.id;
-    var h='<!doctype html><html><head><meta charset="utf-8"><title>Certificate - '+esc(C.title)+'</title><style>@page{size:A4 landscape;margin:0}body{margin:0;background:#eef2ee;font-family:Georgia,serif;color:#0E2A47}.c{box-sizing:border-box;width:297mm;height:210mm;margin:0 auto;background:#fff;border:14px double #1F9D6B;padding:22mm 24mm;text-align:center;display:flex;flex-direction:column;justify-content:center}.lg{font:800 26px Arial,sans-serif;letter-spacing:3px}.lg span{color:#1F9D6B}h1{font-size:46px;margin:18px 0 6px;letter-spacing:2px}.s{font:16px Arial,sans-serif;color:#5B6B7A}.n{font-size:40px;margin:14px 0;border-bottom:2px solid #C99A49;display:inline-block;padding:0 28px 6px;align-self:center}.t{font-size:28px;font-weight:bold;margin:10px 0 18px}.f{display:flex;justify-content:space-between;margin-top:26px;font:14px Arial,sans-serif;color:#5B6B7A}.pb{text-align:center;margin:14px}@media print{body{background:#fff}.pb{display:none}}</style></head><body><div class="c"><div class="lg">MOZ<span>LYT</span></div><h1>CERTIFICATE OF COMPLETION</h1><div class="s">This certifies that</div><div class="n">'+esc(nm)+'</div><div class="s">has successfully completed every lesson of</div><div class="t">'+esc(C.title)+'</div><div class="s">MOZLYT Training Academy, Accra, Ghana</div><div class="f"><span>Date: '+d+'</span><span>Certificate no. '+id+'</span><span>mozlyt.com</span></div></div><div class="pb"><button onclick="print()" style="padding:12px 22px;font-size:16px">Print or save as PDF</button></div></body></html>';
-    var w=window.open('','_blank');if(!w){flash('Allow pop-ups to open your certificate');return}w.document.open();w.document.write(h);w.document.close()}
+  function certificate(C){var nm=(ME&&(ME.full_name||ME.store_name))||'Learner',d=finishedOn(C.id).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),id='MZ-'+(ME&&ME.id?String(ME.id).slice(0,6).toUpperCase():'000000')+'-'+C.id;
+    var v=$('#certView');v.innerHTML='<div class="cv-bar"><button class="b2 ghost" type="button" id="cvClose">&larr; Back</button><button class="btn primary" type="button" id="cvPrint">Save as PDF</button></div><div class="cv-page"><div class="cv-c"><div class="cv-lg">MOZ<span>LYT</span></div><h2>CERTIFICATE OF COMPLETION</h2><div class="cv-s">This certifies that</div><div class="cv-n">'+esc(nm)+'</div><div class="cv-s">has completed every lesson of</div><div class="cv-t">'+esc(C.title)+'</div><div class="cv-s">MOZLYT Training Academy, Accra, Ghana</div><div class="cv-f"><span>Finished '+esc(d)+'</span><span>Certificate no. '+esc(id)+'</span><span>mozlyt.com</span></div></div></div>';
+    v.hidden=false;document.body.classList.add('cv-open');try{window.scrollTo(0,0)}catch(e){}
+    $('#cvClose').onclick=function(){v.hidden=true;v.innerHTML='';document.body.classList.remove('cv-open')};
+    $('#cvPrint').onclick=function(){try{window.print()}catch(e){flash('Use your browser menu to print or save this page')}}}
+  function drawCerts(){var box=$('#certBox'),done=TR.c.filter(courseDone),rest=TR.c.filter(function(c){return !courseDone(c)&&lessonsOf(c.id).length&&(!c.skill||hasSk(c.skill))});
+    box.innerHTML='<h2 style="margin:0 0 4px;font-size:24px">Certificates</h2><p class="sub">One for every course you finish.</p>'+
+      (done.length?'<div class="lst">'+done.map(function(c){return'<div class="it"><div class="h"><b>'+esc(c.title)+'</b><button class="b2" type="button" data-cv="'+c.id+'">View</button></div><div class="m">Finished '+esc(finishedOn(c.id).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))+'</div></div>'}).join('')+'</div>':'<div class="empty">Finish every lesson of a course to get its certificate.</div>')+
+      (rest.length?'<h3 class="sec">Still to finish</h3><div class="lst">'+rest.map(function(c){var n=lessonsOf(c.id).length,dn=doneOf(c.id);return'<div class="it"><div class="h"><b>'+esc(c.title)+'</b><span class="m">'+(n-dn)+' lesson'+(n-dn===1?'':'s')+' left</span></div><div class="bar"><i style="width:'+Math.round(dn/n*100)+'%"></i></div></div>'}).join('')+'</div>':'');
+    $$('#certBox [data-cv]').forEach(function(b){b.onclick=function(){var C=TR.c.filter(function(x){return x.id===Number(b.dataset.cv)})[0];if(C)certificate(C)}})}
   function drawTrain(){var box=$('#learnBox');
     if(TR.lesson){var L=TR.l.filter(function(x){return x.id===TR.lesson})[0],all=lessonsOf(L.course_id),i=all.indexOf(L),nx=all[i+1],done=!!TR.p[L.id],em=embed(L.video_url);
-      box.innerHTML='<button class="linkbtn" id="bk" type="button">&larr; Back to lessons</button><div class="card2" style="margin-top:12px"><p class="sub" style="margin:0 0 6px">Lesson '+(i+1)+' of '+all.length+'</p><h2 style="margin:0 0 14px;font-size:24px">'+esc(L.title)+'</h2>'+
+      box.innerHTML='<button class="linkbtn" id="bk" type="button">&larr; Back to lessons</button><div class="card2" style="margin-top:12px"><p class="sub" style="margin:0 0 6px">Lesson '+(i+1)+' of '+all.length+'</p><div class="ldots">'+all.map(function(x){return'<i class="'+(x.id===L.id?'c':TR.p[x.id]?'d':'')+'"></i>'}).join('')+'</div><h2 style="margin:0 0 14px;font-size:24px">'+esc(L.title)+'</h2>'+
+        (isTrainee()&&/store settings|my products|orders tab|your dashboard|store link|pixel id/i.test(L.body||'')?'<div class="shopnote">You do not have a shop yet. Read this to learn how it works, then open a shop when you are ready.</div>':'')+
         (em?'<div class="vid"><iframe src="'+em+'" allowfullscreen loading="lazy" title="Lesson video"></iframe></div>':(L.video_url?'<p><a class="btn ghost" target="_blank" rel="noopener" href="'+esc(L.video_url)+'">Watch the video</a></p>':''))+
         '<div class="lbody">'+esc(L.body||'')+'</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn primary" id="mk" type="button">'+(done?'Completed (tap to undo)':'Mark as complete')+'</button>'+(nx?'<button class="btn ghost" id="nx" type="button">Next lesson</button>':'')+'</div></div>';
       $('#bk').onclick=function(){TR.lesson=null;drawTrain()};
@@ -1094,24 +1148,45 @@ function copy(t){return(navigator.clipboard&&navigator.clipboard.writeText?navig
     function cards(list){return'<div class="lst">'+(list.map(function(c){var n=lessonsOf(c.id).length,d=doneOf(c.id);return'<div class="it"><b style="font-size:17px">'+esc(c.title)+'</b><div class="m">'+esc(c.summary||'')+'</div><div class="bar"><i style="width:'+(n?Math.round(d/n*100):0)+'%"></i></div><div class="h"><span class="m">'+d+' of '+n+' lessons done'+(n&&d>=n?' &middot; Certificate ready':'')+'</span><button class="b2" data-id="'+c.id+'" type="button">'+(d?(d>=n&&n?'Review':'Continue'):'Start')+'</button></div></div>'}).join('')||'<div class="empty">New lessons are coming soon.</div>')+'</div>'}
     function lockCard(what,item,price,sk){var h='<div class="empty" style="text-align:left"><b>'+what+'</b><br>Pay once to open these lessons. Price: <b>'+MZ.money(price)+'</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="b2" data-buy="'+item+'" type="button">Get these lessons</button>';
       if(sk&&freeAvail())h+='<button class="b2 ghost" data-free="'+sk+'" type="button">Use my free Premium skill</button>';
-      if(!allSk())h+='<button class="b2 ghost" data-buy="pro" type="button">Everything for '+MZ.money(BILL.training_pro_price!=null?BILL.training_pro_price:dflt(150))+'</button>';
+      if(!allSk()&&READY.length)h+='<button class="b2 ghost" data-buy="pro" type="button">Everything for '+MZ.money(BILL.training_pro_price!=null?BILL.training_pro_price:dflt(150))+'</button>';
       return h+'<button class="linkbtn" data-rf type="button">I have paid, refresh</button></div></div>'}
     function bindLocks(){$$('#learnBox [data-buy]').forEach(function(b){b.onclick=function(){buy(b.dataset.buy)}});
+      $$('#learnBox [data-tell]').forEach(function(b){b.onclick=function(){b.disabled=true;tellMe(b.dataset.tell).then(function(){b.disabled=false})}});
       $$('#learnBox [data-free]').forEach(function(b){b.onclick=async function(){if(!(await mzConfirm('Use your free Premium skill on '+skName(b.dataset.free)+'? You can only choose once.')))return;b.disabled=true;MZ.rpc('choose_free_skill',{p_skill:b.dataset.free}).then(function(){return refreshMe(loadTrain)}).then(function(){flash('Skill unlocked')},function(er){flash(er.message);b.disabled=false})}});
       $$('#learnBox [data-rf]').forEach(function(b){b.onclick=function(){busy(b,true,'Checking...');refreshMe(loadTrain).then(function(){if(!hasTraining())flash('Not confirmed yet. We will confirm your payment shortly.')},function(er){flash(er.message)})}})}
     function bindCourses(){$$('#learnBox [data-id]').forEach(function(b){b.onclick=function(){TR.course=Number(b.dataset.id);drawTrain()}})}
+    if(!TR.path&&isTrainee()){learnHome(box,cards,lockCard);bindCourses();bindLocks();return}
     if(!TR.path){
       box.innerHTML='<h2 style="margin:0 0 4px;font-size:24px">Training</h2><p class="sub">What do you want to learn? Pick one and we will show you the right lessons.</p><div class="paths">'+PATHS.map(function(x){return'<button class="pathc" type="button" data-p="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>'}).join('')+'</div>';
       $$('#learnBox [data-p]').forEach(function(b){b.onclick=function(){TR.path=b.dataset.p;TR.skill=null;drawTrain();try{window.scrollTo(0,0)}catch(e){}}});return}
     if(TR.path==='skill'&&!TR.skill){
-      box.innerHTML=back('What do you want to learn?')+'<h2 style="margin:12px 0 4px;font-size:24px">Learn a skill</h2><p class="sub">Choose the skill you want to learn.</p><div class="skillg">'+SKILLS.map(function(s){var n=TR.c.filter(function(c){return c.skill===s[0]&&(c.tracks||[]).indexOf('skill')>-1}).length;return'<button class="skt" type="button" data-s="'+s[0]+'"><b>'+s[1]+'</b><span>'+(hasSk(s[0])?'Unlocked':MZ.money(skPrice(s[0])))+' &middot; '+(n?n+(n===1?' course':' courses'):'Coming soon')+'</span></button>'}).join('')+'</div>';
+      box.innerHTML=back('What do you want to learn?')+'<h2 style="margin:12px 0 4px;font-size:24px">Learn a skill</h2><p class="sub">Choose the skill you want to learn.</p><div class="skillg">'+SKILLS.map(function(s){var n=TR.c.filter(function(c){return c.skill===s[0]&&(c.tracks||[]).indexOf('skill')>-1}).length;return'<button class="skt" type="button" data-s="'+s[0]+'"><b>'+s[1]+'</b><span>'+(n?(hasSk(s[0])?'Unlocked':MZ.money(skPrice(s[0])))+' &middot; '+n+(n===1?' course':' courses'):'Coming soon'+(WANTSK.indexOf(s[0])>-1?' &middot; we will tell you':''))+'</span></button>'}).join('')+'</div>';
       $('#bk').onclick=function(){TR.path=null;drawTrain()};$$('#learnBox [data-s]').forEach(function(b){b.onclick=function(){TR.skill=b.dataset.s;drawTrain()}});return}
     if(TR.path==='skill'){var sk=SKILLS.filter(function(s){return s[0]===TR.skill})[0],list=TR.c.filter(function(c){return c.skill===TR.skill&&(c.tracks||[]).indexOf('skill')>-1});
-      box.innerHTML=back('All skills')+'<h2 style="margin:12px 0 4px;font-size:24px">'+esc(sk[1])+'</h2><p class="sub">Lessons for this skill.</p>'+(!list.length?'<div class="empty">Lessons for '+esc(sk[1])+' are coming soon. We will open them here as soon as they are ready, so you can choose and pay then.</div>':!hasSk(TR.skill)?lockCard('Unlock '+sk[1],'skill:'+TR.skill,skPrice(TR.skill),TR.skill):cards(list));
+      box.innerHTML=back('All skills')+'<h2 style="margin:12px 0 4px;font-size:24px">'+esc(sk[1])+'</h2><p class="sub">Lessons for this skill.</p>'+(!list.length?'<div class="empty">Lessons for '+esc(sk[1])+' are coming soon. There is nothing to pay now.<br>'+(WANTSK.indexOf(TR.skill)>-1?'<b>We will tell you when they open.</b>':'<button class="b2" type="button" data-tell="'+TR.skill+'" style="margin-top:10px">Tell me when it opens</button>')+'</div>':!hasSk(TR.skill)?lockCard('Unlock '+sk[1],'skill:'+TR.skill,skPrice(TR.skill),TR.skill):cards(list));
       $('#bk').onclick=function(){TR.skill=null;drawTrain()};bindCourses();bindLocks();return}
     var P=PATHS.filter(function(x){return x[0]===TR.path})[0],pl=TR.c.filter(function(c){var t=c.tracks||[];return TR.path==='basic'?(!c.skill&&(t.indexOf('sell')>-1||t.indexOf('service')>-1)):t.indexOf(TR.path)>-1});
     box.innerHTML=back('What do you want to learn?')+'<h2 style="margin:12px 0 4px;font-size:24px">'+P[1]+'</h2><p class="sub">'+P[2]+' Finish the lessons at your own pace.</p>'+(hasBiz()?cards(pl):lockCard('Unlock the business lessons','basic',BILL.training_price!=null?BILL.training_price:dflt(100),null));
     $('#bk').onclick=function(){TR.path=null;drawTrain()};bindCourses();bindLocks()}
+
+  /* learner home (1 Jan 2027): what they have done, where to carry on, their courses and the skills */
+  function learnHome(box,cards,lockCard){
+    var biz=TR.c.filter(function(c){var t=c.tracks||[];return !c.skill&&(t.indexOf('sell')>-1||t.indexOf('service')>-1)}),mine=TR.c.filter(function(c){return c.skill&&hasSk(c.skill)}),open=(hasBiz()?biz:[]).concat(mine);
+    var tot=0,dn=0;open.forEach(function(c){tot+=lessonsOf(c.id).length;dn+=doneOf(c.id)});var pct=tot?Math.round(dn/tot*100):0,certs=TR.c.filter(courseDone).length;
+    var nxC=null,nxL=null;open.some(function(c){var l=lessonsOf(c.id).filter(function(x){return !TR.p[x.id]})[0];if(l&&doneOf(c.id)>0){nxC=c;nxL=l;return true}});
+    if(!nxL)open.some(function(c){var l=lessonsOf(c.id).filter(function(x){return !TR.p[x.id]})[0];if(l){nxC=c;nxL=l;return true}});
+    var h='<h2 style="margin:0 0 4px;font-size:24px">Your learning</h2><p class="sub">Finish the lessons at your own pace.</p>'+
+      '<div class="stats lstats"><div class="stat"><b>'+dn+' of '+tot+'</b><span>Lessons done</span></div><div class="stat"><b>'+certs+'</b><span>Certificate'+(certs===1?'':'s')+'</span></div><div class="stat"><b>'+pct+'%</b><span>Progress</span></div></div><div class="bar" style="margin:10px 0 14px"><i style="width:'+pct+'%"></i></div>';
+    if(nxL){var all=lessonsOf(nxC.id);h+='<div class="card2" style="margin-bottom:14px"><p class="sub" style="margin:0">'+(dn?'Continue where you stopped':'Start here')+'</p><b style="display:block;font-size:17px;margin:2px 0">'+esc(nxL.title)+'</b><p class="sub" style="margin:0 0 10px">'+esc(nxC.title)+' &middot; lesson '+(all.indexOf(nxL)+1)+' of '+all.length+'</p><button class="b2" type="button" id="goNext">'+(dn?'Continue':'Start')+'</button></div>'}
+    else if(tot)h+='<div class="card2" style="margin-bottom:14px"><b>You have finished every lesson.</b><p class="sub" style="margin:4px 0 0">Open Certificates to see them all.</p></div>';
+    h+='<h3 class="sec">Your courses</h3>'+(hasBiz()?cards(biz):lockCard('Unlock the business lessons','basic',BILL.training_price!=null?BILL.training_price:dflt(100),null));
+    if(mine.length)h+='<h3 class="sec">Your skills</h3>'+cards(mine);
+    h+='<h3 class="sec">Skills</h3><div class="skillg">'+SKILLS.map(function(k){var n=TR.c.filter(function(c){return c.skill===k[0]&&(c.tracks||[]).indexOf('skill')>-1}).length,want=WANTSK.indexOf(k[0])>-1;
+      if(n)return'<button class="skt" type="button" data-s="'+k[0]+'"><b>'+esc(k[1])+'</b><span>'+(hasSk(k[0])?'Unlocked':MZ.money(skPrice(k[0])))+' &middot; '+n+(n===1?' course':' courses')+'</span></button>';
+      return'<div class="skt"><b>'+esc(k[1])+'</b><span>Coming soon</span>'+(want?'<span style="color:#0F4C3A;font-weight:600">We will tell you</span>':'<button class="b2 ghost" type="button" data-tell="'+k[0]+'" style="margin-top:6px;justify-self:start">Tell me</button>')+'</div>'}).join('')+'</div>';
+    box.innerHTML=h;
+    var g=$('#goNext');if(g)g.onclick=function(){TR.course=nxC.id;TR.lesson=nxL.id;drawTrain();try{window.scrollTo(0,0)}catch(e){}};
+    $$('#learnBox [data-s]').forEach(function(b){b.onclick=function(){TR.path='skill';TR.skill=b.dataset.s;drawTrain();try{window.scrollTo(0,0)}catch(e){}}})}
 
   /* ----- franchise ----- */
   var FR={rec:[],pays:[]},FRK=[['monthly_price','Standard, monthly'],['yearly_price','Standard, yearly'],['plus_monthly','Plus, monthly'],['plus_yearly','Plus, yearly'],['premium_monthly','Premium, monthly'],['premium_yearly','Premium, yearly'],['training_price','Training Basic, one time'],['training_pro_price','Training Pro (everything), one time']].concat(SKILLS.map(function(k){return['skill_'+k[0],'Training skill: '+k[1]]}));
@@ -1314,5 +1389,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 function sync(){b.hidden=f.style.display!=='block'}sync();
 window.addEventListener('beforeinstallprompt',function(){setTimeout(sync,0)});window.addEventListener('appinstalled',function(){b.hidden=true});
 b.onclick=function(){f.click();b.hidden=true}})();</script>
+<div id="certView" hidden></div>
 </body>
 </html>

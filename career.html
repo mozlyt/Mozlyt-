@@ -456,6 +456,7 @@ body.has-list .wa-float{bottom:84px}
           <label class="skpick">Choose your skill<select id="skSel"></select></label></div>
         <div id="lvPro" hidden><p class="sub" style="margin:0 0 10px">You get every skill and every lesson made available on the platform, now and later.</p>
           <details><summary>What you get</summary><ul class="inc"><li>Everything in Basic business skill</li><li>Everything in Standard: every skill, all categories, not just one</li><li>All new lessons as we publish them</li><li>Your own training dashboard, yours to keep</li><li>No shop included</li></ul></details></div>
+        <p class="sub" id="lvSoon" hidden style="margin:0 0 10px">Coming soon. Sign up free now and start with the business lessons. There is nothing to pay, and we will tell you when it opens.</p>
         <a class="btn primary" id="skBtn" href="seller.html?kind=trainee&amp;item=basic">Subscribe</a></div>
       <div class="plan best pl"><div class="ph"><h3>Take a shop</h3><b>From <span id="prS0">GH&#8373;50</span> a month</b></div><p class="sub" style="margin:4px 0 12px">Your own online store with training included.</p>
         <details><summary>What you get</summary><ul class="inc"><li><b>Standard:</b> <span id="prS">GH&#8373;50 a month or GH&#8373;500 a year</span></li><li><b>Plus:</b> <span id="prP">GH&#8373;100 a month or GH&#8373;1,000 a year</span></li><li><b>Premium:</b> <span id="prR">GH&#8373;150 a month or GH&#8373;1,500 a year</span></li><li><span id="prT">7</span>-day free trial to start</li><li>Business training lessons included</li><li>Premium also includes one free skill of your choice</li><li>Your own online store and store link</li><li>Pick products and set your own prices</li><li>Orders and sales dashboard</li><li>Optional: Facebook, Instagram and TikTok ad tracking</li><li>Optional: your own custom address, like www.yourbrand.com</li></ul></details>
@@ -572,7 +573,9 @@ homecare:["Basics of caring for someone at home","Hygiene, safe lifting and movi
   var SOON=["Market your business","Strategic marketing"];
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function lessons(c){var n=(c.lessons||[]).length;return n?'<details><summary>'+n+' lessons</summary><ol>'+c.lessons.map(function(l){return'<li>'+esc(l)+'</li>'}).join('')+'</ol></details>':''}
+  var READY=[];
   function draw(cat){
+    READY=cat.filter(function(c){return c.skill}).map(function(c){return c.skill});if(window.__lvLink)window.__lvLink();
     var biz=cat.filter(function(c){return !c.skill}).map(function(c){c.live=true;return c});
     SOON.forEach(function(t){if(!biz.some(function(c){return c.title.toLowerCase()===t.toLowerCase()}))biz.push({title:t,live:false,lessons:[]})});
     document.getElementById('catBasic').innerHTML=biz.map(function(c){return'<div class="ci"><b>'+esc(c.title)+'</b>'+(c.live?'<span class="tg ok">Available</span>':'<span class="tg soon">Coming soon</span>')+(c.summary?'<p>'+esc(c.summary)+'</p>':'')+lessons(c)+'</div>'}).join('');
@@ -584,7 +587,10 @@ homecare:["Basics of caring for someone at home","Hygiene, safe lifting and movi
   function link(){var v=(document.querySelector('input[name=lv]:checked')||{}).value||'basic';
     ['Basic','Standard','Pro'].forEach(function(n){document.getElementById('lv'+n).hidden=n.toLowerCase()!==v});
     document.querySelectorAll('#lv .lvc').forEach(function(l){l.classList.toggle('on',l.querySelector('input').checked)});
-    btn.href='seller.html?kind=trainee&item='+(v==='standard'?'skill:'+sel.value:v)}
+    btn.href='seller.html?kind=trainee&item='+(v==='standard'?'skill:'+sel.value:v);
+    /* a skill or Pro with no lessons yet: sign up free, nothing to pay (1 Jan 2027) */
+    var soon=(v==='standard'&&READY.indexOf(sel.value)<0)||(v==='pro'&&!READY.length);btn.textContent=soon?'Sign up free':'Subscribe';var sn=document.getElementById('lvSoon');if(sn)sn.hidden=!soon}
+  window.__lvLink=link;
   sel.onchange=link;document.querySelectorAll('input[name=lv]').forEach(function(i){i.onchange=link});link();
   draw([]);
   var t=setInterval(function(){if(!window.MZ||!MZ.rpc)return;clearInterval(t);MZ.rpc('training_catalog',{}).then(function(r){draw(r||[])},function(){})},150);setTimeout(function(){clearInterval(t)},8000);
