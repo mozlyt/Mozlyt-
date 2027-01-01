@@ -6,8 +6,15 @@
 //
 // Nothing about the apps changes: the arrows are two extra buttons that sit inside the row at its two ends (they take no
 // room of their own), and they are put back whenever an app redraws its row.
+//
+// 1 Jan 2027 (owner's report, later the same day): every other sideways row on the site gets them too: the shop's
+// "How it works" cards, the shop owner's tips, the photo strip under a product, and, on phones, the shop's product rows
+// and a service's "kinds" panel. Those last two go round in a loop (they move their own cards about), so their arrows
+// sit just outside the row, over its two ends, instead of inside it. On a computer those two already have arrows of
+// their own at the top, so these ones only show on phones and tablets.
 (function () {
-  var ROWS = '#hqTop,.tabs,.jtabs,.fchips,.mz-scrollrow';
+  var ROWS = '#hqTop,.tabs,.jtabs,.fchips,.howrow,.tips,.mzg-t,.mz-scrollrow';
+  var OUT = '.grid.hs,.ks-g,.mz-scrollrow-out'; // rows that loop: arrows beside the row, not in it
   var W = 44; // arrow width in px
   var CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -25,6 +32,11 @@
       '.lz-sr-on.lz-sr-more-l>.lz-sr-l,.lz-sr-on.lz-sr-more-r>.lz-sr-r{display:inline-flex}' +
       // grid rows (a column per item) keep the arrows out of the grid's columns
       '.lz-sr-grid>.lz-sr-btn.lz-sr-btn{display:none!important}' +
+      // arrows beside a looping row: laid over its two ends, no fade, and only the round button itself takes a tap
+      '.lz-sr-btn.lz-sr-btn.lz-sr-out{position:absolute;justify-content:center;background:none;pointer-events:none;z-index:4}' +
+      '.lz-sr-btn.lz-sr-out .lz-sr-dot{pointer-events:auto}' +
+      '.lz-sr-on.lz-sr-more-l~.lz-sr-btn.lz-sr-out.lz-sr-l,.lz-sr-on.lz-sr-more-r~.lz-sr-btn.lz-sr-out.lz-sr-r{display:inline-flex}' +
+      '@media (min-width:821px){.grid.hs~.lz-sr-btn.lz-sr-out,.ks-g~.lz-sr-btn.lz-sr-out{display:none!important}}' +
       '@media (hover:hover) and (pointer:fine){.lz-sr-row.lz-sr-on{scrollbar-width:thin}}';
     (document.head || document.documentElement).appendChild(s);
   }
@@ -71,6 +83,50 @@
     if (q.left < r.left + W || q.right > r.right - W) row.scrollLeft += (q.left - r.left) - (r.width - q.width) / 2;
   }
 
+  function move(row, b) {
+    var step = Math.max(120, row.clientWidth * 0.7) * (b.getAttribute('data-lz-sr') === 'l' ? -1 : 1);
+    if (row.scrollBy) row.scrollBy({ left: step, behavior: 'smooth' }); else row.scrollLeft += step;
+  }
+
+  // A mouse wheel turned up/down over a row that is wider than the screen moves the row, until it reaches its end.
+  function wheel(row) {
+    row.addEventListener('wheel', function (e) {
+      if (!row.classList.contains('lz-sr-on') || e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      var max = row.scrollWidth - row.clientWidth, x = row.scrollLeft;
+      if ((e.deltaY > 0 && x >= max - 1) || (e.deltaY < 0 && x <= 0)) return;
+      row.scrollLeft = Math.max(0, Math.min(max, x + e.deltaY)); e.preventDefault();
+    }, { passive: false });
+  }
+
+  // Looping rows: the two arrows go right after the row, in the same box, laid over the row's left and right ends.
+  function place(row) {
+    var s = row.__lzsr; if (!s || !s.l) return;
+    var t = row.offsetTop + 'px', h = row.offsetHeight + 'px', a = row.offsetLeft + 'px', b = (row.offsetLeft + row.offsetWidth - W) + 'px';
+    if (s.l.style.top !== t) s.l.style.top = t; if (s.r.style.top !== t) s.r.style.top = t;
+    if (s.l.style.height !== h) s.l.style.height = h; if (s.r.style.height !== h) s.r.style.height = h;
+    if (s.l.style.left !== a) s.l.style.left = a; if (s.r.style.left !== b) s.r.style.left = b;
+  }
+
+  function setupOut(row) {
+    var p = row.parentElement; if (!p) return;
+    if (!row.__lzsr) {
+      var s = row.__lzsr = { cur: null, l: arrow('l'), r: arrow('r') };
+      row.classList.add('lz-sr-row');
+      [s.l, s.r].forEach(function (b) {
+        b.classList.add('lz-sr-out');
+        b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); move(row, b); });
+      });
+      row.addEventListener('scroll', function () { state(row); }, { passive: true });
+      wheel(row);
+      if (window.ResizeObserver) new ResizeObserver(function () { place(row); state(row); }).observe(row);
+    }
+    var l = row.__lzsr.l, r = row.__lzsr.r;
+    if (getComputedStyle(p).position === 'static') p.style.position = 'relative';
+    if (row.nextElementSibling !== l) row.insertAdjacentElement('afterend', l);
+    if (l.nextElementSibling !== r) l.insertAdjacentElement('afterend', r);
+    place(row); state(row);
+  }
+
   function setup(row) {
     if (!row.__lzsr) {
       row.__lzsr = { cur: null };
@@ -79,17 +135,9 @@
       row.addEventListener('scroll', function () { state(row); }, { passive: true });
       row.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('.lz-sr-btn'); if (!b || b.parentElement !== row) return;
-        e.preventDefault(); e.stopPropagation();
-        var step = Math.max(120, row.clientWidth * 0.7) * (b.getAttribute('data-lz-sr') === 'l' ? -1 : 1);
-        if (row.scrollBy) row.scrollBy({ left: step, behavior: 'smooth' }); else row.scrollLeft += step;
+        e.preventDefault(); e.stopPropagation(); move(row, b);
       }, true);
-      // A mouse wheel turned up/down over a row that is wider than the screen moves the row, until it reaches its end.
-      row.addEventListener('wheel', function (e) {
-        if (!row.classList.contains('lz-sr-on') || e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
-        var max = row.scrollWidth - row.clientWidth, x = row.scrollLeft;
-        if ((e.deltaY > 0 && x >= max - 1) || (e.deltaY < 0 && x <= 0)) return;
-        row.scrollLeft = Math.max(0, Math.min(max, x + e.deltaY)); e.preventDefault();
-      }, { passive: false });
+      wheel(row);
       if (window.ResizeObserver) new ResizeObserver(function () { state(row); }).observe(row);
     }
     if (row.classList.contains('lz-sr-grid')) return;
@@ -118,6 +166,10 @@
     document.querySelectorAll(ROWS).forEach(function (row) {
       if (row.closest('[hidden]') || !row.getClientRects().length) return;
       setup(row);
+    });
+    document.querySelectorAll(OUT).forEach(function (row) {
+      if (row.closest('[hidden]') || !row.getClientRects().length) return;
+      setupOut(row);
     });
   }
   var pending = false;
