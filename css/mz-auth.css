@@ -1,75 +1,91 @@
 /* MOZLYT dark sign-in card, shared by admin.html and seller.html (31 Dec 2026). Same look as the franchise sign-in on franchise.html. */
 /* The site menu, footer and WhatsApp bubble hide while the sign-in card shows. */
-body:has(#authView:not([hidden]) #frAuth) .mz-header,body:has(#authView:not([hidden]) #frAuth) .mz-footer,body:has(#authView:not([hidden]) #frAuth) .wa-float,body:has(#authView:not([hidden]) #frAuth) #bnav{display:none!important}
-body:has(#authView:not([hidden]) #frAuth){background:#F8F7F4!important}
-body:has(#authView:not([hidden]) #frAuth) .dash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 0}
-body:has(#authView:not([hidden]) #frAuth) .dash>.wrap{width:100%}
+body:has(:is(#authView,#applyView,#waitView):not([hidden]) > :is(#frAuth,#frApply,#frWait)) .mz-header,body:has(:is(#authView,#applyView,#waitView):not([hidden]) > :is(#frAuth,#frApply,#frWait)) .mz-footer,body:has(:is(#authView,#applyView,#waitView):not([hidden]) > :is(#frAuth,#frApply,#frWait)) .wa-float,body:has(:is(#authView,#applyView,#waitView):not([hidden]) > :is(#frAuth,#frApply,#frWait)) #bnav{display:none!important}
+body:has(:is(#authView,#applyView,#waitView):not([hidden]) > :is(#frAuth,#frApply,#frWait)){background:#F8F7F4!important}
+body:has(:is(#authView,#applyView,#waitView):not([hidden]) > :is(#frAuth,#frApply,#frWait)) .dash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 0}
+body:has(:is(#authView,#applyView,#waitView):not([hidden]) > :is(#frAuth,#frApply,#frWait)) .dash>.wrap{width:100%}
 .fa-wrap{width:100%;display:flex;justify-content:center}
-html body #frAuth{width:100%;max-width:440px;background:#0E1F17!important;border:1px solid #21402F!important;border-radius:22px!important;padding:30px 26px!important;color:#FFFFFF!important;box-shadow:0 18px 40px rgba(14,31,23,.18)!important;font-family:inherit}
-html body #frAuth .fa-brand{display:flex;align-items:center;gap:10px;margin:0 0 22px}
-html body #frAuth .fa-brand img{width:34px;height:34px;display:block}
-html body #frAuth .fa-word{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:23px;letter-spacing:.5px;color:#FFFFFF!important}
-html body #frAuth .fa-word i{font-style:normal;color:#3DDC97!important}
-html body #frAuth .fa-tag{font-size:11px;font-weight:600;letter-spacing:1px;color:#9FB8AA!important;border:1px solid #2B4A3A;border-radius:99px;padding:3px 9px}
-html body #frAuth .fa-badge{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.6px;border-radius:99px;padding:4px 10px;background:#3A2E10!important;color:#C99A49!important}
-html body #frAuth .fa-badge.ok{background:#173D2B!important;color:#3DDC97!important}
-html body #frAuth .fa-h{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:32px;line-height:1.1;margin:0 0 12px;color:#FFFFFF!important}
-html body #frAuth .fa-p{color:#9FB8AA!important;font-size:14.5px;line-height:1.55;margin:0 0 18px}
-html body #frAuth .fa-k{color:#3DDC97!important;font-size:11.5px;font-weight:700;letter-spacing:1px;margin:0 0 6px}
-html body #frAuth .fa-f{display:grid;gap:14px}
-html body #frAuth .fa-f label{display:grid;gap:7px;font-size:13.5px;font-weight:600;color:#C9D6CE!important}
-html body #frAuth .fa-f small{font-weight:500;font-size:12.5px;color:#9FB8AA!important}
-html body #frAuth input:not([type=checkbox]):not([type=file]),html body #frAuth select{width:100%;padding:13px 14px!important;border-radius:12px!important;border:1px solid #2B4A3A!important;background:#13291E!important;color:#FFFFFF!important;font:16px inherit;font-family:inherit;color-scheme:dark;box-shadow:none!important}
-html body #frAuth input::placeholder{color:#5F7D6D!important}
-html body #frAuth input:focus,html body #frAuth select:focus{outline:2px solid #3DDC97!important;outline-offset:1px;border-color:transparent!important}
-html body #frAuth .fa-go{width:100%;min-height:48px;border:0!important;border-radius:99px!important;background:#1F9D6B!important;color:#FFFFFF!important;font-family:inherit;cursor:pointer;margin-top:4px}
-html body #frAuth .fa-go:hover{background:#157650!important}
-html body #frAuth .fa-go:disabled{background:#1A3326!important;color:#7E9A8B!important;border:1px solid #2B4A3A!important;cursor:not-allowed}
-html body #frAuth .fa-small{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:16px}
-html body #frAuth .fa-small button,html body #frAuth .fa-small a{background:transparent!important;color:#FFFFFF!important;border:1px solid #2B4A3A!important;border-radius:99px!important;padding:9px 15px!important;font-family:inherit;cursor:pointer;text-decoration:none;min-height:38px}
-html body #frAuth .fa-small button:hover,html body #frAuth .fa-small a:hover{border-color:#3DDC97!important}
-html body #frAuth .fa-steps{list-style:none;display:flex;margin:0 0 18px;padding:0;counter-reset:none}
-html body #frAuth .fa-steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;font-size:12px;color:#9FB8AA!important}
-html body #frAuth .fa-steps li::before{content:"";position:absolute;top:13px;left:calc(50% + 16px);right:calc(-50% + 16px);height:2px;background:#2B4A3A}
-html body #frAuth .fa-steps li:last-child::before{display:none}
-html body #frAuth .fa-steps li b{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;background:#13291E;border:1px solid #2B4A3A;color:#9FB8AA!important;position:relative;z-index:1}
-html body #frAuth .fa-steps li.on b,html body #frAuth .fa-steps li.done b{background:#1F9D6B!important;border-color:#1F9D6B;color:#FFFFFF!important}
-html body #frAuth .fa-steps li.done::before{background:#1F9D6B}
-html body #frAuth .fa-steps li.on span{color:#FFFFFF!important;font-weight:700}
-html body #frAuth .fa-item{display:flex;gap:12px;background:#13291E!important;border:1px solid #2B4A3A!important;border-radius:14px!important;padding:14px!important}
-html body #frAuth .fa-item.done{border-color:#1F9D6B!important}
-html body #frAuth .fa-item b{color:#FFFFFF!important;font-size:14.5px}
-html body #frAuth .fa-item p{color:#9FB8AA!important;font-size:12.5px;line-height:1.5;margin:4px 0 10px}
-html body #frAuth .fa-n{flex:none;width:26px;height:26px;border-radius:50%;background:#2B4A3A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
-html body #frAuth .fa-item.done .fa-n{background:#1F9D6B;font-size:0}
-html body #frAuth .fa-item.done .fa-n::after{content:"";width:9px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
-html body #frAuth .fa-up{display:inline-flex!important;align-items:center;gap:0;margin:0 8px 8px 0;background:#1F9D6B!important;color:#FFFFFF!important;border-radius:99px;padding:8px 14px;font-size:12.5px!important;font-weight:700!important;cursor:pointer;position:relative;overflow:hidden}
-html body #frAuth .fa-up.fa-opt{background:transparent!important;border:1px solid #2B4A3A}
-html body #frAuth .fa-up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-html body #frAuth .fa-got{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:#3DDC97!important}
-html body #frAuth .fa-terms{border:1px solid #2B4A3A;border-radius:12px;padding:10px 14px;color:#C9D6CE!important;font-size:13px}
-html body #frAuth .fa-terms summary{cursor:pointer;font-weight:700;color:#FFFFFF}
-html body #frAuth .fa-terms ol{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;color:#9FB8AA!important;line-height:1.5}
-html body #frAuth .fa-agree{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important}
-html body #frAuth .fa-agree input{margin-top:3px;width:18px;height:18px;accent-color:#1F9D6B}
-html body #frAuth .fa-warn{background:#3A2E10!important;color:#F7D38A!important;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin:0 0 14px}
-html body #frAuth #aNote .msg{margin:0 0 14px;border-radius:12px}
-html body #frAuth .fa-p:empty{display:none}
-html body #frAuth .fa-go{font-size:16px;font-weight:700}
-html body #frAuth .fa-small button,html body #frAuth .fa-small a{font-size:14.5px;font-weight:600}
+html body :is(#frAuth,#frApply,#frWait){width:100%;max-width:440px;background:#0E1F17!important;border:1px solid #21402F!important;border-radius:22px!important;padding:30px 26px!important;color:#FFFFFF!important;box-shadow:0 18px 40px rgba(14,31,23,.18)!important;font-family:inherit}
+html body :is(#frAuth,#frApply,#frWait) .fa-brand{display:flex;align-items:center;gap:10px;margin:0 0 22px}
+html body :is(#frAuth,#frApply,#frWait) .fa-brand img{width:34px;height:34px;display:block}
+html body :is(#frAuth,#frApply,#frWait) .fa-word{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:23px;letter-spacing:.5px;color:#FFFFFF!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-word i{font-style:normal;color:#3DDC97!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-tag{font-size:11px;font-weight:600;letter-spacing:1px;color:#9FB8AA!important;border:1px solid #2B4A3A;border-radius:99px;padding:3px 9px}
+html body :is(#frAuth,#frApply,#frWait) .fa-badge{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.6px;border-radius:99px;padding:4px 10px;background:#3A2E10!important;color:#C99A49!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-badge.ok{background:#173D2B!important;color:#3DDC97!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-h{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:32px;line-height:1.1;margin:0 0 12px;color:#FFFFFF!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-p{color:#9FB8AA!important;font-size:14.5px;line-height:1.55;margin:0 0 18px}
+html body :is(#frAuth,#frApply,#frWait) .fa-k{color:#3DDC97!important;font-size:11.5px;font-weight:700;letter-spacing:1px;margin:0 0 6px}
+html body :is(#frAuth,#frApply,#frWait) .fa-f{display:grid;gap:14px}
+html body :is(#frAuth,#frApply,#frWait) .fa-f label{display:grid;gap:7px;font-size:13.5px;font-weight:600;color:#C9D6CE!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-f small{font-weight:500;font-size:12.5px;color:#9FB8AA!important}
+html body :is(#frAuth,#frApply,#frWait) input:not([type=checkbox]):not([type=file]),html body :is(#frAuth,#frApply,#frWait) select{width:100%;padding:13px 14px!important;border-radius:12px!important;border:1px solid #2B4A3A!important;background:#13291E!important;color:#FFFFFF!important;font:16px inherit;font-family:inherit;color-scheme:dark;box-shadow:none!important}
+html body :is(#frAuth,#frApply,#frWait) input::placeholder{color:#5F7D6D!important}
+html body :is(#frAuth,#frApply,#frWait) input:focus,html body :is(#frAuth,#frApply,#frWait) select:focus{outline:2px solid #3DDC97!important;outline-offset:1px;border-color:transparent!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-go{width:100%;min-height:48px;border:0!important;border-radius:99px!important;background:#1F9D6B!important;color:#FFFFFF!important;font-family:inherit;cursor:pointer;margin-top:4px}
+html body :is(#frAuth,#frApply,#frWait) .fa-go:hover{background:#157650!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-go:disabled{background:#1A3326!important;color:#7E9A8B!important;border:1px solid #2B4A3A!important;cursor:not-allowed}
+html body :is(#frAuth,#frApply,#frWait) .fa-small{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:16px}
+html body :is(#frAuth,#frApply,#frWait) .fa-small button,html body :is(#frAuth,#frApply,#frWait) .fa-small a{background:transparent!important;color:#FFFFFF!important;border:1px solid #2B4A3A!important;border-radius:99px!important;padding:9px 15px!important;font-family:inherit;cursor:pointer;text-decoration:none;min-height:38px}
+html body :is(#frAuth,#frApply,#frWait) .fa-small button:hover,html body :is(#frAuth,#frApply,#frWait) .fa-small a:hover{border-color:#3DDC97!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-steps{list-style:none;display:flex;margin:0 0 18px;padding:0;counter-reset:none}
+html body :is(#frAuth,#frApply,#frWait) .fa-steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;font-size:12px;color:#9FB8AA!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-steps li::before{content:"";position:absolute;top:13px;left:calc(50% + 16px);right:calc(-50% + 16px);height:2px;background:#2B4A3A}
+html body :is(#frAuth,#frApply,#frWait) .fa-steps li:last-child::before{display:none}
+html body :is(#frAuth,#frApply,#frWait) .fa-steps li b{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;background:#13291E;border:1px solid #2B4A3A;color:#9FB8AA!important;position:relative;z-index:1}
+html body :is(#frAuth,#frApply,#frWait) .fa-steps li.on b,html body :is(#frAuth,#frApply,#frWait) .fa-steps li.done b{background:#1F9D6B!important;border-color:#1F9D6B;color:#FFFFFF!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-steps li.done::before{background:#1F9D6B}
+html body :is(#frAuth,#frApply,#frWait) .fa-steps li.on span{color:#FFFFFF!important;font-weight:700}
+html body :is(#frAuth,#frApply,#frWait) .fa-item{display:flex;gap:12px;background:#13291E!important;border:1px solid #2B4A3A!important;border-radius:14px!important;padding:14px!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-item.done{border-color:#1F9D6B!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-item b{color:#FFFFFF!important;font-size:14.5px}
+html body :is(#frAuth,#frApply,#frWait) .fa-item p{color:#9FB8AA!important;font-size:12.5px;line-height:1.5;margin:4px 0 10px}
+html body :is(#frAuth,#frApply,#frWait) .fa-n{flex:none;width:26px;height:26px;border-radius:50%;background:#2B4A3A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+html body :is(#frAuth,#frApply,#frWait) .fa-item.done .fa-n{background:#1F9D6B;font-size:0}
+html body :is(#frAuth,#frApply,#frWait) .fa-item.done .fa-n::after{content:"";width:9px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+html body :is(#frAuth,#frApply,#frWait) .fa-up{display:inline-flex!important;align-items:center;gap:0;margin:0 8px 8px 0;background:#1F9D6B!important;color:#FFFFFF!important;border-radius:99px;padding:8px 14px;font-size:12.5px!important;font-weight:700!important;cursor:pointer;position:relative;overflow:hidden}
+html body :is(#frAuth,#frApply,#frWait) .fa-up.fa-opt{background:transparent!important;border:1px solid #2B4A3A}
+html body :is(#frAuth,#frApply,#frWait) .fa-up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+html body :is(#frAuth,#frApply,#frWait) .fa-got{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:#3DDC97!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-terms{border:1px solid #2B4A3A;border-radius:12px;padding:10px 14px;color:#C9D6CE!important;font-size:13px}
+html body :is(#frAuth,#frApply,#frWait) .fa-terms summary{cursor:pointer;font-weight:700;color:#FFFFFF}
+html body :is(#frAuth,#frApply,#frWait) .fa-terms ol{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;color:#9FB8AA!important;line-height:1.5}
+html body :is(#frAuth,#frApply,#frWait) .fa-agree{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-agree input{margin-top:3px;width:18px;height:18px;accent-color:#1F9D6B}
+html body :is(#frAuth,#frApply,#frWait) .fa-warn{background:#3A2E10!important;color:#F7D38A!important;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin:0 0 14px}
+html body :is(#frAuth,#frApply,#frWait) #aNote .msg{margin:0 0 14px;border-radius:12px}
+html body :is(#frAuth,#frApply,#frWait) .fa-p:empty{display:none}
+html body :is(#frAuth,#frApply,#frWait) .fa-go{font-size:16px;font-weight:700}
+html body :is(#frAuth,#frApply,#frWait) .fa-small button,html body :is(#frAuth,#frApply,#frWait) .fa-small a{font-size:14.5px;font-weight:600}
 /* log in / create account tabs (seller) */
-html body #frAuth .fa-tabs{display:flex;gap:10px;margin:0 0 18px;padding:0;background:none!important;border:0!important}
-html body #frAuth .fa-tabs button{flex:none;background:transparent!important;color:#C9D6CE!important;border:1px solid #2B4A3A!important;border-radius:99px!important;padding:9px 17px!important;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;min-height:40px;box-shadow:none!important}
-html body #frAuth .fa-tabs button.on{background:#1F9D6B!important;color:#FFFFFF!important;border-color:#1F9D6B!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-tabs{display:flex;gap:10px;margin:0 0 18px;padding:0;background:none!important;border:0!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-tabs button{flex:none;background:transparent!important;color:#C9D6CE!important;border:1px solid #2B4A3A!important;border-radius:99px!important;padding:9px 17px!important;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;min-height:40px;box-shadow:none!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-tabs button.on{background:#1F9D6B!important;color:#FFFFFF!important;border-color:#1F9D6B!important}
 /* shop or training choice (seller sign-up) */
-html body #frAuth .paths{display:grid;gap:10px}
-html body #frAuth .pathc{display:grid;gap:4px;text-align:left;background:#13291E!important;border:1px solid #2B4A3A!important;border-radius:14px!important;padding:14px!important;color:#FFFFFF!important;cursor:pointer;box-shadow:none!important}
-html body #frAuth .pathc b{font-size:15.5px;color:#FFFFFF!important}
-html body #frAuth .pathc span{font-size:13px;line-height:1.5;color:#9FB8AA!important;font-weight:500}
-html body #frAuth .pathc.on{border:2px solid #3DDC97!important;background:#173D2B!important}
-html body #frAuth .fa-fine{font-size:12.5px;line-height:1.5;color:#9FB8AA!important;margin:0}
-html body #frAuth #slugHint,html body #frAuth #slugHint b{color:#9FB8AA!important}
-html body #frAuth .card2{background:#13291E!important;border:1px solid #2B4A3A!important;color:#C9D6CE!important;box-shadow:none!important}
-html body #frAuth .card2 b,html body #frAuth .card2 li{color:#FFFFFF!important}
-html body #frAuth .sub{color:#9FB8AA!important}
-html body #frAuth button[aria-label="Show password"],html body #frAuth button[aria-label="Hide password"]{color:#3DDC97!important}
+html body :is(#frAuth,#frApply,#frWait) .paths{display:grid;gap:10px}
+html body :is(#frAuth,#frApply,#frWait) .pathc{display:grid;gap:4px;text-align:left;background:#13291E!important;border:1px solid #2B4A3A!important;border-radius:14px!important;padding:14px!important;color:#FFFFFF!important;cursor:pointer;box-shadow:none!important}
+html body :is(#frAuth,#frApply,#frWait) .pathc b{font-size:15.5px;color:#FFFFFF!important}
+html body :is(#frAuth,#frApply,#frWait) .pathc span{font-size:13px;line-height:1.5;color:#9FB8AA!important;font-weight:500}
+html body :is(#frAuth,#frApply,#frWait) .pathc.on{border:2px solid #3DDC97!important;background:#173D2B!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-fine{font-size:12.5px;line-height:1.5;color:#9FB8AA!important;margin:0}
+html body :is(#frAuth,#frApply,#frWait) #slugHint,html body :is(#frAuth,#frApply,#frWait) #slugHint b{color:#9FB8AA!important}
+html body :is(#frAuth,#frApply,#frWait) .card2{background:#13291E!important;border:1px solid #2B4A3A!important;color:#C9D6CE!important;box-shadow:none!important}
+html body :is(#frAuth,#frApply,#frWait) .card2 b,html body :is(#frAuth,#frApply,#frWait) .card2 li{color:#FFFFFF!important}
+html body :is(#frAuth,#frApply,#frWait) .sub{color:#9FB8AA!important}
+html body :is(#frAuth,#frApply,#frWait) button[aria-label="Show password"],html body :is(#frAuth,#frApply,#frWait) button[aria-label="Hide password"]{color:#3DDC97!important}
+/* Work and Rider sign-up steps (1 Jan 2027) */
+html body :is(#frAuth,#frApply,#frWait) .chk{display:grid!important;grid-template-columns:1fr!important;gap:8px;margin:0;padding:0}
+html body :is(#frAuth,#frApply,#frWait) .chk label{display:flex!important;flex-direction:row;gap:12px;align-items:center;background:#13291E!important;border:1px solid #2B4A3A!important;border-radius:12px!important;padding:12px 14px!important;color:#FFFFFF!important;font-size:14.5px;font-weight:500;cursor:pointer}
+html body :is(#frAuth,#frApply,#frWait) .chk label.on{border-color:#3DDC97!important;background:#173D2B!important}
+html body :is(#frAuth,#frApply,#frWait) .chk input{width:18px;height:18px;margin:0;accent-color:#1F9D6B;flex:none}
+html body :is(#frAuth,#frApply,#frWait) .miss{outline:2px solid #FF8A80!important;outline-offset:3px;border-radius:12px}
+html body :is(#frAuth,#frApply,#frWait) .miss::after{color:#FF8A80!important}
+html body :is(#frAuth,#frApply,#frWait) .miss>input,html body :is(#frAuth,#frApply,#frWait) .miss>select{background:#2A1614!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-need{color:#F7D38A!important;font-size:13.5px;font-weight:600;line-height:1.5;margin-top:4px;cursor:pointer}
+html body :is(#frAuth,#frApply,#frWait) .fa-ok{color:#3DDC97!important}
+html body :is(#frAuth,#frApply,#frWait) .fa-bad{color:#FF8A80!important}
+html body :is(#frAuth,#frApply,#frWait) #waitBox b{font-size:17px}
+html body :is(#frAuth,#frApply,#frWait) #waitBox .fa-go{margin-top:6px}
+html body :is(#frAuth,#frApply,#frWait) textarea{width:100%;padding:13px 14px!important;border-radius:12px!important;border:1px solid #2B4A3A!important;background:#13291E!important;color:#FFFFFF!important;font:16px inherit;font-family:inherit;box-shadow:none!important}
+html body :is(#frAuth,#frApply,#frWait) input[readonly]{opacity:.75}
+html body :is(#frAuth,#frApply,#frWait) .fa-item p{margin:4px 0 10px!important}

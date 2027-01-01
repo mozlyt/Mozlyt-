@@ -353,53 +353,84 @@ form{background:transparent!important;border:0!important;padding:0!important}
 </header>
 <main class="dash"><div class="wrap">
 
-<section id="authView" class="authcard" hidden>
-  <h1>Become a dispatch rider</h1><p class="sub">Deliver MOZLYT orders in your area. Log in, or create an account with your ID, selfie, licence and your delivery machine number. Your franchise approves you, then sends deliveries to you.</p>
-  <div class="card2"><div id="aNote"></div>
-    <div class="tabs" id="atabs"><button type="button" class="on" data-v="login">Log in</button><button type="button" data-v="join">Create account</button></div>
-    <form id="fLogin" class="f"><label>Email<input type="email" id="lEmail" autocomplete="email" required></label><label>Password<input type="password" id="lPass" autocomplete="current-password" required></label>
-      <button class="btn primary" type="submit">Log in</button></form>
+<section id="authView" class="fa-wrap" hidden>
+  <div id="frAuth" class="fa-card">
+    <div class="fa-brand"><img src="img/logo-light.png" alt="" width="34" height="34"><span class="fa-word">MOZ<i>LYT</i></span><span class="fa-tag">RIDER</span></div>
+    <div id="aNote"></div>
+    <div class="fa-pane" data-p="login">
+      <h1 class="fa-h">Welcome back.</h1>
+      <p class="fa-p">Deliver MOZLYT orders in your area.</p>
+      <div class="fa-tabs" id="atabs" role="tablist"><button type="button" class="on" data-v="login">Log in</button><button type="button" data-v="join">Create account</button></div>
+      <form id="fLogin" class="fa-f"><label>Email<input type="email" id="lEmail" autocomplete="username" required></label><label>Password<input type="password" id="lPass" autocomplete="current-password" required></label>
+        <button class="fa-go" type="submit">Log in</button></form>
+      <div class="fa-small"><button type="button" data-go="forgot">Forgot password?</button><button type="button" data-go="code">I have a reset code</button></div>
+    </div>
+    <div class="fa-pane" data-p="forgot" hidden>
+      <h1 class="fa-h">Forgot your password?</h1>
+      <p class="fa-p">Type your email. We send you a 6-digit code and a link to choose a new password.</p>
+      <form id="fForgot" class="fa-f"><label>Email<input type="email" id="fgEmail" autocomplete="username" required></label><button class="fa-go" type="submit">Send me a code</button></form>
+      <div class="fa-small"><button type="button" data-go="code">I have a reset code</button><button type="button" data-go="login">Back to log in</button></div>
+    </div>
+    <div class="fa-pane" data-p="code" hidden>
+      <h1 class="fa-h">Enter your reset code.</h1>
+      <p class="fa-p">Open the email from MOZLYT, type the code here, then choose a new password.</p>
+      <form id="fCode" class="fa-f"><label>Email<input type="email" id="cdEmail" autocomplete="username" required></label><label>Reset code<input id="cdCode" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required></label><button class="fa-go" type="submit">Continue</button></form>
+      <div class="fa-small"><button type="button" data-go="login">Back to log in</button></div>
+    </div>
+    <div class="fa-pane" data-p="newpw" hidden>
+      <h1 class="fa-h">Choose a new password.</h1>
+      <form id="fNewPw" class="fa-f"><label>New password<input type="password" id="npPass" autocomplete="new-password" minlength="8" required><small>At least 8 characters.</small></label><label>Type it again<input type="password" id="npAgain" autocomplete="new-password" minlength="8" required></label><button class="fa-go" type="submit">Save and continue</button></form>
+    </div>
   </div>
 </section>
 
-<section id="applyView" hidden>
-  <div class="top2"><div><h1 id="apTitle">Apply to be a dispatch rider</h1><p class="sub">Nothing is charged to apply. Your franchise checks your documents and replies within about 2 working days.</p></div><button class="b2 ghost" type="button" id="btnOut2">Log out</button></div>
-  <div class="card2"><div id="faNote"></div>
-  <form id="fApply" class="f" novalidate>
-    <div id="joinFields" class="f" hidden><label>Full name<input id="jName" maxlength="80" autocomplete="name"></label><label>Email<input type="email" id="jEmail" autocomplete="email"></label><label>Password<input type="password" id="jPass" autocomplete="new-password" minlength="8"><small>At least 8 characters.</small></label></div>
-    <label id="faEmailRow">Email<input id="faEmail" readonly></label>
-    <label>Phone number we can reach you on<input id="faPhone" type="tel" maxlength="30" placeholder="e.g. 0241234567"></label>
-    <label>Country<select id="faCountry"><option value="">Select your country</option></select></label>
-    <label>City or area you ride in<input id="faLoc" maxlength="120" placeholder="e.g. Accra, Madina"></label>
-    <label>Your delivery vehicle<select id="faVt"><option value="">Choose</option><option value="motorbike">Motorcycle</option><option value="car">Car</option><option value="tricycle">Tricycle (Aboboyaa)</option><option value="bicycle">Bicycle</option><option value="foot">On foot</option></select></label>
-    <div id="vehFields" class="f">
+<section id="applyView" class="fa-wrap" hidden>
+  <div id="frApply" class="fa-card">
+    <div class="fa-brand"><img src="img/logo-light.png" alt="" width="34" height="34"><span class="fa-word">MOZ<i>LYT</i></span><span class="fa-tag">RIDER</span></div>
+    <ol class="fa-steps" id="apSteps"><li data-s="1"><b>1</b><span>Your details</span></li><li data-s="2"><b>2</b><span>Vehicle</span></li><li data-s="3"><b>3</b><span>Verify</span></li></ol>
+    <p class="fa-k" id="apK">STEP 1 OF 3</p><h1 class="fa-h" id="apTitle">Your details.</h1><p class="fa-p" id="apSub"></p>
+    <div id="faNote"></div>
+    <form id="fApply" class="fa-f" novalidate>
+      <div class="fa-f" data-step="1">
+        <div id="joinFields" class="fa-f" hidden><label>Full name<input id="jName" maxlength="80" autocomplete="name"></label><label>Email<input type="email" id="jEmail" autocomplete="email"></label><label>Password<input type="password" id="jPass" autocomplete="new-password" minlength="8"><small>At least 8 characters.</small></label></div>
+        <label id="faEmailRow">Email<input id="faEmail" readonly></label>
+        <label>Phone number we can reach you on<input id="faPhone" type="tel" maxlength="30" placeholder="e.g. 0241234567"></label><label>Country<select id="faCountry"><option value="">Select your country</option></select></label><label>City or area you ride in<input id="faLoc" maxlength="120" placeholder="e.g. Accra, Madina"></label>
+        <button class="fa-go" type="button" data-next="2">Continue</button>
+      </div>
+      <div class="fa-f" data-step="2" hidden>
+        <label>Your delivery vehicle<select id="faVt"><option value="">Choose</option><option value="motorbike">Motorcycle</option><option value="car">Car</option><option value="tricycle">Tricycle (Aboboyaa)</option><option value="bicycle">Bicycle</option><option value="foot">On foot</option></select></label><div id="vehFields" class="fa-f">
       <label>Make<input id="faMake" maxlength="80" placeholder="e.g. Honda"></label>
       <label>Model<input id="faModel" maxlength="80" placeholder="e.g. Fit"></label>
       <label>Colour<input id="faColor" maxlength="30" placeholder="e.g. Yellow"></label>
       <label>Manufacture year<input id="faYear" type="number" inputmode="numeric" min="1980" max="2100" placeholder="e.g. 2012"></label>
       <label>Vehicle plate number (your machine number)<input id="faMach" maxlength="30" placeholder="e.g. GR 3137-17" style="text-transform:uppercase"></label>
     </div>
-    <label>Your ID card (Ghana Card, passport or driver's licence) - photo or PDF<input id="faId" type="file" accept="image/*,application/pdf"></label>
-    <label>A clear selfie of your face<input id="faSelfie" type="file" accept="image/*" capture="user"></label>
-    <label id="licRow">Your riding or driver's licence - photo or PDF<input id="faLic" type="file" accept="image/*,application/pdf"></label>
-    <label id="regRow">Vehicle registration or ownership paper (optional) - photo or PDF<input id="faReg" type="file" accept="image/*,application/pdf"></label>
-    <label>Anything else we should know (optional)<textarea id="faMsg" rows="3" maxlength="800"></textarea></label>
-    <div class="card2" style="margin:0"><b>MOZLYT dispatch rider terms</b>
-      <ol class="sub" style="margin:8px 0 0;padding-left:18px;display:grid;gap:6px">
+        <button class="fa-go" type="button" data-next="3">Continue</button>
+      </div>
+      <div class="fa-f" data-step="3" hidden>
+        <div class="fa-item"><span class="fa-n">1</span><div style="flex:1;min-width:0"><b>Your ID card</b><p>Ghana Card, passport or driver's licence. Photo or PDF.</p><label class="fa-up">Add photo or PDF<input id="faId" type="file" accept="image/*,application/pdf"></label><i class="fa-got"></i></div></div><div class="fa-item"><span class="fa-n">2</span><div style="flex:1;min-width:0"><b>A selfie of your face</b><p>Taken now with your phone camera, showing your face clearly.</p><label class="fa-up">Take selfie<input id="faSelfie" type="file" accept="image/*" capture="user"></label><i class="fa-got"></i></div></div><div class="fa-item" id="licRow"><span class="fa-n">3</span><div style="flex:1;min-width:0"><b>Your riding licence</b><p>Riding or driver's licence. Photo or PDF.</p><label class="fa-up">Add photo or PDF<input id="faLic" type="file" accept="image/*,application/pdf"></label><i class="fa-got"></i></div></div><div class="fa-item" id="regRow"><span class="fa-n">4</span><div style="flex:1;min-width:0"><b>Vehicle papers (optional)</b><p>Registration or ownership paper. Photo or PDF.</p><label class="fa-up fa-opt">Add photo or PDF<input id="faReg" type="file" accept="image/*,application/pdf"></label><i class="fa-got"></i></div></div>
+        <label>Anything else we should know (optional)<textarea id="faMsg" rows="3" maxlength="800"></textarea></label>
+        <details class="fa-terms"><summary>Read the MOZLYT dispatch rider terms</summary><ol>
         <li>The documents, selfie and machine number I send are mine and true.</li>
         <li>I will deliver every order safely, on time and untouched, and I will respect every customer.</li>
         <li>I agree to share my live GPS location with my franchise while I am online or carrying a delivery, so it can follow my delivery.</li>
         <li>I will follow the rules of MOZLYT and my franchise and keep customer information private.</li>
-        <li>My franchise may pause or end my access if I break these terms.</li></ol>
-    </div>
-    <label style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start"><input id="faAgree" type="checkbox" style="margin-top:4px"><span>I have read and I agree to the MOZLYT dispatch rider terms.</span></label>
-    <div id="faWrap"><button class="btn primary" type="submit" id="faBtn" disabled style="width:100%">Send my application</button></div><div id="faNeed" class="need"></div>
-  </form></div>
+        <li>My franchise may pause or end my access if I break these terms.</li></ol></details>
+        <label class="fa-agree"><input id="faAgree" type="checkbox"><span>I have read and I agree to the MOZLYT dispatch rider terms.</span></label>
+        <div id="faWrap"><button class="fa-go" type="submit" id="faBtn" disabled>Send my application</button></div><div id="faNeed" class="need fa-need"></div>
+      </div>
+    </form>
+    <div class="fa-small"><button type="button" id="apBack" hidden>Back</button><button type="button" id="btnOut2">I already have an account</button></div>
+  </div>
 </section>
 
-<section id="waitView" hidden>
-  <div class="top2"><div><h1>Your application</h1></div><button class="b2 ghost" type="button" id="btnOut3">Log out</button></div>
-  <div class="card2" id="waitBox"></div>
+<section id="waitView" class="fa-wrap" hidden>
+  <div id="frWait" class="fa-card">
+    <div class="fa-brand"><img src="img/logo-light.png" alt="" width="34" height="34"><span class="fa-word">MOZ<i>LYT</i></span><span class="fa-tag">RIDER</span></div>
+    <h1 class="fa-h">Your application.</h1>
+    <div id="waitBox"></div>
+    <div class="fa-small"><button type="button" id="btnOut3">Log out</button></div>
+  </div>
 </section>
 
 <section id="dashView" hidden class="pv">
@@ -488,6 +519,8 @@ body{padding-bottom:96px}.wa-float{bottom:92px!important;transform:scale(.8);tra
 <script>
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
 function esc(s){return MZ.esc(s)}
+function pwEye(){document.querySelectorAll('input[type=password]').forEach(function(i){if(i.dataset.eye)return;i.dataset.eye='1';var w=document.createElement('span');w.style.cssText='position:relative;display:block';i.parentNode.insertBefore(w,i);w.appendChild(i);i.style.paddingRight='64px';var b=document.createElement('button');b.type='button';b.textContent='Show';b.setAttribute('aria-label','Show password');b.style.cssText='position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:#14663f;font-weight:700;font-size:13px;padding:8px;cursor:pointer';b.onclick=function(){var h=i.type==='password';i.type=h?'text':'password';b.textContent=h?'Hide':'Show';b.setAttribute('aria-label',h?'Hide password':'Show password')};w.appendChild(b)})}
+pwEye();
 function show(id,on){var e=$('#'+id);if(e)e.hidden=!on}
 function flash(t,ms){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},ms||2600)}
 function note(box,type,text){box.innerHTML=text?'<div class="msg '+type+'">'+esc(text)+'</div>':''}
@@ -500,7 +533,19 @@ function busy(btn,on,label){if(!btn)return;btn.disabled=on;if(on){if(label){btn.
   function out(){clearInterval(timer);stopGps();MZ.signOut().then(function(){ME={};RD=null;views('authView')})}
   $('#btnOut').onclick=$('#btnOut3').onclick=out;$('#btnOut2').onclick=function(){if(JOIN)views('authView');else out()};
   $$('#atabs button').forEach(function(b){b.onclick=function(){if(b.dataset.v==='join'){ME={};RD=null;showApply(true);return}$$('#atabs button').forEach(function(x){x.classList.toggle('on',x===b)});note(aNote,'','')}});
-  $('#fLogin').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this);busy(b,true,'Logging in...');MZ.signIn($('#lEmail').value.trim(),$('#lPass').value).then(boot,function(er){note(aNote,'err',er.message)}).then(function(){busy(b,false)})};
+  $('#fLogin').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this);busy(b,true,'Logging in...');MZ.signIn($('#lEmail').value.trim(),$('#lPass').value).then(boot,function(er){note(aNote,'err',/invalid/i.test(er.message||'')?'That email and password do not match. Try again, or tap Forgot password?':er.message)}).then(function(){busy(b,false)})};
+  function authPane(p){$$('#frAuth .fa-pane').forEach(function(x){x.hidden=x.dataset.p!==p});note(aNote,'','');try{pwEye()}catch(e){}}
+  $$('#frAuth [data-go]').forEach(function(b){b.onclick=function(){var g=b.dataset.go;if(g==='forgot')$('#fgEmail').value=$('#lEmail').value;if(g==='code')$('#cdEmail').value=$('#lEmail').value||$('#fgEmail').value;authPane(g)}});
+  $('#fForgot').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this),em=$('#fgEmail').value.trim();busy(b,true,'Sending...');
+    MZ.recover(em,'rider').then(function(){$('#cdEmail').value=em;authPane('code');note(aNote,'ok','If that email has a MOZLYT account, a code is on its way. Check your inbox and spam.')},function(er){note(aNote,'err',er.message)}).then(function(){busy(b,false)})};
+  $('#fCode').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this),t=($('#cdCode').value||'').replace(/\D/g,'');if(t.length<6){note(aNote,'err','Type the whole code from the email.');return}busy(b,true,'Checking...');
+    MZ.verifyCode($('#cdEmail').value.trim(),t).then(function(){$('#cdCode').value='';authPane('newpw')},function(){note(aNote,'err','That code did not work. It may be mistyped, used already or expired. Tap Back to log in, then Forgot password? for a new one.')}).then(function(){busy(b,false)})};
+  $('#fNewPw').onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',this),p=$('#npPass').value;if(p.length<8){note(aNote,'err','Please use at least 8 characters.');return}if(p!==$('#npAgain').value){note(aNote,'err','The two passwords do not match.');return}busy(b,true,'Saving...');
+    MZ.updatePassword(p).then(function(){flash('Password saved');$('#npPass').value='';$('#npAgain').value='';authPane('login');return boot()},function(er){note(aNote,'err',er.message)}).then(function(){busy(b,false)})};
+  /* a reset link from the email: ?type=recovery&token_hash=... */
+  try{var rq=new URLSearchParams(location.search),rth=rq.get('token_hash');if(rth&&rq.get('type')==='recovery'){history.replaceState(null,'',location.pathname);window.__mzRec=1;
+    MZ.verifyRecovery(rth).then(function(){views('authView');authPane('newpw')},function(){views('authView');authPane('login');note(aNote,'err','This link has expired or was already used. Tap Forgot password? to get a new code.')})}}catch(x){}
+
   function boot(){var u=MZ.user().id;return Promise.all([MZ.q('profiles','select=full_name,phone,email&id=eq.'+u),MZ.q('riders','select=*&user_id=eq.'+u)]).then(function(r){
     ME=(r[0]&&r[0][0])||{};RD=(r[1]&&r[1][0])||null;
     if(!RD||RD.status==='rejected'&&window.__reapply)return showApply(false);
@@ -508,17 +553,29 @@ function busy(btn,on,label){if(!btn)return;btn.disabled=on;if(on){if(label){btn.
     showWait()},function(er){views('authView');note(aNote,er.status===401?'info':'err',er.status===401?'Please log in again.':er.message)})}
 
   /* ---- application ---- */
-  function faCheck(){var miss=[],first=null;function m(t,id){miss.push(t);if(!first)first=id}
+  function faCheck(){var miss=[],first=null;MISSL=[];function m(t,id){MISSL.push([t,id]);miss.push(t);if(!first)first=id}
     var vt=$('#faVt').value,veh=vt&&vt!=='foot'&&vt!=='bicycle';
     if(JOIN){if(($('#jName').value||'').trim().length<2)m('your full name','jName');if(!/^\S+@\S+\.\S+$/.test($('#jEmail').value.trim()))m('your email','jEmail');if(($('#jPass').value||'').length<8)m('a password of 8 or more characters','jPass')}
     if($('#faPhone').value.replace(/\D/g,'').length<9)m('your phone number','faPhone');if(!$('#faCountry').value)m('your country','faCountry');if(!vt)m('your vehicle','faVt');
     if(veh){if(($('#faMake').value||'').trim().length<2)m('the vehicle make','faMake');if(!($('#faModel').value||'').trim())m('the vehicle model','faModel');if(($('#faColor').value||'').trim().length<3)m('the vehicle colour','faColor');var yr=Number($('#faYear').value);if(!(yr>=1980&&yr<=new Date().getFullYear()+1))m('the manufacture year','faYear');if(($('#faMach').value||'').trim().length<3)m('your vehicle plate number','faMach')}if(!$('#faId').files[0])m('your ID card','faId');if(!$('#faSelfie').files[0])m('your selfie','faSelfie');
     if(veh&&!$('#faLic').files[0])m('your licence','faLic');if(!$('#faAgree').checked)m('agreeing to the terms','faAgree');
     show('vehFields',!!veh);show('licRow',!!veh);show('regRow',!!veh);
-    $('#faBtn').disabled=miss.length>0;$('#faBtn').dataset.first=first||'';$('#faNeed').textContent=miss.length?'To send, please still add: '+miss.join(', ')+'. (Tap here to go to it.)':'Everything is ready. You can send now.';$('#faNeed').style.color=miss.length?'':'#14663f'}
+    $('#faBtn').disabled=miss.length>0;$('#faBtn').dataset.first=first||'';$('#faNeed').textContent=miss.length?'To send, please still add: '+miss.join(', ')+'. (Tap here to go to it.)':'Everything is ready. You can send now.';$('#faNeed').style.color=miss.length?'':'#3DDC97'}
   $('#faNeed').onclick=$('#faWrap').onclick=function(){if(!$('#faBtn').disabled)return;var e=$('#'+$('#faBtn').dataset.first);if(e){(e.closest('label')||e).scrollIntoView({behavior:'smooth',block:'center'});try{e.focus({preventScroll:true})}catch(x){}}};
-  function showApply(join){JOIN=!!join;views('applyView');show('joinFields',JOIN);show('faEmailRow',!JOIN);$('#apTitle').textContent=JOIN?'Create your account and apply':'Apply to be a dispatch rider';$('#btnOut2').textContent=JOIN?'I already have an account':'Log out';$('#faEmail').value=ME.email||'';$('#faPhone').value=ME.phone||'';
-    $('#faCountry').innerHTML='<option value="">Select your country</option>'+MZC.map(function(k){return'<option value="'+k[0]+'">'+esc(k[1])+'</option>'}).join('');$('#faCountry').value=String(MZ.cc||'gh').toUpperCase();faCheck();
+  /* ---- sign-up in 3 steps on the dark card (1 Jan 2027) ---- */
+  var MISSL=[],TRIED={},CUR=1,STEPS={1:["jName","jEmail","jPass","faPhone","faCountry","faLoc"],2:["faVt","faMake","faModel","faColor","faYear","faMach"],3:["faId","faSelfie","faLic","faReg","faMsg","faAgree"]},STEPT={1: ["Your details.", "This creates your account. Nothing is charged to apply."], 2: ["Your vehicle.", "Tell us what you deliver with."], 3: ["Verify yourself.", "Your franchise checks your documents. We reply within about 2 working days."]};
+  function stepOf(id){for(var k in STEPS)if(STEPS[k].indexOf(id)>-1)return +k;return 3}
+  function apStep(n){CUR=n;$$('#fApply [data-step]').forEach(function(d){d.hidden=+d.dataset.step!==n});$$('#apSteps li').forEach(function(li){var k=+li.dataset.s;li.classList.toggle('on',k===n);li.classList.toggle('done',k<n)});
+    $('#apK').textContent='STEP '+n+' OF 3';$('#apTitle').textContent=STEPT[n][0];$('#apSub').textContent=n===1&&!JOIN?'Check your phone number and where you work.':STEPT[n][1];show('apBack',n>1);faCheck();try{window.scrollTo(0,0)}catch(e){}try{pwEye()}catch(e){}}
+  $$('#fApply [data-next]').forEach(function(b){b.onclick=function(){TRIED[CUR]=1;faCheck();var bad=MISSL.filter(function(x){return stepOf(x[1])===CUR});
+    if(bad.length){note($('#faNote'),'err','Please add '+bad.map(function(x){return x[0]}).join(', ')+'.');var e=$('#'+bad[0][1]);if(e){try{(e.closest('label')||e).scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}}return}
+    note($('#faNote'),'','');apStep(+b.dataset.next)}});
+  $('#apBack').onclick=function(){note($('#faNote'),'','');apStep(Math.max(1,CUR-1))};
+  $('#fApply').addEventListener('submit',function(e){if(CUR<3){e.preventDefault();e.stopImmediatePropagation();var b=$('#fApply [data-step="'+CUR+'"] [data-next]');if(b)b.click()}},true);
+  $('#faNeed').onclick=$('#faWrap').onclick=function(){if(!$('#faBtn').disabled)return;var id=$('#faBtn').dataset.first;if(!id)return;var st=stepOf(id);TRIED[st]=1;if(st!==CUR)apStep(st);else faCheck();var e=$('#'+id);if(e){var box=e.closest('.fa-item')||e.closest('label')||e;try{box.scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}}};
+  $$('#fApply input[type=file]').forEach(function(i){i.addEventListener('change',function(){var it=i.closest('.fa-item');if(!it)return;it.classList.toggle('done',!!i.files[0]);var g=it.querySelector('.fa-got');if(g)g.textContent=i.files[0]?'Added: '+i.files[0].name:''})});
+  function showApply(join){JOIN=!!join;views('applyView');show('joinFields',JOIN);show('faEmailRow',!JOIN);$('#btnOut2').textContent=JOIN?'I already have an account':'Log out';$('#faEmail').value=ME.email||'';$('#faPhone').value=ME.phone||'';
+    $('#faCountry').innerHTML='<option value="">Select your country</option>'+MZC.map(function(k){return'<option value="'+k[0]+'">'+esc(k[1])+'</option>'}).join('');$('#faCountry').value=String(MZ.cc||'gh').toUpperCase();faCheck();TRIED={};apStep(1);
     if(RD&&RD.status==='rejected')note($('#faNote'),'err','Your last application was not accepted'+(RD.review_note?': '+RD.review_note:'')+'. You can apply again.')}
   $$('#fApply input,#fApply select').forEach(function(e){e.addEventListener('input',faCheck);e.addEventListener('change',faCheck)});
   $('#fApply').onsubmit=function(e){e.preventDefault();var b=$('#faBtn'),n=$('#faNote');note(n,'','');
@@ -533,9 +590,9 @@ function busy(btn,on,label){if(!btn)return;btn.disabled=on;if(on){if(label){btn.
       if(er&&er.nc){JOIN=false;views('authView');$$('#atabs button')[0].click();$('#lEmail').value=$('#jEmail').value;note(aNote,'ok','Account created. Check your email for a confirmation link, then log in here and send your documents to finish.');return}
       note(n,'err',er.message)}).then(function(){busy(b,false)})};
   function showWait(){views('waitView');var s=RD.status,h;
-    if(s==='new')h='<b style="color:#14663f">Application received</b><p class="sub" style="margin:8px 0 0">Your franchise is checking your documents. We reply within about <b>2 working days</b>.</p>';
-    else if(s==='rejected')h='<b style="color:#B3261E">Not accepted</b><p class="sub" style="margin:8px 0 12px">'+(RD.review_note?esc(RD.review_note):'The documents did not pass the check.')+'</p><button class="btn primary" type="button" id="btnRe">Apply again</button>';
-    else h='<b style="color:#B3261E">Your access is closed</b><p class="sub" style="margin:8px 0 0">'+(RD.review_note?esc(RD.review_note):'Please contact your franchise.')+'</p>';
+    if(s==='new')h='<b class="fa-ok">Application received</b><p class="sub" style="margin:8px 0 0">Your franchise is checking your documents. We reply within about <b>2 working days</b>.</p>';
+    else if(s==='rejected')h='<b class="fa-bad">Not accepted</b><p class="sub" style="margin:8px 0 12px">'+(RD.review_note?esc(RD.review_note):'The documents did not pass the check.')+'</p><button class="fa-go" type="button" id="btnRe">Apply again</button>';
+    else h='<b class="fa-bad">Your access is closed</b><p class="sub" style="margin:8px 0 0">'+(RD.review_note?esc(RD.review_note):'Please contact your franchise.')+'</p>';
     $('#waitBox').innerHTML=h;var re=$('#btnRe');if(re)re.onclick=function(){window.__reapply=true;showApply(false)}}
 
   /* ---- GPS ---- */
@@ -595,7 +652,7 @@ function busy(btn,on,label){if(!btn)return;btn.disabled=on;if(on){if(label){btn.
       else if(a==='out')step('out','Out for delivery');
       else if(a==='drop'){if(!(await mzConfirm('Confirm you have delivered this order to the customer?'))){busy(b,false);return}step('delivered','Delivered. Well done!')}
       else if(a==='issue'){var iq=await LZ.ui.for('Rider').ask({title:'What is the problem?',fields:[{name:'kind',label:'Problem',type:'select',options:['Customer not available','Wrong address','Damaged package','Other'],value:'Customer not available',required:true},{name:'note',label:'Short note for your franchise',type:'textarea',rows:2}],action:'Send problem',cancel:'Go back'});if(!iq){busy(b,false);return}var kind=iq.kind,nt=iq.note||'';MZ.rpc('rider_report_issue',{p_delivery:id,p_kind:kind,p_note:nt}).then(done('Problem sent to your franchise'),fail)}}})}
-  (MZ.user&&MZ.user()?boot():Promise.resolve(views('authView'))).catch(function(){views('authView')});
+  if(window.__mzRec)views('authView');else (MZ.user&&MZ.user()?boot():Promise.resolve(views('authView'))).catch(function(){views('authView')});
 })();
 </script>
 <script>
@@ -663,5 +720,6 @@ body:has(#dashView:not([hidden])) .wa-float{display:none!important}
 <script>(function(){var d=document.getElementById('dashView');if(!d||!window.MutationObserver)return;var t0=document.title;function f(){document.title=d.hidden?t0:'MOZLYT Rider'}new MutationObserver(f).observe(d,{attributes:true,attributeFilter:['hidden']});f()})();</script>
 <link rel="stylesheet" href="/css/mz-nav.css?v=352">
 <link rel="stylesheet" href="/css/mz-light.css?v=3">
+<link rel="stylesheet" href="/css/mz-auth.css?v=3">
 </body>
 </html>

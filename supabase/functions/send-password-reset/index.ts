@@ -1,6 +1,6 @@
 // send-password-reset: sends the branded MOZLYT "Reset your password" email through Resend.
 // Called by MZ.recover() in js/mz-api.js. The link opens mozlyt.com/seller.html?type=recovery&token_hash=... (or
-// franchise.html or admin.html when those sign-ins ask), and the email also carries a 6-digit code for every sign-in page.
+// franchise.html, admin.html, provider.html or rider.html when those sign-ins ask), and the email also carries a 6-digit code for every sign-in page.
 // Deployed with verify_jwt off (anyone may ask for a reset; the answer never says whether the account exists).
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { resetEmailHtml, resetEmailText } from './email.ts';
@@ -26,7 +26,8 @@ Deno.serve(async (req) => {
     const { data, error } = await admin.auth.admin.generateLink({ type: 'recovery', email });
     const th = data?.properties?.hashed_token;
     const code = String(data?.properties?.email_otp || '');
-    const page = body.page === 'franchise' ? 'franchise.html' : body.page === 'admin' ? 'admin.html' : 'seller.html';
+    const PAGES: Record<string, string> = { franchise: 'franchise.html', admin: 'admin.html', provider: 'provider.html', rider: 'rider.html' };
+    const page = PAGES[String(body.page || '')] || 'seller.html';
     if (error || !th) return json({ ok: true });
     const rk = Deno.env.get('RESEND_API_KEY');
     if (!rk) { console.error('reset mail: RESEND_API_KEY is not set'); recent.delete(email); return json({ ok: false, reason: 'email_not_configured' }, 502); }
