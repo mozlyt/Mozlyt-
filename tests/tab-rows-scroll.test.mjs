@@ -25,3 +25,11 @@ test('the arrows are not buttons, so the menus\' own button styles never reach t
   assert.match(js, /createElement\('span'\)/);
   assert.doesNotMatch(js, /createElement\('button'\)/);
 });
+
+test('the shop category row (Ghana shop and seller shops) gets the same arrows', () => {
+  for (const f of ['gh/shop.html', 'store.html']) {
+    const h = read(f);
+    assert.match(h, /<script src="\/js\/mz-scrollrow\.js"><\/script>/, f);
+    assert.match(h, /id="chipsRow">\s*<div class="wrap mz-scrollrow">/, f);
+  }
+});
